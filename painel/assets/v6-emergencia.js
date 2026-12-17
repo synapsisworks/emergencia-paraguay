@@ -66,12 +66,22 @@
     return cartaoAlerta(cor, "Alerta por el río", "Antes de salir", PASSOS[a.acao][1],
       ["Fuente: Municipalidad de Asunción y Meteorología", r && !r.ok ? " " : "", r && !r.ok ? velhoEl(r.dado_de) : null], a.vigente_hasta);
   }
+  // tempestade (P1, Davy 16/12/2026): mesmos passos e fonte do gerador (faixa_aviso), com o aviso ou com o alerta CAP
+  var TORMENTA = ["No cruces calles ni arroyos con raudal, ni a pie ni en auto: esperá en un lugar alto.",
+    "Quedate bajo techo hasta que pase la tormenta y desenchufá los aparatos eléctricos.",
+    "Alejate de árboles, carteles y cables. Si ves un cable caído, llamá al 132."];
+  var FONTE_T = "Recomendaciones de la Secretaría de Emergencia Nacional y de los Bomberos";
   function faixaAviso(d) {
-    var a = d.aviso;
-    if (!a || !vigente(a.vigente_hasta)) return null;
-    var onde = a.departamentos ? "Tormentas en " + a.departamentos : (a.zona ? "Tormentas en " + a.zona : a.titulo);
-    return cartaoAlerta("tempo", "Aviso meteorológico", onde, [a.titulo + "."].concat(PASSOS.Informate[1]),
-      ["Aviso DMH" + (a.numero ? " N° " + a.numero : "") + " hasta el " + dataHora(a.vigente_hasta) + " · Fuente: DMH-DINAC, emitido el " + dataHora(a.emitido)], a.vigente_hasta);
+    var a = d.aviso, c = d.cap || {};
+    if (a && vigente(a.vigente_hasta)) {
+      var onde = a.departamentos ? "Tormentas en " + a.departamentos : (a.zona ? "Tormentas en " + a.zona : "Durante la tormenta");
+      return cartaoAlerta("tempo", "Aviso meteorológico", onde, TORMENTA,
+        ["Aviso" + (a.numero ? " N° " + a.numero : "") + " de Meteorología hasta el " + dataHora(a.vigente_hasta) + " · " + FONTE_T], a.vigente_hasta);
+    }
+    if (c.vigente_hasta && vigente(c.vigente_hasta))
+      return cartaoAlerta("tempo", "Aviso meteorológico", "Durante la tormenta", TORMENTA,
+        ["Alerta de tormentas de Meteorología hasta el " + dataHora(c.vigente_hasta) + " · " + FONTE_T], c.vigente_hasta);
+    return null;
   }
   // a frase do alto de «Qué hacer» segue a ação em vigor (voseo: "preparate", Davy 16/12/2026)
   var LEAD = { "Salí ahora": "Si vivís en la Chacarita, los Bañados u otra zona baja, salí ahora: seguí la orden de evacuación.",
@@ -545,34 +555,66 @@
   };
   /* «Adónde ir» (auditoria de 16/12/2026, crítico 5): "para onde vou?" levava ~6 ações. Um toque pede a localização e
      lista os 3 refúgios mais perto, cada um com «Cómo llegar» e «Ver en el mapa». A posição não sai do aparelho. */
-  var pBt = $("#em-perto-bt"), pSt = $("#em-perto-st"), pL = $("#em-perto-l");
-  if (pBt) pBt.addEventListener("click", function () {
-    var st = function (t) { pSt.hidden = false; pSt.textContent = t; };
-    var refs = (window.EMMapa && window.EMMapa.refugios && window.EMMapa.refugios()) || [];
+  var pBt = $("#em-perto-bt"), pSt = $("#em-perto-st"), pL = $("#em-perto-l"), pAlt = $("#em-perto-alt"), pSel = $("#em-perto-sel"), pMapa = $("#em-perto-mapa");
+  // toda resposta fica visível: mesmo texto de novo pisca, para o segundo toque não parecer "não aconteceu nada"
+  var st = function (t) { pSt.hidden = false; pSt.textContent = t; pSt.classList.remove("em-novo"); void pSt.offsetWidth; pSt.classList.add("em-novo"); };
+  var refsJa = function () { return (window.EMMapa && window.EMMapa.refugios && window.EMMapa.refugios()) || []; };
+  function listar(la, lo, origem) {
+    var refs = refsJa();
     if (!refs.length) { st("El mapa todavía está cargando. Probá de nuevo en unos segundos."); return; }
-    if (!navigator.geolocation) { st("Tu navegador no comparte la ubicación. Activá «Refugios» en el mapa para verlos todos."); return; }
+    var R = 6371, rad = Math.PI / 180;
+    var dist = function (c) { var dLa = (c[1] - la) * rad, dLo = (c[0] - lo) * rad;
+      var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la * rad) * Math.cos(c[1] * rad) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+      return 2 * R * Math.asin(Math.sqrt(a)); };
+    var top = refs.map(function (f) { return { f: f, d: dist(f.geometry.coordinates) }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+    if (top[0].d > 40) st("No hay refugios municipales cerca: la lista es de Asunción.");
+    else if (origem) st(origem); else pSt.hidden = true;
+    pL.replaceChildren.apply(pL, top.map(function (t) {
+      var p = t.f.properties, c = t.f.geometry.coordinates;
+      var km = t.d < 1 ? Math.round(t.d * 1000 / 50) * 50 + " m" : br(t.d, 1) + " km";
+      var ver = h("button", { type: "button", "class": "em-perto-ver" }, ["Ver en el mapa"]);
+      ver.addEventListener("click", function () { if (window.EMMapa) { window.EMMapa.ligar(["refugios"]); window.EMMapa.irPara(p.id); } window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" }); });
+      return h("li", {}, [h("div", { "class": "em-perto-tx" }, [h("b", {}, [p.nome]), h("span", {}, [km + " en línea recta" + (p.zona ? " · zona " + p.zona : "")])]),
+        h("div", { "class": "em-perto-acoes" }, [h("a", { "class": "em-det-bt pri", href: "https://www.google.com/maps/dir/?api=1&destination=" + Number(c[1]) + "," + Number(c[0]), target: "_blank", rel: "noopener" }, [svgIc(IC.rota), "Cómo llegar"]), ver])]);
+    }));
+    pL.hidden = false;
+  }
+  // sem localização (negada, sem GPS ou no painel do app), o botão continua útil: escolher o barrio (o centro dele
+  // vira o ponto de partida) ou ver todos os refúgios no mapa (Davy, 16/12/2026: "quando clico no botão não acontece nada")
+  var COM_CENTRO = (B && B.barrios ? B.barrios : []).filter(function (b) { return b.centro; });
+  function semLocal(t) {
+    st(t);
+    if (!pAlt) return;
+    if (!pSel.options.length) {
+      pSel.appendChild(h("option", { value: "" }, ["Elegí tu barrio"]));
+      var grupos = {};
+      COM_CENTRO.forEach(function (b, i) { var c = b.fora ? "Alrededores" : "Asunción"; (grupos[c] = grupos[c] || []).push(h("option", { value: String(i) }, [b.nome + (b.cidade ? ", " + b.cidade : "")])); });
+      ["Asunción", "Alrededores"].forEach(function (c) { if (grupos[c]) pSel.appendChild(h("optgroup", { label: c }, grupos[c])); });
+      try { var salvo = localStorage.getItem("en-emergencia-barrio"); COM_CENTRO.forEach(function (b, i) { if (b.nome === salvo) pSel.value = String(i); }); } catch (e) { /* sem armazenamento */ }
+    }
+    pAlt.hidden = false;
+    if (pSel.value) pSel.dispatchEvent(new Event("change"));
+  }
+  if (pSel) pSel.addEventListener("change", function () {
+    var b = COM_CENTRO[+pSel.value]; if (!pSel.value || !b) { pL.hidden = true; return; }
+    listar(b.centro[1], b.centro[0], "Desde el centro de " + b.nome + ".");
+  });
+  if (pMapa) pMapa.addEventListener("click", function () {
+    if (window.EMMapa) window.EMMapa.ligar(["refugios"]);
+    if (celular()) { var fo = $(".em-folha"); if (fo) fo.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" }); }
+    window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" });
+    st("Refugios activados en el mapa.");
+  });
+  if (pBt) pBt.addEventListener("click", function () {
+    if (!refsJa().length) { st("El mapa todavía está cargando. Probá de nuevo en unos segundos."); return; }
+    if (!navigator.geolocation) { semLocal("Tu navegador no comparte la ubicación. Elegí tu barrio o mirá todos en el mapa."); return; }
     st("Buscando tu ubicación…"); pBt.disabled = true;
     navigator.geolocation.getCurrentPosition(function (pos) {
-      pBt.disabled = false;
-      var la = pos.coords.latitude, lo = pos.coords.longitude, R = 6371, rad = Math.PI / 180;
-      var dist = function (c) { var dLa = (c[1] - la) * rad, dLo = (c[0] - lo) * rad;
-        var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la * rad) * Math.cos(c[1] * rad) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
-        return 2 * R * Math.asin(Math.sqrt(a)); };
-      var top = refs.map(function (f) { return { f: f, d: dist(f.geometry.coordinates) }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
-      if (top[0].d > 40) { st("No hay refugios municipales cerca de tu ubicación: la lista es de Asunción."); }
-      else pSt.hidden = true;
-      pL.replaceChildren.apply(pL, top.map(function (t) {
-        var p = t.f.properties, c = t.f.geometry.coordinates;
-        var km = t.d < 1 ? Math.round(t.d * 1000 / 50) * 50 + " m" : br(t.d, 1) + " km";
-        var ver = h("button", { type: "button", "class": "em-perto-ver" }, ["Ver en el mapa"]);
-        ver.addEventListener("click", function () { if (window.EMMapa) { window.EMMapa.ligar(["refugios"]); window.EMMapa.irPara(p.id); } window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" }); });
-        return h("li", {}, [h("div", { "class": "em-perto-tx" }, [h("b", {}, [p.nome]), h("span", {}, [km + " en línea recta" + (p.zona ? " · zona " + p.zona : "")])]),
-          h("div", { "class": "em-perto-acoes" }, [h("a", { "class": "em-det-bt pri", href: "https://www.google.com/maps/dir/?api=1&destination=" + Number(c[1]) + "," + Number(c[0]), target: "_blank", rel: "noopener" }, [svgIc(IC.rota), "Cómo llegar"]), ver])]);
-      }));
-      pL.hidden = false;
+      pBt.disabled = false; if (pAlt) pAlt.hidden = true;
+      listar(pos.coords.latitude, pos.coords.longitude, "");
     }, function () {
       pBt.disabled = false;
-      st("No pudimos ver tu ubicación. Activá «Refugios» en el mapa para verlos todos, o llamá al 911 para pedir traslado.");
+      semLocal("No pudimos ver tu ubicación. Elegí tu barrio o mirá todos los refugios en el mapa.");
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   });
 

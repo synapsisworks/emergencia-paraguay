@@ -9,7 +9,7 @@ página). Também roda à mão neste PC (--sem-publicar para só gerar). Cada pa
   2. coleta: atualizar_emergencia.py, sem alteração, com --saida numa pasta de trabalho (fora do protótipo).
      Sem leitura do rio, nem anterior: para aqui, nada é publicado, e o site continua com a última página boa.
   3. página: gerar_painel_solto.py (confere cada troca de marca; se falhar, nada é publicado).
-  4. publicação: wrangler pages deploy (Cloudflare Pages, conta da Synapsis), projeto emergencia-paraguay.
+  4. publicação: wrangler deploy (Worker só com arquivos estáticos, a Pages nova), conta da Synapsis, emergencia-paraguay.
   5. prova: lê de novo o emergencia.json no ar e confere que a hora da coleta é a desta rodada.
 
 Aviso ao celular (ntfy, canal em NTFY_TOPICO, nunca impresso), uma vez por problema, não a cada 30 min:
@@ -20,7 +20,7 @@ O vigia (vigia/, Worker com Cron Trigger da Cloudflare) é o plano B do agendado
 coleta nova, ele avisa e dispara esta rodada de novo pelo GitHub.
 
 Uso: py -3.12 prototipos/el-nacional/v6/solta/publicar_painel.py [--sem-publicar] [--url https://...]
-Ambiente no ar: CLOUDFLARE_API_TOKEN (só Pages: Edit, conta da Synapsis), CLOUDFLARE_ACCOUNT_ID, NTFY_TOPICO.
+Ambiente no ar: CLOUDFLARE_API_TOKEN (só Workers Scripts: Edit, conta da Synapsis), CLOUDFLARE_ACCOUNT_ID, NTFY_TOPICO.
 """
 import argparse
 import json
@@ -100,8 +100,8 @@ def coletar(dados, extra=()):
 
 
 def publicar(pasta):
-    cmd = ["npx", "--yes", "wrangler@4.175.0", "pages", "deploy", str(pasta), "--project-name", PROJETO, "--branch", "main",
-           "--commit-dirty=true", "--commit-message", "coleta automatica"]
+    # a Pages nova é um Worker só com arquivos estáticos (16/12/2026): wrangler deploy com solta/wrangler.jsonc
+    cmd = ["npx", "--yes", "wrangler@4.175.0", "deploy", "--config", str(SOLTA / "wrangler.jsonc"), "--message", "coleta automatica"]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10 * 60, shell=os.name == "nt")
     saida = (r.stdout + r.stderr)
     print("\n".join(l for l in saida.splitlines() if "Deployment complete" in l or "Uploaded" in l or "ERROR" in l or "✘" in l)[-1500:])
