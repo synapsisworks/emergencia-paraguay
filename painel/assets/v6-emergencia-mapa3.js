@@ -69,7 +69,7 @@ async function iniciar() {
   /* ---- camadas (Davy, 15/12/2026): a pessoa liga o que quer ver; legenda, seletor de chuva e enquadramento seguem.
      Estado na URL (?capas=lluvia,rios): compartilha e sobrevive ao F5. MODO "uno" = uma camada por vez; "varios" = combinar. */
   const GRUPOS = { lluvia: ["chu-t"], rios: ["porto", "porto-asu"], refugios: ["ref-c", "ref-p", "hosp"],
-    familias: ["dep-f", "dep-g", "dep-sd", "dep-sd-t", "dep-t", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"] };
+    familias: ["dep-f", "dep-g", "dep-sd", "dep-sd-t", "dep-t", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"], satelite: ["sat-f", "sat-l", "sat-t"] };
   const NOMES = Object.keys(GRUPOS), qs = new URLSearchParams(location.search), mainEl = document.querySelector("main.em");
   const MODO = qs.get("modo") || (mainEl && mainEl.dataset.modoCapas) || "varios"; // A1 (Davy, 15/12/2026): chips que se combinam
   const PADRAO = ((mainEl && mainEl.dataset.capas) || "rios,familias").split(","); // B1 (Davy, 15/12/2026): abre no rio e nas famílias de Asunción
@@ -77,6 +77,44 @@ async function iniciar() {
   /* alerta vencido (16/12/2026): sem área no mapa, o botão "Alerta DMH" ligava e não mostrava nada. Sai o botão e a
      legenda; volta sozinho quando o coletor trouxer um alerta novo e a página for regenerada. */
   if (!vigente) { ATIVAS.delete("alerta"); document.querySelectorAll('.em-capas [data-cam="alerta"], #em-legenda [data-cam="alerta"]').forEach(n => n.remove()); }
+  /* A1/V1/B1/C1 (Davy, 17/12/2026): água vista pelo satélite (Copernicus GFM, Sentinel-1). Arquivo próprio de ~600 KB,
+     baixado só quando a pessoa liga a camada. Sem número de pessoas (o radar não vê água entre casas e subestimava muito
+     na cidade); azul-petróleo, e a Lluvia sai enquanto ela estiver ligada, para os dois azuis não se confundirem.
+     Imagem com mais de 10 dias: o botão some (não é mais o estado da enchente). */
+  let SAT = null, satPedido = false;
+  const SAT_MAX_DIAS = 10;
+  const satIdade = iso => Math.round((Date.now() - new Date(iso + "T12:00:00-03:00").getTime()) / 86400000);
+  function satCarregar() {
+    if (satPedido) return;
+    if (!mapa.getLayer("dep-l")) { mapa.once("load", () => { if (ATIVAS.has("satelite")) satCarregar(); }); return; } // mapa ainda montando
+    satPedido = true;
+    fetch(raiz + "assets/emergencia-mancha.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(o => {
+      if (!o || !o.mancha) { satPedido = false; return; }
+      SAT = o; const datas = o.mancha.features.map(f => f.properties.data).sort();
+      if (!datas.length || satIdade(datas[datas.length - 1]) > SAT_MAX_DIAS) { ATIVAS.delete("satelite"); document.querySelectorAll('[data-cam="satelite"]').forEach(n => n.hidden = true); camadas(); return; }
+      SAT.d0 = datas[0]; SAT.d1 = datas[datas.length - 1];
+      if (mapa.getSource("sat")) mapa.getSource("sat").setData(o.mancha);
+      else { mapa.addSource("sat", { type: "geojson", data: o.mancha });
+        const antesS = mapa.getLayer("roads_labels_minor") ? "roads_labels_minor" : undefined;
+        mapa.addLayer({ id: "sat-f", type: "fill", source: "sat", paint: { "fill-color": "#0b6e99", "fill-opacity": 0.55 } }, antesS);
+        // V1: no mapa do país a mancha é fina demais para se ver; o rótulo por departamento (a partir de 50 km², abaixo
+        // disso pode ser engano do radar) diz onde está a água, e some ao aproximar, quando a mancha já aparece
+        const AP = o.area_por_depto || {};
+        mapa.addSource("sat_pt", { type: "geojson", data: { type: "FeatureCollection", features: ((M.deptos_pt || {}).features || [])
+          .filter(f => (AP[f.properties.nome] || 0) >= 50).map(f => ({ type: "Feature", geometry: f.geometry,
+            properties: { rot: f.properties.nome + "\n" + Math.round(AP[f.properties.nome]) + " km² de agua", km: AP[f.properties.nome] } })) } });
+        mapa.addLayer({ id: "sat-t", type: "symbol", source: "sat_pt", maxzoom: 8,
+          layout: { ...ROT, "text-field": ["get", "rot"], "text-size": 13, "symbol-sort-key": ["-", 0, ["get", "km"]] },
+          paint: { ...HALO, "text-color": "#0b4f6e" } });
+        mapa.addLayer({ id: "sat-l", type: "line", source: "sat", paint: { "line-color": "#0b6e99", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 10, 1] } }, antesS);
+        mapa.on("click", "sat-f", e => { if (porCimaG(e)) return; const p = e.features[0].properties;
+          if (window.EMDetalhe) window.EMDetalhe({ tipo: "sat", s: { depto: p.depto, data: p.data, km2: (SAT.area_por_depto || {})[p.depto] || p.km2 }, S: SAT }); });
+        mapa.on("mouseenter", "sat-f", () => { mapa.getCanvas().style.cursor = "pointer"; });
+        mapa.on("mouseleave", "sat-f", () => { mapa.getCanvas().style.cursor = ""; }); }
+      camadas(); legenda();
+    }).catch(() => { satPedido = false; });
+  }
+  let porCimaG = () => false;
   let CHUVA = (window.EMPainel && window.EMPainel.dado && window.EMPainel.dado().chuva) || (window.EM_DADOS || {}).chuva || null, JAN = "24";
   /* L1 (Davy, 17/12/2026): pronóstico de lluvia por departamento como terceira posição do seletor da chuva, dia por dia
      (D1), na mesma escala de azul das estações. ECMWF com GFS de reserva, faixa única dos dois modelos (M1). Nunca parece
@@ -111,10 +149,14 @@ async function iniciar() {
     const l = document.getElementById("em-leg-chuva"), g = document.querySelector(".em-chuva");
     if (!l || !g) return;
     const ePrev = JAN === "prev" && prevVale();
-    const tem = (ePrev || !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length)) && ATIVAS.has("lluvia"); l.hidden = g.hidden = !tem;
+    const tem = (ePrev || !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length)) && ATIVAS.has("lluvia") && !ATIVAS.has("satelite"); l.hidden = g.hidden = !tem;
     const dz = document.querySelector(".em-prev-dias"), lp = document.getElementById("em-leg-prev");
     if (dz) dz.hidden = !(tem && ePrev); if (lp) lp.hidden = !(tem && ePrev);
     const bp = document.querySelector('.em-chuva [data-ch="prev"]'); if (bp) bp.hidden = !prevVale();
+    const ls = document.getElementById("em-leg-sat");
+    if (ls && SAT && SAT.d0) { const dd = d => +d.slice(8, 10), ii = [satIdade(SAT.d1), satIdade(SAT.d0)];
+      ls.querySelector("b").textContent = "agua vista por satélite, " + (SAT.d0 === SAT.d1 ? dm(SAT.d1) : dd(SAT.d0) + " al " + dm(SAT.d1))
+        + " (hace " + (ii[0] === ii[1] ? ii[0] : ii[0] + " a " + ii[1]) + " días)"; }
     if (!tem) return;
     if (ePrev) { l.classList.remove("velho"); l.querySelector("b").textContent = "pronóstico, no es una alerta"; return; }
     const idadeMin = (Date.now() - new Date(CHUVA.dado_de).getTime()) / 60000, velho = CHUVA.ok === false || idadeMin > 120;
@@ -130,7 +172,7 @@ async function iniciar() {
       est.filter(e => (JAN === "72" ? e.mm72 : e.mm24) >= Math.max(10, mx * 0.25)).forEach(e => pts.push([e.lon, e.lat])); }
     if (k === "rios") M.portos.features.forEach(f => pts.push(f.geometry.coordinates));
     if (k === "refugios") return QUADROS.asu;
-    if (k === "familias") return QUADROS.py;
+    if (k === "familias" || k === "satelite") return QUADROS.py;
     if (k === "alerta" && M.cap && M.cap.features) M.cap.features.forEach(f => junta(f.geometry.coordinates));
     if (!pts.length) return null;
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -144,6 +186,7 @@ async function iniciar() {
     // pronóstico ligado: um departamento nunca tem duas cores (a das famílias sai enquanto ele estiver ligado)
     const ePrev = ATIVAS.has("lluvia") && JAN === "prev" && prevVale();
     ["prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ePrev ? "visible" : "none"); });
+    if (ATIVAS.has("satelite")) { satCarregar(); ["chu-t", "prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); }); }
     if (ePrev) ["chu-t", "dep-f", "dep-g", "dep-sd", "dep-t", "dep-sd-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
     document.querySelectorAll(".em-capas button").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
     document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva") sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); });
@@ -161,6 +204,8 @@ async function iniciar() {
     const k = b.dataset.cam;
     if (MODO === "uno") ATIVAS = new Set([k]);
     else if (ATIVAS.has(k)) ATIVAS.delete(k); else ATIVAS.add(k);
+    // os dois azuis não convivem: ligar o Satélite desliga a Lluvia, e o contrário
+    if (ATIVAS.has(k) && k === "satelite") ATIVAS.delete("lluvia"); if (ATIVAS.has(k) && k === "lluvia") ATIVAS.delete("satelite");
     camadas(ATIVAS.has(k));
   }));
   legenda();
@@ -330,10 +375,11 @@ async function iniciar() {
       abrir({ tipo: "saude", h: { nome: p["name:es"] || p.name || "Centro de salud", tipo: p.kind === "hospital" ? "hospital" : "saude", lat: c[1], lon: c[0] } }); });
     const PONTOS = ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "chu-t"];
     const porCima = e => mapa.queryRenderedFeatures(e.point, { layers: PONTOS.filter(l => mapa.getLayer(l)) }).length > 0;
+    porCimaG = porCima;
     mapa.on("click", "prev-f", e => { if (porCima(e)) return; const n = e.features[0].properties.nome;
       abrir({ tipo: "prev", nome: n, dia: DIA, P: PREV }); });
     ["dep-f", "dep-g"].forEach(l => mapa.on("click", l, e => {
-      if (porCima(e) || mapa.queryRenderedFeatures(e.point, { layers: ["zon-f"] }).length) return;
+      if (porCima(e) || mapa.queryRenderedFeatures(e.point, { layers: ["zon-f", "sat-f"].filter(l => mapa.getLayer(l)) }).length) return;
       const p = e.features[0].properties; abrir({ tipo: "dep", d: { nome: p.nome, fam: p.fam, geral: p.geral || 0, pop: p.pop || 0 }, S: M.sen }); }));
     mapa.on("click", "zon-f", e => {
       if (porCima(e)) return; // o ponto por cima ganha

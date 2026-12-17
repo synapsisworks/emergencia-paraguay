@@ -93,14 +93,29 @@ def estado(url, dados):
             shutil.copy2(no_ar, local)
 
 
-PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json"]
+# a mancha de enchente (F3, satélite) muda uma vez por dia, na rotina diária (--mancha); a de 30 min só a republica
+PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json", "emergencia-mancha.json"]
 
 
 def _coletado(p):
     try:
-        return json.loads(p.read_text(encoding="utf-8")).get("coletado_em") or ""
+        d = json.loads(p.read_text(encoding="utf-8"))
+        return d.get("coletado_em") or d.get("dado_de") or ""
     except (OSError, ValueError):
         return ""
+
+
+def mancha():
+    """Rotina diária (F3, 17/12/2026): água vista pelo satélite (Copernicus GFM). ~10 min; se o catálogo cair, o
+    coletor mantém o arquivo anterior com ok=false."""
+    try:
+        r = subprocess.run([sys.executable, str(V6 / "atualizar_mancha_enchente.py")], cwd=V6, stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=18 * 60, env=SEM_CHAVES)
+        print((r.stdout.strip() or f"saída {r.returncode}")[-800:])
+        if r.returncode not in (0, 1):
+            print(r.stderr.strip()[-1500:], file=sys.stderr)
+    except subprocess.TimeoutExpired:
+        print("mancha: passou de 18 min, fica a última", file=sys.stderr)
 
 
 def previsoes(dados):
@@ -181,6 +196,7 @@ def main():
     ap.add_argument("--url", default=os.environ.get("PAINEL_URL", GS.URL))
     ap.add_argument("--sem-publicar", action="store_true")
     ap.add_argument("--local", action="store_true", help="mapa pelo PMTiles local (só para prova no localhost)")
+    ap.add_argument("--mancha", action="store_true", help="rotina diária: também a mancha de enchente do satélite (~10 min)")
     ap.add_argument("--fontes-fora", action="store_true", help="prova do plano B: DMH e Municipalidad num endereço que recusa")
     a = ap.parse_args()
     url = a.url.rstrip("/") + "/"
@@ -196,6 +212,8 @@ def main():
     if D.get("falhas_seguidas_max") == 2:  # uma vez, na segunda falha seguida da mesma fonte
         avisar("Painel de emergência sem fonte", "Uma fonte falhou 2 vezes seguidas. A página mostra o último dado bom.",
                detalhe="Fontes: " + ", ".join(D.get("falhas") or []))
+    if a.mancha:
+        mancha()
     previsoes(dados)
     shutil.rmtree(DIST, ignore_errors=True)
     GS.gerar(dados=dados, saida=DIST, local=a.local)

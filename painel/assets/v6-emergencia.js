@@ -495,6 +495,7 @@
     por: ["M2 10c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0", "M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"],
     saude: ["M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"],
     zona: ["M12 3 2 20h20z", "M12 10v4", "M12 17h.01"],
+    sat: ["M4 14c2-1.6 4-1.6 6 0s4 1.6 6 0 3-1.2 4 0", "M4 19c2-1.6 4-1.6 6 0s4 1.6 6 0 3-1.2 4 0", "M13 3l3 3-3 3-3-3z", "M8 4l2 2M16 9l2 2"],
     pin: ["M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z", "M12 10h.01"],
     ok: ["M5 12.5l4.5 4.5L19 7"],
     alerta: ["M12 3 2 20h20z", "M12 10v4", "M12 17h.01"],
@@ -568,6 +569,15 @@
         num: d0.fam > 0 ? mil(d0.fam) : (d0.geral > 0 ? mil(d0.geral) : ""),
         numRot: d0.fam > 0 ? "familias asistidas por la crecida del río" : (d0.geral > 0 ? "familias asistidas por inundación, tormenta y sequía" : ""),
         fatos: fat, acoes: [], fonte: "Secretaría de Emergencia Nacional, actualizado el " + (S.dado_de ? dataHora(S.dado_de) : "sin fecha") + (d0.pop ? " · población: Instituto Nacional de Estadística, Censo 2022" : "") };
+    } else if (p.tipo === "sat" && p.s) {
+      // A1/B1 (Davy, 17/12/2026): área e data da mancha no departamento tocado; sem número de pessoas
+      var SS = p.S || {}, s0 = p.s, idd = Math.round((Date.now() - new Date(s0.data + "T12:00:00-03:00").getTime()) / 86400000);
+      var km = s0.km2 >= 10 ? Math.round(s0.km2) : String(Math.round(s0.km2 * 10) / 10).replace(".", ",");
+      c = { tipo: "Agua vista por satélite", ic: "sat", nome: s0.depto || "Paraguay", num: "Unos " + km + " km²", numRot: "con agua donde normalmente no hay",
+        fatos: [["hora", "Imagen del satélite del " + dataBR(s0.data) + " (hace " + idd + (idd === 1 ? " día)" : " días)")],
+          ["info", "El satélite casi no ve el agua entre casas: en los barrios inundados la mancha queda corta. En Asunción, mirá las zonas de la Municipalidad (capa Familias)."],
+          ["alerta", SS.aviso || "Es lo que vio el satélite hace unos días, no un pronóstico ni una alerta."]],
+        acoes: [], fonte: "Satélite Sentinel-1, servicio de emergencias Copernicus (Unión Europea). " + (SS.atribuicao || "Contains modified Copernicus Emergency Management Service information 2026.") };
     } else if (p.tipo === "zonam" && p.z) {
       c = { tipo: "Zona afectada · Centro Municipal N° " + p.z.id, ic: "zona", nome: p.z.nome, num: mil(p.z.familias), numRot: "familias afectadas",
         fatos: [["info", "Informe municipal sin fecha: no se suma a las 6.935 desplazadas del 14/12"]].concat(p.z.barrios && p.z.barrios.length ? [["pin", p.z.barrios.join(", ")]] : []),
