@@ -54,8 +54,9 @@ async function dispararGitHub(env) {
   const headers = { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "user-agent": "vigia-painel-emergencia", "x-github-api-version": "2022-11-28" };
   // o GitHub desliga o agendamento depois de 60 dias sem commit (repositório público) e, desligado, o disparo
   // também falha: o vigia religa antes (auditoria de infra, 16/12/2026). Ligado, responde 204 e não muda nada.
-  await fetch(base + "/enable", { method: "PUT", headers });
+  const e = await fetch(base + "/enable", { method: "PUT", headers });
   const r = await fetch(base + "/dispatches", { method: "POST", headers, body: JSON.stringify({ ref: "main" }) });
+  if (r.status !== 204) console.log(JSON.stringify({ enable: e.status, dispatch: r.status, corpo: (await r.text()).slice(0, 300) }));
   return r.status === 204;
 }
 
