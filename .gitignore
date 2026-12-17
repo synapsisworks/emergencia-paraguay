@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+painel/logs/
+painel/coletor.log
+painel/solta/dist/
+painel/solta/_trabalho/
+painel/solta/_raiz_teste/
+.wrangler/
+node_modules/
