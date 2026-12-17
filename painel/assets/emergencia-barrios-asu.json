@@ -1,0 +1,1747 @@
+{
+"fonte": "Municipalidad de Asunción, mapa catastral (68 barrios, por distrito), según Wikipedia «Asunción»; centro de cada barrio: OpenStreetMap (ODbL), límites admin_level 10, consultado el 16/12/2026",
+"barrios": [
+{
+"nome": "Banco San Miguel",
+"distrito": "San Roque",
+"centro": [
+-57.61377,
+-25.25932
+]
+},
+{
+"nome": "Bañado Cará Cará",
+"distrito": "Trinidad"
+},
+{
+"nome": "Bella Vista",
+"distrito": "Trinidad",
+"centro": [
+-57.58949,
+-25.27729
+]
+},
+{
+"nome": "Botánico",
+"distrito": "Trinidad",
+"centro": [
+-57.57766,
+-25.24202
+]
+},
+{
+"nome": "Cañada del Ybyray",
+"distrito": "Trinidad",
+"centro": [
+-57.57937,
+-25.2677
+]
+},
+{
+"nome": "Carlos Antonio López",
+"distrito": "La Encarnación",
+"alias": [
+"Carlos A. López"
+]
+},
+{
+"nome": "Las Lomas",
+"distrito": "Trinidad",
+"alias": [
+"Carmelitas"
+],
+"centro": [
+-57.56971,
+-25.27576
+]
+},
+{
+"nome": "La Catedral",
+"distrito": "La Catedral",
+"alias": [
+"Catedral"
+],
+"centro": [
+-57.6336,
+-25.28493
+]
+},
+{
+"nome": "Ciudad Nueva",
+"distrito": "San Roque",
+"centro": [
+-57.61757,
+-25.2962
+]
+},
+{
+"nome": "Doctor Francia",
+"distrito": "La Encarnación",
+"alias": [
+"Dr. Francia"
+],
+"centro": [
+-57.64776,
+-25.28066
+]
+},
+{
+"nome": "La Encarnación",
+"distrito": "La Encarnación",
+"centro": [
+-57.64032,
+-25.28228
+]
+},
+{
+"nome": "General Bernardino Caballero",
+"distrito": "San Roque",
+"alias": [
+"Bernardino Caballero",
+"Gral. Caballero"
+],
+"centro": [
+-57.60863,
+-25.29869
+]
+},
+{
+"nome": "General Díaz",
+"distrito": "La Catedral",
+"alias": [
+"Gral. Díaz"
+],
+"centro": [
+-57.63782,
+-25.29337
+]
+},
+{
+"nome": "Luis Alberto de Herrera",
+"distrito": "La Recoleta",
+"alias": [
+"Herrera"
+],
+"centro": [
+-57.55657,
+-25.30027
+]
+},
+{
+"nome": "Hipódromo",
+"distrito": "La Recoleta",
+"centro": [
+-57.58454,
+-25.32114
+]
+},
+{
+"nome": "Itá Enramada",
+"distrito": "Santa María",
+"centro": [
+-57.64069,
+-25.35567
+]
+},
+{
+"nome": "Itá Pytã Punta",
+"distrito": "La Encarnación",
+"centro": [
+-57.66423,
+-25.28427
+]
+},
+{
+"nome": "Jara",
+"distrito": "San Roque",
+"centro": [
+-57.60423,
+-25.27395
+]
+},
+{
+"nome": "Jukyty",
+"distrito": "Santa María"
+},
+{
+"nome": "Los Laureles",
+"distrito": "La Recoleta",
+"centro": [
+-57.57845,
+-25.31082
+]
+},
+{
+"nome": "Loma Pytá",
+"distrito": "Trinidad",
+"centro": [
+-57.54868,
+-25.25002
+]
+},
+{
+"nome": "Madame Lynch",
+"distrito": "Trinidad",
+"centro": [
+-57.55828,
+-25.27185
+]
+},
+{
+"nome": "Manorá",
+"distrito": "Trinidad",
+"centro": [
+-57.57222,
+-25.28327
+]
+},
+{
+"nome": "Mariscal Estigarribia",
+"distrito": "La Recoleta",
+"alias": [
+"Mcal. Estigarribia"
+],
+"centro": [
+-57.57281,
+-25.30326
+]
+},
+{
+"nome": "Mariscal López",
+"distrito": "San Roque",
+"alias": [
+"Mcal. López"
+],
+"centro": [
+-57.60284,
+-25.28767
+]
+},
+{
+"nome": "Mbocayaty",
+"distrito": "Trinidad",
+"centro": [
+-57.55733,
+-25.26318
+]
+},
+{
+"nome": "Mburicaó",
+"distrito": "San Roque",
+"centro": [
+-57.60026,
+-25.30015
+]
+},
+{
+"nome": "Mburucuyá",
+"distrito": "Trinidad",
+"centro": [
+-57.56903,
+-25.26645
+]
+},
+{
+"nome": "Las Mercedes",
+"distrito": "San Roque",
+"centro": [
+-57.61433,
+-25.2818
+]
+},
+{
+"nome": "Nazareth",
+"distrito": "La Recoleta",
+"centro": [
+-57.59475,
+-25.31833
+]
+},
+{
+"nome": "Ñu Guazú",
+"distrito": "Trinidad",
+"centro": [
+-57.54254,
+-25.26616
+]
+},
+{
+"nome": "Obrero",
+"distrito": "La Catedral",
+"alias": [
+"Barrio Obrero"
+],
+"centro": [
+-57.64083,
+-25.3032
+]
+},
+{
+"nome": "Pinozá",
+"distrito": "San Roque",
+"centro": [
+-57.61474,
+-25.30623
+]
+},
+{
+"nome": "Recoleta",
+"distrito": "La Recoleta",
+"centro": [
+-57.58923,
+-25.29706
+]
+},
+{
+"nome": "Republicano",
+"distrito": "Santa María",
+"centro": [
+-57.63522,
+-25.32052
+]
+},
+{
+"nome": "Ricardo Brugada",
+"distrito": "San Roque",
+"alias": [
+"Chacarita"
+],
+"centro": [
+-57.62512,
+-25.28212
+]
+},
+{
+"nome": "Roberto Luis Pettit",
+"distrito": "La Catedral",
+"alias": [
+"Roberto L. Pettit"
+],
+"centro": [
+-57.64275,
+-25.31075
+]
+},
+{
+"nome": "Sajonia",
+"distrito": "La Encarnación",
+"centro": [
+-57.66198,
+-25.29236
+]
+},
+{
+"nome": "Salvador del Mundo",
+"distrito": "Trinidad",
+"centro": [
+-57.55064,
+-25.27345
+]
+},
+{
+"nome": "San Antonio",
+"distrito": "La Encarnación",
+"centro": [
+-57.65716,
+-25.28184
+]
+},
+{
+"nome": "San Blas",
+"distrito": "Trinidad",
+"centro": [
+-57.53408,
+-25.24215
+]
+},
+{
+"nome": "San Cayetano",
+"distrito": "La Catedral"
+},
+{
+"nome": "San Cristóbal",
+"distrito": "La Recoleta",
+"centro": [
+-57.56706,
+-25.29593
+]
+},
+{
+"nome": "San Jorge",
+"distrito": "La Recoleta",
+"centro": [
+-57.55479,
+-25.28425
+]
+},
+{
+"nome": "San Juan",
+"distrito": "San Roque"
+},
+{
+"nome": "San Pablo",
+"distrito": "La Recoleta",
+"centro": [
+-57.57543,
+-25.32891
+]
+},
+{
+"nome": "San Roque",
+"distrito": "San Roque",
+"centro": [
+-57.62698,
+-25.28986
+]
+},
+{
+"nome": "San Vicente",
+"distrito": "San Roque",
+"centro": [
+-57.62167,
+-25.31788
+]
+},
+{
+"nome": "Santa Ana",
+"distrito": "La Catedral",
+"centro": [
+-57.65232,
+-25.31838
+]
+},
+{
+"nome": "Santa Librada",
+"distrito": "Santa María"
+},
+{
+"nome": "Santa María",
+"distrito": "La Recoleta",
+"centro": [
+-57.54937,
+-25.30129
+]
+},
+{
+"nome": "Santa Rosa",
+"distrito": "Trinidad",
+"centro": [
+-57.58516,
+-25.2521
+]
+},
+{
+"nome": "Santísima Trinidad",
+"distrito": "Trinidad",
+"alias": [
+"Trinidad"
+],
+"centro": [
+-57.57716,
+-25.25769
+]
+},
+{
+"nome": "Santo Domingo",
+"distrito": "Trinidad",
+"centro": [
+-57.5826,
+-25.27959
+]
+},
+{
+"nome": "Pettirossi",
+"distrito": "San Roque",
+"alias": [
+"Silvio Pettirossi"
+],
+"centro": [
+-57.62622,
+-25.2997
+]
+},
+{
+"nome": "Tablada Nueva",
+"distrito": "Trinidad",
+"centro": [
+-57.60064,
+-25.25648
+]
+},
+{
+"nome": "Tacumbú",
+"distrito": "La Encarnación",
+"alias": [
+"Bañado Tacumbú"
+],
+"centro": [
+-57.65592,
+-25.29973
+]
+},
+{
+"nome": "Tembetary",
+"distrito": "La Recoleta",
+"centro": [
+-57.59044,
+-25.30746
+]
+},
+{
+"nome": "Terminal",
+"distrito": "La Recoleta",
+"centro": [
+-57.59276,
+-25.32923
+]
+},
+{
+"nome": "Villa Aurelia",
+"distrito": "La Recoleta",
+"centro": [
+-57.56368,
+-25.3113
+]
+},
+{
+"nome": "Villa Morra",
+"distrito": "La Recoleta",
+"centro": [
+-57.5808,
+-25.29017
+]
+},
+{
+"nome": "Virgen de Fátima",
+"distrito": "Trinidad",
+"alias": [
+"V. de Fátima"
+],
+"centro": [
+-57.59101,
+-25.25619
+]
+},
+{
+"nome": "Virgen de la Asunción",
+"distrito": "Trinidad",
+"alias": [
+"V. de la Asunción"
+],
+"centro": [
+-57.58943,
+-25.26397
+]
+},
+{
+"nome": "Virgen del Huerto",
+"distrito": "San Roque",
+"alias": [
+"V. del Huerto"
+],
+"centro": [
+-57.59685,
+-25.27498
+]
+},
+{
+"nome": "Vista Alegre",
+"distrito": "San Roque",
+"centro": [
+-57.60449,
+-25.31572
+]
+},
+{
+"nome": "Ycuá Satí",
+"distrito": "La Recoleta",
+"centro": [
+-57.56197,
+-25.28841
+]
+},
+{
+"nome": "Ytay",
+"distrito": "La Recoleta",
+"centro": [
+-57.54537,
+-25.28651
+]
+},
+{
+"nome": "Zeballos Cué",
+"distrito": "Trinidad",
+"centro": [
+-57.56258,
+-25.23366
+]
+}
+],
+"vizinhas": {
+"fonte": "OpenStreetMap (ODbL): ciudades del departamento Central y sus barrios (admin_level 8, 9 y 10), consultado el 16/12/2026",
+"cidades": [
+{
+"nome": "Nueva Italia",
+"centro": [
+-57.46406,
+-25.7925
+]
+},
+{
+"nome": "Villeta",
+"centro": [
+-57.62023,
+-25.71501
+]
+},
+{
+"nome": "Lambaré",
+"centro": [
+-57.61459,
+-25.35132
+]
+},
+{
+"nome": "Capiatá",
+"centro": [
+-57.45752,
+-25.37348
+]
+},
+{
+"nome": "San Lorenzo",
+"centro": [
+-57.51702,
+-25.34923
+]
+},
+{
+"nome": "Guarambaré",
+"centro": [
+-57.45371,
+-25.49187
+]
+},
+{
+"nome": "Julián Augusto Saldívar",
+"centro": [
+-57.43523,
+-25.42818
+]
+},
+{
+"nome": "Ypané",
+"centro": [
+-57.51338,
+-25.46021
+]
+},
+{
+"nome": "Ñemby",
+"centro": [
+-57.5391,
+-25.40234
+]
+},
+{
+"nome": "San Antonio",
+"centro": [
+-57.56604,
+-25.42014
+]
+},
+{
+"nome": "Villa Elisa",
+"centro": [
+-57.5907,
+-25.37005
+]
+},
+{
+"nome": "Fernando de la Mora",
+"centro": [
+-57.55072,
+-25.32434
+]
+},
+{
+"nome": "Mariano Roque Alonso",
+"centro": [
+-57.53839,
+-25.19816
+]
+},
+{
+"nome": "Limpio",
+"centro": [
+-57.47163,
+-25.15836
+]
+},
+{
+"nome": "Luque",
+"centro": [
+-57.44624,
+-25.25234
+]
+},
+{
+"nome": "Areguá",
+"centro": [
+-57.38776,
+-25.29315
+]
+}
+],
+"barrios": [
+{
+"nome": "Palomar",
+"cidade": "Lambaré",
+"centro": [
+-57.6153,
+-25.3165
+]
+},
+{
+"nome": "San Rafael",
+"cidade": "Lambaré",
+"centro": [
+-57.61977,
+-25.32377
+]
+},
+{
+"nome": "Mariscal López",
+"cidade": "Lambaré",
+"centro": [
+-57.62248,
+-25.33496
+]
+},
+{
+"nome": "Felicidad",
+"cidade": "Lambaré",
+"centro": [
+-57.62902,
+-25.33661
+]
+},
+{
+"nome": "Santa Rosa II",
+"cidade": "Lambaré",
+"centro": [
+-57.62937,
+-25.34052
+]
+},
+{
+"nome": "Kennedy",
+"cidade": "Lambaré",
+"centro": [
+-57.63242,
+-25.34668
+]
+},
+{
+"nome": "Centro",
+"cidade": "Lambaré",
+"centro": [
+-57.6282,
+-25.34699
+]
+},
+{
+"nome": "Cañada San Miguel",
+"cidade": "Lambaré",
+"centro": [
+-57.63275,
+-25.35935
+]
+},
+{
+"nome": "Parques del Yatch",
+"cidade": "Lambaré",
+"centro": [
+-57.62845,
+-25.3677
+]
+},
+{
+"nome": "Santo Domingo",
+"cidade": "Lambaré",
+"centro": [
+-57.61274,
+-25.32474
+]
+},
+{
+"nome": "Valle Ybaté",
+"cidade": "Lambaré",
+"centro": [
+-57.61759,
+-25.33419
+]
+},
+{
+"nome": "Santa Luisa",
+"cidade": "Lambaré",
+"centro": [
+-57.609,
+-25.33693
+]
+},
+{
+"nome": "Santa Lucía",
+"cidade": "Lambaré",
+"centro": [
+-57.60344,
+-25.33542
+]
+},
+{
+"nome": "La Victoria",
+"cidade": "Lambaré",
+"centro": [
+-57.59681,
+-25.33223
+]
+},
+{
+"nome": "Pilar",
+"cidade": "Lambaré",
+"centro": [
+-57.60286,
+-25.32907
+]
+},
+{
+"nome": "Panambí Retã",
+"cidade": "Lambaré",
+"centro": [
+-57.60698,
+-25.32689
+]
+},
+{
+"nome": "Valle Apu´a II",
+"cidade": "Lambaré",
+"centro": [
+-57.60254,
+-25.347
+]
+},
+{
+"nome": "Cuatro Mojones",
+"cidade": "Lambaré",
+"centro": [
+-57.59344,
+-25.34285
+]
+},
+{
+"nome": "Santa Rosa I",
+"cidade": "Lambaré",
+"centro": [
+-57.59628,
+-25.3534
+]
+},
+{
+"nome": "San Isidro",
+"cidade": "Lambaré",
+"centro": [
+-57.60314,
+-25.36214
+]
+},
+{
+"nome": "Valle Apu´a I",
+"cidade": "Lambaré",
+"centro": [
+-57.61152,
+-25.34851
+]
+},
+{
+"nome": "Villa Cerro Corá",
+"cidade": "Lambaré",
+"centro": [
+-57.61709,
+-25.34862
+]
+},
+{
+"nome": "Villa Virginia",
+"cidade": "Lambaré",
+"centro": [
+-57.62205,
+-25.34733
+]
+},
+{
+"nome": "Mbachió II",
+"cidade": "Lambaré",
+"centro": [
+-57.62296,
+-25.36996
+]
+},
+{
+"nome": "Mbachió I",
+"cidade": "Lambaré",
+"centro": [
+-57.62404,
+-25.35618
+]
+},
+{
+"nome": "San António",
+"cidade": "Lambaré",
+"centro": [
+-57.61471,
+-25.35897
+]
+},
+{
+"nome": "San Roque González",
+"cidade": "Lambaré",
+"centro": [
+-57.61302,
+-25.36614
+]
+},
+{
+"nome": "Puerto Pabla",
+"cidade": "Lambaré",
+"centro": [
+-57.61129,
+-25.37807
+]
+},
+{
+"nome": "Cañadita",
+"cidade": "Ñemby",
+"centro": [
+-57.5257,
+-25.42834
+]
+},
+{
+"nome": "Caaguazú",
+"cidade": "Ñemby",
+"centro": [
+-57.52542,
+-25.4085
+]
+},
+{
+"nome": "Villa Anita",
+"cidade": "Ñemby",
+"centro": [
+-57.56215,
+-25.36916
+]
+},
+{
+"nome": "Pa´i Ñu",
+"cidade": "Ñemby",
+"centro": [
+-57.54524,
+-25.37493
+]
+},
+{
+"nome": "San Carlos",
+"cidade": "Ñemby",
+"centro": [
+-57.54103,
+-25.38852
+]
+},
+{
+"nome": "Centro",
+"cidade": "Ñemby",
+"centro": [
+-57.54884,
+-25.39255
+]
+},
+{
+"nome": "Vista Alegre",
+"cidade": "Ñemby",
+"centro": [
+-57.5456,
+-25.40458
+]
+},
+{
+"nome": "3 de Mayo",
+"cidade": "Ñemby",
+"centro": [
+-57.54409,
+-25.40888
+]
+},
+{
+"nome": "Salinas",
+"cidade": "Ñemby",
+"centro": [
+-57.55511,
+-25.3996
+]
+},
+{
+"nome": "Mbokajaty",
+"cidade": "Ñemby",
+"centro": [
+-57.56091,
+-25.38362
+]
+},
+{
+"nome": "Los Naranjos",
+"cidade": "Ñemby",
+"centro": [
+-57.53992,
+-25.4001
+]
+},
+{
+"nome": "Rincón",
+"cidade": "Ñemby",
+"centro": [
+-57.52289,
+-25.38865
+]
+},
+{
+"nome": "Achucarro",
+"cidade": "San Antonio",
+"centro": [
+-57.54927,
+-25.43941
+]
+},
+{
+"nome": "San Jorge",
+"cidade": "San Antonio",
+"centro": [
+-57.5487,
+-25.42594
+]
+},
+{
+"nome": "Acosta Ñu",
+"cidade": "San Antonio",
+"centro": [
+-57.5444,
+-25.41734
+]
+},
+{
+"nome": "Antigua Imagen",
+"cidade": "San Antonio",
+"centro": [
+-57.55933,
+-25.42617
+]
+},
+{
+"nome": "Naranjatý",
+"cidade": "San Antonio",
+"centro": [
+-57.55897,
+-25.4193
+]
+},
+{
+"nome": "María Auxiliadora",
+"cidade": "San Antonio",
+"centro": [
+-57.57025,
+-25.42424
+]
+},
+{
+"nome": "San Blas",
+"cidade": "San Antonio",
+"centro": [
+-57.5637,
+-25.41598
+]
+},
+{
+"nome": "Pueblo",
+"cidade": "San Antonio",
+"centro": [
+-57.57707,
+-25.41216
+]
+},
+{
+"nome": "Las Garzas",
+"cidade": "San Antonio",
+"centro": [
+-57.58478,
+-25.4033
+]
+},
+{
+"nome": "San Francisco",
+"cidade": "San Antonio",
+"centro": [
+-57.57253,
+-25.39495
+]
+},
+{
+"nome": "La Merced",
+"cidade": "San Antonio",
+"centro": [
+-57.56389,
+-25.40384
+]
+},
+{
+"nome": "San Roque",
+"cidade": "San Antonio",
+"centro": [
+-57.55422,
+-25.409
+]
+},
+{
+"nome": "Caaguazú",
+"cidade": "San Antonio",
+"centro": [
+-57.52542,
+-25.4085
+]
+},
+{
+"nome": "Villa Hermosa",
+"cidade": "Villa Elisa",
+"centro": [
+-57.60621,
+-25.386
+]
+},
+{
+"nome": "Villa Bonita",
+"cidade": "Villa Elisa",
+"centro": [
+-57.59924,
+-25.37495
+]
+},
+{
+"nome": "San Juan",
+"cidade": "Villa Elisa",
+"centro": [
+-57.59616,
+-25.36274
+]
+},
+{
+"nome": "Rosedal",
+"cidade": "Villa Elisa",
+"centro": [
+-57.59142,
+-25.35825
+]
+},
+{
+"nome": "Ypatí",
+"cidade": "Villa Elisa",
+"centro": [
+-57.58602,
+-25.35528
+]
+},
+{
+"nome": "29 de Septiembre",
+"cidade": "Villa Elisa",
+"centro": [
+-57.58323,
+-25.34684
+]
+},
+{
+"nome": "Tres Bocas",
+"cidade": "Villa Elisa",
+"centro": [
+-57.57538,
+-25.35343
+]
+},
+{
+"nome": "8 de Diciembre",
+"cidade": "Villa Elisa",
+"centro": [
+-57.57814,
+-25.3607
+]
+},
+{
+"nome": "Gloria María",
+"cidade": "Villa Elisa",
+"centro": [
+-57.58603,
+-25.36408
+]
+},
+{
+"nome": "Sol de América",
+"cidade": "Villa Elisa",
+"centro": [
+-57.59063,
+-25.36806
+]
+},
+{
+"nome": "Picada",
+"cidade": "Villa Elisa",
+"centro": [
+-57.59444,
+-25.38654
+]
+},
+{
+"nome": "Remanso",
+"cidade": "Villa Elisa",
+"centro": [
+-57.5922,
+-25.39221
+]
+},
+{
+"nome": "Mbocayty",
+"cidade": "Villa Elisa",
+"centro": [
+-57.5761,
+-25.38261
+]
+},
+{
+"nome": "Arroyo Seco",
+"cidade": "Villa Elisa",
+"centro": [
+-57.5707,
+-25.36419
+]
+},
+{
+"nome": "San José",
+"cidade": "Villa Elisa",
+"centro": [
+-57.57579,
+-25.36518
+]
+},
+{
+"nome": "Centro",
+"cidade": "Villa Elisa",
+"centro": [
+-57.5822,
+-25.37467
+]
+},
+{
+"nome": "San Juan",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.57774,
+-25.33988
+]
+},
+{
+"nome": "Bernardino Caballero",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.56804,
+-25.33076
+]
+},
+{
+"nome": "Kokue Guasú",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.56286,
+-25.33344
+]
+},
+{
+"nome": "Pitiantuta",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.55629,
+-25.33486
+]
+},
+{
+"nome": "Itá Ka´aguy",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54959,
+-25.34251
+]
+},
+{
+"nome": "Tres Bocas",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.56687,
+-25.34877
+]
+},
+{
+"nome": "Centro",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.55312,
+-25.31992
+]
+},
+{
+"nome": "Laguna Satí",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54394,
+-25.32125
+]
+},
+{
+"nome": "Domingo Savio",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.53681,
+-25.32719
+]
+},
+{
+"nome": "Laguna Grande",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.52737,
+-25.3162
+]
+},
+{
+"nome": "Villa Ofelia",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.53287,
+-25.30706
+]
+},
+{
+"nome": "San António",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54096,
+-25.3096
+]
+},
+{
+"nome": "Las Residentas",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54903,
+-25.31402
+]
+},
+{
+"nome": "Estanzuela",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54805,
+-25.3079
+]
+},
+{
+"nome": "Orilla del Campo Grande",
+"cidade": "Fernando de la Mora",
+"centro": [
+-57.54045,
+-25.29852
+]
+},
+{
+"nome": "San Blas",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.53029,
+-25.23526
+]
+},
+{
+"nome": "La Asunción",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.52988,
+-25.22385
+]
+},
+{
+"nome": "San Luis",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.51796,
+-25.2205
+]
+},
+{
+"nome": "Monseñor Bogarín",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.52078,
+-25.21214
+]
+},
+{
+"nome": "Arecayá",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.5116,
+-25.19943
+]
+},
+{
+"nome": "Ka´aguy Kupe",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.50778,
+-25.2034
+]
+},
+{
+"nome": "San Jorge",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.54403,
+-25.23074
+]
+},
+{
+"nome": "San Ramón",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.55569,
+-25.22665
+]
+},
+{
+"nome": "Caacupemí",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.56599,
+-25.22399
+]
+},
+{
+"nome": "Bañado",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.55954,
+-25.21203
+]
+},
+{
+"nome": "Rosa Mística",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.55373,
+-25.21931
+]
+},
+{
+"nome": "Defensores del Chaco",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.53964,
+-25.22204
+]
+},
+{
+"nome": "Central",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.5328,
+-25.20713
+]
+},
+{
+"nome": "Barrio Privado",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.5408,
+-25.21603
+]
+},
+{
+"nome": "María Auxiliadora",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.53915,
+-25.19638
+]
+},
+{
+"nome": "Remanso",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.54956,
+-25.19431
+]
+},
+{
+"nome": "Villa Margarita",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.54805,
+-25.20885
+]
+},
+{
+"nome": "Universo",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.53102,
+-25.19107
+]
+},
+{
+"nome": "Surubi´i",
+"cidade": "Mariano Roque Alonso",
+"centro": [
+-57.51698,
+-25.17689
+]
+},
+{
+"nome": "Zárate Isla",
+"cidade": "Luque",
+"centro": [
+-57.51228,
+-25.23268
+]
+},
+{
+"nome": "Campo Grande",
+"cidade": "Luque",
+"centro": [
+-57.52918,
+-25.27515
+]
+},
+{
+"nome": "Laurelty",
+"cidade": "Luque",
+"centro": [
+-57.50701,
+-25.2971
+]
+},
+{
+"nome": "Hugua de Seda",
+"cidade": "Luque",
+"centro": [
+-57.50505,
+-25.28496
+]
+},
+{
+"nome": "Cuarto Barrio",
+"cidade": "Luque",
+"centro": [
+-57.50589,
+-25.2724
+]
+},
+{
+"nome": "Primer Barrio",
+"cidade": "Luque",
+"centro": [
+-57.50369,
+-25.25817
+]
+},
+{
+"nome": "Loma Merlo",
+"cidade": "Luque",
+"centro": [
+-57.50086,
+-25.24588
+]
+},
+{
+"nome": "Ykua Karanda'y",
+"cidade": "Luque",
+"centro": [
+-57.48699,
+-25.23115
+]
+},
+{
+"nome": "Mora Kue",
+"cidade": "Luque",
+"centro": [
+-57.4724,
+-25.22918
+]
+},
+{
+"nome": "Yka'a",
+"cidade": "Luque",
+"centro": [
+-57.4786,
+-25.25313
+]
+},
+{
+"nome": "Segundo Barrio",
+"cidade": "Luque",
+"centro": [
+-57.48325,
+-25.26217
+]
+},
+{
+"nome": "Tercer Barrio",
+"cidade": "Luque",
+"centro": [
+-57.48479,
+-25.27482
+]
+},
+{
+"nome": "Isla Bogado",
+"cidade": "Luque",
+"centro": [
+-57.478,
+-25.30852
+]
+},
+{
+"nome": "Maka'i",
+"cidade": "Luque",
+"centro": [
+-57.48691,
+-25.28647
+]
+},
+{
+"nome": "Cañada San Rafael",
+"cidade": "Luque",
+"centro": [
+-57.46597,
+-25.30408
+]
+},
+{
+"nome": "Costa Sosa",
+"cidade": "Luque",
+"centro": [
+-57.45262,
+-25.29854
+]
+},
+{
+"nome": "Ycuá Duré",
+"cidade": "Luque",
+"centro": [
+-57.46952,
+-25.28841
+]
+},
+{
+"nome": "Yaguareté Corá",
+"cidade": "Luque",
+"centro": [
+-57.46286,
+-25.27966
+]
+},
+{
+"nome": "Yukyry",
+"cidade": "Luque",
+"centro": [
+-57.43822,
+-25.26761
+]
+},
+{
+"nome": "Maramburé",
+"cidade": "Luque",
+"centro": [
+-57.46462,
+-25.27103
+]
+},
+{
+"nome": "Cañada Garay",
+"cidade": "Luque",
+"centro": [
+-57.45357,
+-25.25775
+]
+},
+{
+"nome": "Marin Ka'aguy",
+"cidade": "Luque",
+"centro": [
+-57.45137,
+-25.24213
+]
+},
+{
+"nome": "Itupamí I",
+"cidade": "Luque",
+"centro": [
+-57.45552,
+-25.2265
+]
+},
+{
+"nome": "Tarumandy",
+"cidade": "Luque",
+"centro": [
+-57.43653,
+-25.2294
+]
+},
+{
+"nome": "Tarumandy del Río Salado",
+"cidade": "Luque",
+"centro": [
+-57.4024,
+-25.21433
+]
+},
+{
+"nome": "Itupamí II",
+"cidade": "Luque",
+"centro": [
+-57.4413,
+-25.20641
+]
+},
+{
+"nome": "Nueva Asunción",
+"cidade": "Luque",
+"centro": [
+-57.385,
+-25.23581
+]
+},
+{
+"nome": "Valle Pucú",
+"cidade": "Areguá",
+"centro": [
+-57.43169,
+-25.28426
+]
+}
+]
+}
+}

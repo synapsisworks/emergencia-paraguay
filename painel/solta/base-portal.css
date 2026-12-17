@@ -1,0 +1,26 @@
+/* Base do portal que o painel usa, tirada de portal.css, v6.css e v6-padroes.css (página solta, 16/12/2026):
+   os 8 CSS do portal pesavam 206 KB e o painel usava 1% (auditoria de velocidade). Regras copiadas sem mudança. */
+:root {
+  --tinta: #0d0d0d;      
+  --cinza: #333333;      
+  --linha: #d9d9d9;      
+  --chapeu: #2f5bd3;     
+  --marca: #13204a;      
+  --bege: #f3f1ec;       
+  --serifa: "Newsreader", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--tinta); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e8e8e8; }
+:focus-visible { outline: 2px solid var(--chapeu); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.ic { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+img { aspect-ratio: 16 / 9; border-radius: 0; }
+:root { --tinta: #0d0d0d; --cinza: #595959; --linha: #d9d9d9; --chapeu: #3f4fa8; --marca: #2c3459; --gelo: #eef2fa;
+  --vermelho: #c8102e; --serifa: "Source Serif 4", Georgia, serif; --sans: "Open Sans", Arial, sans-serif; }
+.t, .t-20, .t-17, .t-23, .t-34 { font-weight: 700 !important; }
+.k { font-weight: 600; }
+:root { --serifa: "Source Serif 4", "Serif Reserva", Georgia, serif; --serif: "Source Serif 4", "Serif Reserva", Georgia, serif; }
+.t { font-family: var(--serifa); color: var(--tinta); margin: 0; font-weight: 400; letter-spacing: -.005em; }

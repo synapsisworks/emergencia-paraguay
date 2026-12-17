@@ -1,0 +1,3897 @@
+{
+ "versao": 1,
+ "coletado_em": "2026-12-16T21:02:17-03:00",
+ "fontes": {
+  "aviso_dmh": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "cap_dmh": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "altura_do_dia": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "serie_60_dias": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "normal_do_dia": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "altura_municipal": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "refugios_ocupacao": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  },
+  "chuva_estacoes": {
+   "ok": true,
+   "em": "2026-12-16T21:02:17-03:00"
+  }
+ },
+ "cotas": [
+  {
+   "v": 8.0,
+   "cor": "roja",
+   "rot": "Evacuación total de las zonas bajas",
+   "acao": "Salí ahora",
+   "oficial": false
+  },
+  {
+   "v": 5.5,
+   "cor": "naranja",
+   "rot": "Cota crítica (alerta roja municipal)",
+   "acao": "Prepárate para salir",
+   "oficial": true
+  },
+  {
+   "v": 4.5,
+   "cor": "amarilla",
+   "rot": "Alerta amarilla",
+   "acao": "Informate",
+   "oficial": true
+  }
+ ],
+ "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
+ "url_cotas": "https://emergencia.asuncion.gov.py/",
+ "chuva": {
+  "dado_de": "2026-12-16T21:04:08-03:00",
+  "dias": [
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "janela24": "24h",
+  "fonte": "DMH-DINAC, precipitación de las estaciones automáticas (acumulado por día)",
+  "estacoes": [
+   {
+    "cod": "0000086298",
+    "nome": "Aeropuerto Tte. Amín Ayub González",
+    "depto": "Itapúa",
+    "cidade": "Capitán Miranda",
+    "lat": -27.22076,
+    "lon": -55.83407,
+    "dias": [
+     286.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 286.2,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "07272557",
+    "nome": "Aeropuerto Internacional Tte. Amin Ayub - Cabecera Sur",
+    "depto": "Itapúa",
+    "cidade": "Capitán Miranda",
+    "lat": -27.22472,
+    "lon": -55.83556,
+    "dias": [
+     267.9,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 267.9,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086255",
+    "nome": "Aeropuerto Carlos Miguel Gimenez",
+    "depto": "Ñeembucú",
+    "cidade": "Pilar",
+    "lat": -26.88117,
+    "lon": -58.31847,
+    "dias": [
+     240.9,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 240.9,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086295",
+    "nome": "Club Social Villa Permanente San Cosme y San Damián",
+    "depto": "Itapúa",
+    "cidade": "San Cosme y Damián",
+    "lat": -27.31454,
+    "lon": -56.33953,
+    "dias": [
+     189.9,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 189.9,
+    "ultima": "2026-12-17 00:00:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086297",
+    "nome": "Costanera Encarnación",
+    "depto": "Itapúa",
+    "cidade": "Encarnación",
+    "lat": -27.34065,
+    "lon": -55.86971,
+    "dias": [
+     186.5,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 186.6,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086299",
+    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
+    "depto": "Itapúa",
+    "cidade": "Hohenau",
+    "lat": -27.06164,
+    "lon": -55.64233,
+    "dias": [
+     168.8,
+     0.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 169.0,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086097",
+    "nome": "Aeropuerto Prof. Dr. Augusto Fuster",
+    "depto": "Amambay",
+    "cidade": "Pedro Juan Caballero",
+    "lat": -22.64032,
+    "lon": -55.83257,
+    "dias": [
+     3.2,
+     157.3,
+     0.1
+    ],
+    "mm24": 0.1,
+    "mm72": 160.6,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086260",
+    "nome": "2ª División de Caballería \"Gral. de Brigada Alfredo Patricio Ramos\"",
+    "depto": "Misiones",
+    "cidade": "San Juan Bautista de las Misiones",
+    "lat": -26.67059,
+    "lon": -57.13434,
+    "dias": [
+     146.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 146.2,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086291",
+    "nome": "Cabaña Don Zeno",
+    "depto": "Itapúa",
+    "cidade": "Trinidad",
+    "lat": -27.16357,
+    "lon": -55.66908,
+    "dias": [
+     118.8,
+     24.8,
+     0
+    ],
+    "mm24": 3.4,
+    "mm72": 143.6,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086090",
+    "nome": "Estancia Garay Kue",
+    "depto": "Concepción",
+    "cidade": "San Carlos del Apa",
+    "lat": -22.69212,
+    "lon": -57.36882,
+    "dias": [
+     88.8,
+     47.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 135.9,
+    "ultima": "2026-12-15 09:40:00",
+    "transmissao": "retraso_normal"
+   },
+   {
+    "cod": "0000086134",
+    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
+    "depto": "Concepción",
+    "cidade": "Concepción",
+    "lat": -23.44082,
+    "lon": -57.4303,
+    "dias": [
+     0.5,
+     101.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 101.7,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086262",
+    "nome": "Agriplus S.A. Arazape",
+    "depto": "Misiones",
+    "cidade": "San Miguel",
+    "lat": -26.59312,
+    "lon": -56.85183,
+    "dias": [
+     94.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 94.1,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086218",
+    "nome": "Aeropuerto Internacional Silvio Pettirossi",
+    "depto": "Central",
+    "cidade": "Luque",
+    "lat": -25.23582,
+    "lon": -57.51472,
+    "dias": [
+     85.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 85.2,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086267",
+    "nome": "Santa Inés (Itaipú) - Yuty",
+    "depto": "Caazapá",
+    "cidade": "Yuty",
+    "lat": -26.61814,
+    "lon": -56.24936,
+    "dias": [
+     82.7,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 82.8,
+    "ultima": "2026-12-16 23:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086192",
+    "nome": "Col. Nac. EMD Sebastián De Yegros",
+    "depto": "San Pedro",
+    "cidade": "San Estanislao",
+    "lat": -24.66523,
+    "lon": -56.45709,
+    "dias": [
+     76.3,
+     5,
+     0.1
+    ],
+    "mm24": 0.1,
+    "mm72": 81.4,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086285",
+    "nome": "Base Aérea Cnel. DEM José María Argaña",
+    "depto": "Itapúa",
+    "cidade": "Capitán Meza",
+    "lat": -26.83408,
+    "lon": -55.33176,
+    "dias": [
+     79.6,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 79.7,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086216",
+    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
+    "depto": "Central",
+    "cidade": "San Lorenzo",
+    "lat": -25.33619,
+    "lon": -57.51761,
+    "dias": [
+     79.1,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 79.2,
+    "ultima": "2026-12-16 23:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086268",
+    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
+    "depto": "Caazapá",
+    "cidade": "Caazapá",
+    "lat": -26.16986,
+    "lon": -56.35988,
+    "dias": [
+     77.6,
+     0.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 77.8,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086220",
+    "nome": "IPTA - Centro de Investigación Hernando Bertoni",
+    "depto": "Cordillera",
+    "cidade": "Caacupé",
+    "lat": -25.39023,
+    "lon": -57.18768,
+    "dias": [
+     73.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 73.2,
+    "ultima": "2026-12-16 23:10:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086234",
+    "nome": "Aeropuerto Cap. Walter Gwynn",
+    "depto": "Caaguazú",
+    "cidade": "Coronel Oviedo",
+    "lat": -25.51539,
+    "lon": -56.40836,
+    "dias": [
+     71.7,
+     0,
+     0.1
+    ],
+    "mm24": 0.1,
+    "mm72": 71.8,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086240",
+    "nome": "Establecimiento Miguel y Jesús",
+    "depto": "Paraguarí",
+    "cidade": "Quiindy",
+    "lat": -25.99692,
+    "lon": -57.22334,
+    "dias": [
+     71.6,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 71.6,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086281",
+    "nome": "Agro Serrana S.A.",
+    "depto": "Itapúa",
+    "cidade": "San Rafael del Paraná",
+    "lat": -26.47848,
+    "lon": -55.05147,
+    "dias": [
+     70.6,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 70.6,
+    "ultima": "2026-12-16 23:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086227",
+    "nome": "San José de los Arroyos",
+    "depto": "Caaguazú",
+    "cidade": "San José de los Arroyos",
+    "lat": -25.52852,
+    "lon": -56.7388,
+    "dias": [
+     67.7,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 67.7,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086185",
+    "nome": "Aeropuerto Mayor PAM Job Von Zastrow",
+    "depto": "San Pedro",
+    "cidade": "San Pedro del Ycuamandyyú",
+    "lat": -24.02908,
+    "lon": -57.02276,
+    "dias": [
+     44.4,
+     20.8,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 65.2,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086286",
+    "nome": "UNI - Facultad de Ciencias Agropecuarias y Forestales Filial Gral. Artigas",
+    "depto": "Itapúa",
+    "cidade": "General Artigas",
+    "lat": -26.93461,
+    "lon": -56.22985,
+    "dias": [
+     59.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 59.2,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086222",
+    "nome": "CNSB - San Bernardino",
+    "depto": "Cordillera",
+    "cidade": "San Bernardino",
+    "lat": -25.31272,
+    "lon": -57.30017,
+    "dias": [
+     58,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 58,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "4000086248",
+    "nome": "Cooperativa Unión Curupayty Ltda",
+    "depto": "Alto Paraná",
+    "cidade": "Santa Rosa del Monday",
+    "lat": -25.8425,
+    "lon": -54.9712,
+    "dias": [
+     50.8,
+     0,
+     0.2
+    ],
+    "mm24": 0.2,
+    "mm72": 51.0,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086248",
+    "nome": "Biblioteca Municipal de Ciudad del Este",
+    "depto": "Alto Paraná",
+    "cidade": "Ciudad del Este",
+    "lat": -25.51946,
+    "lon": -54.61239,
+    "dias": [
+     50.1,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 50.2,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086237",
+    "nome": "Juan Manuel Frutos",
+    "depto": "Caaguazú",
+    "cidade": "Dr. Juan Manuel Frutos",
+    "lat": -25.38612,
+    "lon": -55.83311,
+    "dias": [
+     47.3,
+     0.3,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 47.6,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086233",
+    "nome": "2ª División de Infantería “El Carmen”",
+    "depto": "Guairá",
+    "cidade": "Villarrica",
+    "lat": -25.75399,
+    "lon": -56.43803,
+    "dias": [
+     44.6,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 44.6,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086186",
+    "nome": "IPTA - Centro de Investigación para la Agricultura Familiar (CIAF)",
+    "depto": "San Pedro",
+    "cidade": "Choré",
+    "lat": -24.17885,
+    "lon": -56.60175,
+    "dias": [
+     28.8,
+     15.5,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 44.3,
+    "ultima": "2026-12-16 23:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086246",
+    "nome": "Aeropuerto Internacional Guarani",
+    "depto": "Alto Paraná",
+    "cidade": "Minga Guazú",
+    "lat": -25.44519,
+    "lon": -54.83566,
+    "dias": [
+     42.5,
+     1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 43.5,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086217",
+    "nome": "Centro Meteorológico Nacional",
+    "depto": "Central",
+    "cidade": "Asunción",
+    "lat": -25.28634,
+    "lon": -57.65532,
+    "dias": [
+     43.4,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 43.4,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086290",
+    "nome": "CECTEC - Centro Agroecológico Pirapey",
+    "depto": "Itapúa",
+    "cidade": "Edelira",
+    "lat": -26.64691,
+    "lon": -55.26713,
+    "dias": [
+     41.8,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 41.8,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086128",
+    "nome": "RC1 Cnel Valois Rivarola",
+    "depto": "Presidente Hayes",
+    "cidade": "Villa Hayes",
+    "lat": -23.4968,
+    "lon": -58.79067,
+    "dias": [
+     0.2,
+     39.8,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 40.0,
+    "ultima": "2026-12-15 18:50:00",
+    "transmissao": "retraso_normal"
+   },
+   {
+    "cod": "0000086179",
+    "nome": "TEE - Tropas Especiales del Ejercito, Cerrito",
+    "depto": "Presidente Hayes",
+    "cidade": "Benjamín Aceval",
+    "lat": -24.96289,
+    "lon": -57.55033,
+    "dias": [
+     34.5,
+     1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 35.5,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086247",
+    "nome": "Facultad de Ingeniería Agronómica - UNE",
+    "depto": "Alto Paraná",
+    "cidade": "Minga Guazú",
+    "lat": -25.49537,
+    "lon": -54.7727,
+    "dias": [
+     31.9,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 32.0,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086068",
+    "nome": "Aeropuerto Prof. Dr. Luis Maria Argaña",
+    "depto": "Boquerón",
+    "cidade": "Mariscal José Félix Estigarribia",
+    "lat": -22.03052,
+    "lon": -60.61867,
+    "dias": [
+     0.1,
+     28.9,
+     0.1
+    ],
+    "mm24": 0.1,
+    "mm72": 29.1,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "6000086278",
+    "nome": "Reserva Biológica Limoy (Itaipú)",
+    "depto": "Alto Paraná",
+    "cidade": "San Alberto",
+    "lat": -24.75895,
+    "lon": -54.45681,
+    "dias": [
+     21.4,
+     6.3,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 27.7,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086181",
+    "nome": "Centro de Investigación del Chaco Americano  - Fundación Manuel Gondra",
+    "depto": "Presidente Hayes",
+    "cidade": "Benjamín Aceval",
+    "lat": -24.96159,
+    "lon": -57.36856,
+    "dias": [
+     25.7,
+     1.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 26.8,
+    "ultima": "2026-12-16 22:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086034",
+    "nome": "Aeródromo Tte 1° Inocencio Herebia",
+    "depto": "Alto Paraguay",
+    "cidade": "Fuerte Olimpo",
+    "lat": -21.04186,
+    "lon": -57.87995,
+    "dias": [
+     0,
+     25.5,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 25.5,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086069",
+    "nome": "Municipalidad Filadelfia",
+    "depto": "Boquerón",
+    "cidade": "Filadelfia",
+    "lat": -22.36066,
+    "lon": -60.02515,
+    "dias": [
+     6.9,
+     15.9,
+     0.1
+    ],
+    "mm24": 0.1,
+    "mm72": 22.9,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086229",
+    "nome": "San Luis (Itaipú) - San Juan Nepomuceno",
+    "depto": "Caazapá",
+    "cidade": "San Juan Nepomuceno",
+    "lat": -26.10524,
+    "lon": -55.93874,
+    "dias": [
+     5.7,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 5.7,
+    "ultima": "2026-12-16 23:50:03",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086239",
+    "nome": "Unidad de Gestión de Riesgo - MAG - San Joaquín",
+    "depto": "Caaguazú",
+    "cidade": "San Joaquín",
+    "lat": -25.03439,
+    "lon": -56.04979,
+    "dias": [
+     0.8,
+     1.9,
+     1.1
+    ],
+    "mm24": 1.1,
+    "mm72": 3.8,
+    "ultima": "2026-12-16 23:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086088",
+    "nome": "Aeropuerto Municipal Vallemi",
+    "depto": "Concepción",
+    "cidade": "San Lázaro",
+    "lat": -22.1605,
+    "lon": -57.9427,
+    "dias": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "mm24": 0.7,
+    "mm72": 1.8,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0015226597",
+    "nome": "Campo Experimental Chaco Central Km 412 - IPTA",
+    "depto": "Presidente Hayes",
+    "cidade": "Tte. 1° Manuel Irala Fernández",
+    "lat": -22.67836,
+    "lon": -59.77103,
+    "dias": [
+     0,
+     0.4,
+     0.9
+    ],
+    "mm24": 1.1,
+    "mm72": 1.3,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "6000086281",
+    "nome": "Paranambu",
+    "depto": "Alto Paraná",
+    "cidade": "Ñacunday",
+    "lat": -25.98102,
+    "lon": -54.68118,
+    "dias": [
+     0.7,
+     0.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.9,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086210",
+    "nome": "Aeropuerto Cap. Bernardino Caballero",
+    "depto": "Canindeyú",
+    "cidade": "Salto del Guairá",
+    "lat": -24.03238,
+    "lon": -54.35352,
+    "dias": [
+     0.6,
+     0.3,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.9,
+    "ultima": "2026-12-16 23:50:00",
+    "transmissao": "actualizado"
+   }
+  ],
+  "ok": true
+ },
+ "refugios_ocupacao": {
+  "data": "2026-12-15",
+  "familias": 7302,
+  "serie": [
+   [
+    "2026-12-11",
+    3051
+   ],
+   [
+    "2026-12-12",
+    3454
+   ],
+   [
+    "2026-12-13",
+    3226
+   ],
+   [
+    "2026-12-14",
+    3007
+   ],
+   [
+    "2026-12-15",
+    7302
+   ],
+   [
+    "2026-12-16",
+    0
+   ]
+  ],
+  "parcial": [
+   "2026-12-16",
+   0
+  ],
+  "refugios": 101,
+  "capacidade": 8849,
+  "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano",
+  "dado_de": "2026-12-16T21:02:17-03:00",
+  "ok": true
+ },
+ "serie": [
+  [
+   "2026-10-17",
+   2.64
+  ],
+  [
+   "2026-10-18",
+   2.69
+  ],
+  [
+   "2026-10-19",
+   2.73
+  ],
+  [
+   "2026-10-20",
+   2.77
+  ],
+  [
+   "2026-10-21",
+   2.81
+  ],
+  [
+   "2026-10-22",
+   2.83
+  ],
+  [
+   "2026-10-23",
+   2.87
+  ],
+  [
+   "2026-10-24",
+   2.9
+  ],
+  [
+   "2026-10-25",
+   2.98
+  ],
+  [
+   "2026-10-26",
+   3.02
+  ],
+  [
+   "2026-10-27",
+   3.01
+  ],
+  [
+   "2026-10-28",
+   2.99
+  ],
+  [
+   "2026-10-29",
+   2.93
+  ],
+  [
+   "2026-10-30",
+   2.86
+  ],
+  [
+   "2026-10-31",
+   2.76
+  ],
+  [
+   "2026-11-01",
+   2.66
+  ],
+  [
+   "2026-11-02",
+   2.57
+  ],
+  [
+   "2026-11-03",
+   2.57
+  ],
+  [
+   "2026-11-04",
+   2.5
+  ],
+  [
+   "2026-11-05",
+   2.45
+  ],
+  [
+   "2026-11-06",
+   2.39
+  ],
+  [
+   "2026-11-07",
+   2.33
+  ],
+  [
+   "2026-11-08",
+   2.3
+  ],
+  [
+   "2026-11-09",
+   2.25
+  ],
+  [
+   "2026-11-10",
+   2.15
+  ],
+  [
+   "2026-11-11",
+   2.08
+  ],
+  [
+   "2026-11-12",
+   1.99
+  ],
+  [
+   "2026-11-13",
+   1.92
+  ],
+  [
+   "2026-11-14",
+   1.85
+  ],
+  [
+   "2026-11-15",
+   1.81
+  ],
+  [
+   "2026-11-16",
+   1.76
+  ],
+  [
+   "2026-11-17",
+   1.71
+  ],
+  [
+   "2026-11-18",
+   1.73
+  ],
+  [
+   "2026-11-19",
+   1.74
+  ],
+  [
+   "2026-11-20",
+   1.77
+  ],
+  [
+   "2026-11-21",
+   1.83
+  ],
+  [
+   "2026-11-22",
+   1.89
+  ],
+  [
+   "2026-11-23",
+   2.05
+  ],
+  [
+   "2026-11-24",
+   2.23
+  ],
+  [
+   "2026-11-25",
+   2.55
+  ],
+  [
+   "2026-11-26",
+   2.82
+  ],
+  [
+   "2026-11-27",
+   3.07
+  ],
+  [
+   "2026-11-28",
+   3.33
+  ],
+  [
+   "2026-11-29",
+   3.55
+  ],
+  [
+   "2026-11-30",
+   3.76
+  ],
+  [
+   "2026-12-01",
+   3.96
+  ],
+  [
+   "2026-12-02",
+   4.25
+  ],
+  [
+   "2026-12-03",
+   4.53
+  ],
+  [
+   "2026-12-04",
+   4.75
+  ],
+  [
+   "2026-12-05",
+   4.94
+  ],
+  [
+   "2026-12-06",
+   5.12
+  ],
+  [
+   "2026-12-07",
+   5.32
+  ],
+  [
+   "2026-12-08",
+   5.5
+  ],
+  [
+   "2026-12-09",
+   5.73
+  ],
+  [
+   "2026-12-10",
+   5.87
+  ],
+  [
+   "2026-12-11",
+   6.08
+  ],
+  [
+   "2026-12-12",
+   6.38
+  ],
+  [
+   "2026-12-13",
+   6.63
+  ],
+  [
+   "2026-12-14",
+   6.82
+  ],
+  [
+   "2026-12-15",
+   7.1
+  ],
+  [
+   "2026-12-16",
+   7.3
+  ]
+ ],
+ "serie_dado_de": "2026-12-16T21:02:17-03:00",
+ "conferencia": {
+  "municipal": 7.3,
+  "data": "2026-12-16",
+  "diferenca_cm": 0,
+  "ok": true
+ },
+ "rio": {
+  "nivel": 7.3,
+  "data": "2026-12-16",
+  "variacao_cm": 20,
+  "recorde": {
+   "nivel": 9.01,
+   "data": "1983-05-29"
+  },
+  "minimo": {
+   "nivel": -1.61,
+   "data": "2024-11-02"
+  },
+  "rio": "Río Paraguay",
+  "via": "tabla diaria de la DMH",
+  "ok": true,
+  "dado_de": "2026-12-16T21:02:17-03:00",
+  "estacao": "Asunción (puerto)",
+  "fonte": "DMH-DINAC (Armada y ANNP)",
+  "sobe_desde": "2026-11-17"
+ },
+ "normal": {
+  "p10": 1.15,
+  "p90": 5.28,
+  "media": 2.81,
+  "dia": "17/12",
+  "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
+  "dado_de": "2026-12-16T21:02:17-03:00"
+ },
+ "portos": [
+  {
+   "nome": "Puerto Ladario - Brasil",
+   "nivel": 1.52,
+   "data": "2026-12-15",
+   "variacao_cm": 0,
+   "recorde": {
+    "nivel": 4.24,
+    "data": "2023-07-18"
+   },
+   "minimo": {
+    "nivel": -0.68,
+    "data": "2024-10-16"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Puerto Murtinho - Brasil",
+   "nivel": 6.63,
+   "data": "2026-12-15",
+   "variacao_cm": 18,
+   "recorde": {
+    "nivel": 9.75,
+    "data": "1982-06-26"
+   },
+   "minimo": {
+    "nivel": 0.53,
+    "data": "2024-10-24"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Cáceres - Brasil",
+   "nivel": 2.1,
+   "data": "2026-12-15",
+   "variacao_cm": -6,
+   "recorde": {
+    "nivel": 5.47,
+    "data": "2023-03-29"
+   },
+   "minimo": {
+    "nivel": 0.26,
+    "data": "2021-09-27"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Isla Margarita",
+   "nivel": 6.8,
+   "data": "2026-12-16",
+   "variacao_cm": 21,
+   "recorde": {
+    "nivel": 7.7,
+    "data": "2018-03-12"
+   },
+   "minimo": {
+    "nivel": 0.54,
+    "data": "2024-10-23"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Fuerte Olimpo",
+   "nivel": 6.34,
+   "data": "2026-12-16",
+   "variacao_cm": 5,
+   "recorde": {
+    "nivel": 9.6,
+    "data": "1988-06-09"
+   },
+   "minimo": {
+    "nivel": -1.58,
+    "data": "1971-10-26"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Bahía Negra",
+   "nivel": 4.24,
+   "data": "2026-12-16",
+   "variacao_cm": 8,
+   "recorde": {
+    "nivel": 6.95,
+    "data": "1982-06-13"
+   },
+   "minimo": {
+    "nivel": -1.32,
+    "data": "1971-09-26"
+   },
+   "rio": "Río Paraguay",
+   "normal": {
+    "p10": 0.63,
+    "p90": 2.92,
+    "media": 1.75,
+    "dia": "17/12"
+   }
+  },
+  {
+   "nome": "Vallemi",
+   "nivel": 7.14,
+   "data": "2026-12-16",
+   "variacao_cm": 24,
+   "recorde": {
+    "nivel": 8.56,
+    "data": "1982-06-24"
+   },
+   "minimo": {
+    "nivel": 0.42,
+    "data": "1971-09-24"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Concepción",
+   "nivel": 8.1,
+   "data": "2026-12-16",
+   "variacao_cm": 23,
+   "recorde": {
+    "nivel": 8.66,
+    "data": "1992-05-20"
+   },
+   "minimo": {
+    "nivel": 0.34,
+    "data": "1968-01-07"
+   },
+   "rio": "Río Paraguay",
+   "normal": {
+    "p10": 1.43,
+    "p90": 5.28,
+    "media": 2.97,
+    "dia": "17/12"
+   }
+  },
+  {
+   "nome": "Rosario",
+   "nivel": 8.02,
+   "data": "2026-12-16",
+   "variacao_cm": 16,
+   "recorde": {
+    "nivel": 8.03,
+    "data": "1983-06-03"
+   },
+   "minimo": {
+    "nivel": -0.62,
+    "data": "2024-10-30"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Puerto Antequera",
+   "nivel": 6.98,
+   "data": "2026-12-12",
+   "variacao_cm": 19,
+   "recorde": {
+    "nivel": 6.98,
+    "data": "2026-12-12"
+   },
+   "minimo": {
+    "nivel": -0.49,
+    "data": "2024-10-31"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Villeta",
+   "nivel": 7.32,
+   "data": "2026-12-16",
+   "variacao_cm": 17,
+   "recorde": {
+    "nivel": 8.94,
+    "data": "1983-05-30"
+   },
+   "minimo": {
+    "nivel": -1.21,
+    "data": "2024-11-01"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Asunción",
+   "nivel": 7.3,
+   "data": "2026-12-16",
+   "variacao_cm": 20,
+   "recorde": {
+    "nivel": 9.01,
+    "data": "1983-05-29"
+   },
+   "minimo": {
+    "nivel": -1.61,
+    "data": "2024-11-02"
+   },
+   "rio": "Río Paraguay",
+   "normal": {
+    "p10": 1.15,
+    "p90": 5.28,
+    "media": 2.81,
+    "dia": "17/12"
+   }
+  },
+  {
+   "nome": "Ita Enramada",
+   "nivel": 7.6,
+   "data": "2026-12-16",
+   "variacao_cm": 17,
+   "recorde": {
+    "nivel": 7.6,
+    "data": "2026-12-16"
+   },
+   "minimo": {
+    "nivel": -1.04,
+    "data": "2024-11-01"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Humaitá",
+   "nivel": 6.75,
+   "data": "2026-12-16",
+   "variacao_cm": 16,
+   "recorde": {
+    "nivel": 7.74,
+    "data": "2019-06-07"
+   },
+   "minimo": {
+    "nivel": -0.25,
+    "data": "2021-10-02"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Alberdi",
+   "nivel": 7.78,
+   "data": "2026-12-16",
+   "variacao_cm": 21,
+   "recorde": {
+    "nivel": 10.14,
+    "data": "1992-06-10"
+   },
+   "minimo": {
+    "nivel": -0.77,
+    "data": "2024-11-08"
+   },
+   "rio": "Río Paraguay",
+   "normal": {
+    "p10": 1.95,
+    "p90": 7.19,
+    "media": 3.87,
+    "dia": "17/12"
+   }
+  },
+  {
+   "nome": "Pilar",
+   "nivel": 7.41,
+   "data": "2026-12-16",
+   "variacao_cm": 14,
+   "recorde": {
+    "nivel": 10.05,
+    "data": "1983-05-29"
+   },
+   "minimo": {
+    "nivel": -0.49,
+    "data": "1944-10-06"
+   },
+   "rio": "Río Paraguay"
+  },
+  {
+   "nome": "Puerto Tigre",
+   "nivel": 6.52,
+   "data": "2026-12-16",
+   "variacao_cm": 22,
+   "recorde": {
+    "nivel": 7.91,
+    "data": "2026-11-27"
+   },
+   "minimo": {
+    "nivel": 2.01,
+    "data": "2026-04-09"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Salto del Guairá",
+   "nivel": 7.37,
+   "data": "2026-12-16",
+   "variacao_cm": 38,
+   "recorde": {
+    "nivel": 21.37,
+    "data": "2026-12-09"
+   },
+   "minimo": {
+    "nivel": 3.16,
+    "data": "2020-12-13"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Ciudad del Este",
+   "nivel": 27.25,
+   "data": "2026-12-15",
+   "variacao_cm": 108,
+   "recorde": {
+    "nivel": 32.96,
+    "data": "2026-10-15"
+   },
+   "minimo": {
+    "nivel": 2.71,
+    "data": "2021-07-05"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Cerrito",
+   "nivel": 6.0,
+   "data": "2026-12-16",
+   "variacao_cm": 40,
+   "recorde": {
+    "nivel": 6.9,
+    "data": "2026-10-20"
+   },
+   "minimo": {
+    "nivel": -0.4,
+    "data": "2021-12-29"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Ita Pirú",
+   "nivel": 8.28,
+   "data": "2026-12-16",
+   "variacao_cm": 28,
+   "recorde": {
+    "nivel": 9.94,
+    "data": "2021-05-08"
+   },
+   "minimo": {
+    "nivel": 0.02,
+    "data": "2022-02-04"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Paso de Patria",
+   "nivel": 7.1,
+   "data": "2026-12-16",
+   "variacao_cm": 22,
+   "recorde": {
+    "nivel": 9.83,
+    "data": "2025-09-20"
+   },
+   "minimo": {
+    "nivel": 0.01,
+    "data": "2022-01-13"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Ayolas",
+   "nivel": 6.31,
+   "data": "2026-12-16",
+   "variacao_cm": 44,
+   "recorde": {
+    "nivel": 6.65,
+    "data": "1997-02-07"
+   },
+   "minimo": {
+    "nivel": 0.0,
+    "data": "2007-09-13"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Panchito López",
+   "nivel": 6.76,
+   "data": "2026-12-16",
+   "variacao_cm": 51,
+   "recorde": {
+    "nivel": 7.23,
+    "data": "2026-10-19"
+   },
+   "minimo": {
+    "nivel": 0.1,
+    "data": "2020-10-23"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Coratei",
+   "nivel": 6.05,
+   "data": "2026-12-16",
+   "variacao_cm": 36,
+   "recorde": {
+    "nivel": 7.71,
+    "data": "2026-12-03"
+   },
+   "minimo": {
+    "nivel": -0.29,
+    "data": "2022-02-22"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Ita Corá",
+   "nivel": 7.54,
+   "data": "2026-12-16",
+   "variacao_cm": 24,
+   "recorde": {
+    "nivel": 8.45,
+    "data": "2026-10-22"
+   },
+   "minimo": {
+    "nivel": 0.6,
+    "data": "2021-05-24"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "San Cosme y San Damían",
+   "nivel": 9.9,
+   "data": "2026-12-16",
+   "variacao_cm": 0,
+   "recorde": {
+    "nivel": 10.38,
+    "data": "2026-10-18"
+   },
+   "minimo": {
+    "nivel": 0.75,
+    "data": "2025-03-28"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Encarnación",
+   "nivel": 10.3,
+   "data": "2026-12-16",
+   "variacao_cm": -5,
+   "recorde": {
+    "nivel": 12.0,
+    "data": "2023-12-31"
+   },
+   "minimo": {
+    "nivel": 3.1,
+    "data": "2026-04-11"
+   },
+   "rio": "Río Paraná"
+  },
+  {
+   "nome": "Pozo Hondo",
+   "nivel": 3.12,
+   "data": "2026-12-16",
+   "variacao_cm": 6,
+   "recorde": {
+    "nivel": 5.73,
+    "data": "2026-01-24"
+   },
+   "minimo": {
+    "nivel": 0.0,
+    "data": "2024-12-10"
+   },
+   "rio": "Río Pilcomayo"
+  },
+  {
+   "nome": "Villa Florida",
+   "nivel": 0.32,
+   "data": "2025-02-28",
+   "variacao_cm": 32,
+   "recorde": {
+    "nivel": 5.66,
+    "data": "2023-11-07"
+   },
+   "minimo": {
+    "nivel": -0.01,
+    "data": "2023-02-14"
+   },
+   "rio": "Río Tebicuary"
+  },
+  {
+   "nome": "Estación Arirai",
+   "nivel": 5.22,
+   "data": "2026-12-15",
+   "variacao_cm": 6,
+   "recorde": {
+    "nivel": 6.78,
+    "data": "2023-07-29"
+   },
+   "minimo": {
+    "nivel": 2.06,
+    "data": "2024-10-09"
+   },
+   "rio": "Río Negro"
+  }
+ ],
+ "portos_dado_de": "2026-12-16T21:02:17-03:00",
+ "normais_portos": {
+  "Asunción": {
+   "p10": 1.15,
+   "p90": 5.28,
+   "media": 2.81,
+   "dia": "17/12"
+  },
+  "Alberdi": {
+   "p10": 1.95,
+   "p90": 7.19,
+   "media": 3.87,
+   "dia": "17/12"
+  },
+  "Bahía Negra": {
+   "p10": 0.63,
+   "p90": 2.92,
+   "media": 1.75,
+   "dia": "17/12"
+  },
+  "Concepción": {
+   "p10": 1.43,
+   "p90": 5.28,
+   "media": 2.97,
+   "dia": "17/12"
+  }
+ },
+ "fonte_portos": "DMH-DINAC, tabla diaria de estaciones convencionales (datos de la Armada, la ANNP, el MADES, el MOPC y la DMH)",
+ "alerta_rio": {
+  "cor": "naranja",
+  "acao": "Prepárate para salir",
+  "cota": 5.5,
+  "rotulo": "Cota crítica (alerta roja municipal)",
+  "nivel": 7.3,
+  "leitura": "2026-12-16",
+  "vigente_hasta": "2026-12-18T00:00:00-03:00",
+  "validade_regra": "Hasta la próxima lectura diaria de la DMH (máximo 48 h desde la lectura)"
+ },
+ "cap": {
+  "via": "alerta CAP de la DMH",
+  "numero": "",
+  "titulo": "Sistemas de tormentas",
+  "evento": "Lluvia, granizo y tormentas electricas",
+  "detalhe": "Lluvias: Acumulados de entre 60 y 100 mm y puntualmente superiores. Vientos: rafagas en torno a los 90 km/h y puntualmente superiores. Tormentas electricas: con alta frecuencia sobre el area. Granizos: Ocasional caida en forma puntual.",
+  "severidade": "Severa",
+  "zona": "",
+  "departamentos": "",
+  "emitido": "2026-12-13T09:42:08-03:00",
+  "vigente_hasta": "2026-12-16T03:00:00-03:00",
+  "validade_regra": "Fin indicado por la DMH en la alerta CAP",
+  "link": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-13-12-42-08.xml",
+  "areas": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "area": "Mapa 1 - Naranja"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -54.2597,
+         -24.3463
+        ],
+        [
+         -54.2788,
+         -24.2937
+        ],
+        [
+         -54.328,
+         -24.2373
+        ],
+        [
+         -54.3461,
+         -24.1525
+        ],
+        [
+         -54.3352,
+         -24.1144
+        ],
+        [
+         -54.2802,
+         -24.0673
+        ],
+        [
+         -54.2906,
+         -24.0263
+        ],
+        [
+         -54.316,
+         -24.0041
+        ],
+        [
+         -54.3516,
+         -24.0078
+        ],
+        [
+         -54.3836,
+         -23.9868
+        ],
+        [
+         -54.4399,
+         -23.9044
+        ],
+        [
+         -54.4872,
+         -23.9037
+        ],
+        [
+         -54.493,
+         -23.8852
+        ],
+        [
+         -54.5389,
+         -23.8692
+        ],
+        [
+         -54.5686,
+         -23.8745
+        ],
+        [
+         -54.5645,
+         -23.8543
+        ],
+        [
+         -54.5842,
+         -23.8371
+        ],
+        [
+         -54.6097,
+         -23.8514
+        ],
+        [
+         -54.6695,
+         -23.8126
+        ],
+        [
+         -54.7052,
+         -23.8647
+        ],
+        [
+         -54.7592,
+         -23.8568
+        ],
+        [
+         -54.8144,
+         -23.8905
+        ],
+        [
+         -54.8364,
+         -23.884
+        ],
+        [
+         -54.85,
+         -23.9083
+        ],
+        [
+         -54.891,
+         -23.9003
+        ],
+        [
+         -54.927,
+         -23.9249
+        ],
+        [
+         -54.9254,
+         -23.9603
+        ],
+        [
+         -54.9412,
+         -23.9686
+        ],
+        [
+         -54.9987,
+         -23.9576
+        ],
+        [
+         -55.0624,
+         -23.9933
+        ],
+        [
+         -55.1072,
+         -23.9619
+        ],
+        [
+         -55.1382,
+         -23.987
+        ],
+        [
+         -55.1984,
+         -23.9867
+        ],
+        [
+         -55.229,
+         -24.014
+        ],
+        [
+         -55.3042,
+         -23.965
+        ],
+        [
+         -55.3455,
+         -23.9946
+        ],
+        [
+         -55.3784,
+         -23.9706
+        ],
+        [
+         -55.4029,
+         -23.9742
+        ],
+        [
+         -55.4328,
+         -23.9407
+        ],
+        [
+         -55.4279,
+         -23.9263
+        ],
+        [
+         -55.4464,
+         -23.9168
+        ],
+        [
+         -55.4416,
+         -23.8292
+        ],
+        [
+         -55.4539,
+         -23.8192
+        ],
+        [
+         -55.4302,
+         -23.7901
+        ],
+        [
+         -55.4472,
+         -23.7602
+        ],
+        [
+         -55.4363,
+         -23.7168
+        ],
+        [
+         -55.4635,
+         -23.712
+        ],
+        [
+         -55.4841,
+         -23.6402
+        ],
+        [
+         -55.54,
+         -23.6251
+        ],
+        [
+         -55.5266,
+         -23.5673
+        ],
+        [
+         -55.5622,
+         -23.4762
+        ],
+        [
+         -55.5451,
+         -23.4772
+        ],
+        [
+         -55.5448,
+         -23.4493
+        ],
+        [
+         -55.5045,
+         -23.3785
+        ],
+        [
+         -55.556,
+         -23.3163
+        ],
+        [
+         -55.5532,
+         -23.2795
+        ],
+        [
+         -55.5227,
+         -23.2597
+        ],
+        [
+         -55.5462,
+         -23.2201
+        ],
+        [
+         -55.5233,
+         -23.1978
+        ],
+        [
+         -55.5431,
+         -23.1808
+        ],
+        [
+         -55.5419,
+         -23.1561
+        ],
+        [
+         -55.5735,
+         -23.1433
+        ],
+        [
+         -55.5968,
+         -23.1526
+        ],
+        [
+         -55.5998,
+         -23.1042
+        ],
+        [
+         -55.617,
+         -23.0817
+        ],
+        [
+         -55.6112,
+         -23.0477
+        ],
+        [
+         -55.6394,
+         -23.0259
+        ],
+        [
+         -55.622,
+         -22.9845
+        ],
+        [
+         -55.6476,
+         -22.9499
+        ],
+        [
+         -55.6659,
+         -22.8525
+        ],
+        [
+         -55.6523,
+         -22.7923
+        ],
+        [
+         -55.6181,
+         -22.7675
+        ],
+        [
+         -55.6144,
+         -22.6551
+        ],
+        [
+         -55.6313,
+         -22.6206
+        ],
+        [
+         -55.7236,
+         -22.5518
+        ],
+        [
+         -55.7529,
+         -22.4748
+        ],
+        [
+         -55.7339,
+         -22.4415
+        ],
+        [
+         -55.7467,
+         -22.3841
+        ],
+        [
+         -55.7911,
+         -22.3885
+        ],
+        [
+         -55.8533,
+         -22.2803
+        ],
+        [
+         -55.9285,
+         -22.2784
+        ],
+        [
+         -55.9495,
+         -22.2931
+        ],
+        [
+         -55.9834,
+         -22.2787
+        ],
+        [
+         -56.0101,
+         -22.2946
+        ],
+        [
+         -56.1177,
+         -22.2704
+        ],
+        [
+         -56.1657,
+         -22.2884
+        ],
+        [
+         -56.1936,
+         -22.2712
+        ],
+        [
+         -56.21,
+         -22.278
+        ],
+        [
+         -56.2382,
+         -22.2365
+        ],
+        [
+         -56.3169,
+         -22.2182
+        ],
+        [
+         -56.3647,
+         -22.1696
+        ],
+        [
+         -56.3939,
+         -22.0745
+        ],
+        [
+         -56.5076,
+         -22.0962
+        ],
+        [
+         -56.5254,
+         -22.1209
+        ],
+        [
+         -56.5196,
+         -22.1408
+        ],
+        [
+         -56.5571,
+         -22.1691
+        ],
+        [
+         -56.5567,
+         -22.1965
+        ],
+        [
+         -56.6424,
+         -22.2444
+        ],
+        [
+         -56.6368,
+         -22.2633
+        ],
+        [
+         -56.6795,
+         -22.2463
+        ],
+        [
+         -56.6829,
+         -22.2215
+        ],
+        [
+         -56.7035,
+         -22.217
+        ],
+        [
+         -56.6953,
+         -22.2309
+        ],
+        [
+         -56.7205,
+         -22.2649
+        ],
+        [
+         -56.7471,
+         -22.2358
+        ],
+        [
+         -56.7767,
+         -22.2605
+        ],
+        [
+         -56.7933,
+         -22.2424
+        ],
+        [
+         -56.8028,
+         -22.2835
+        ],
+        [
+         -56.8412,
+         -22.3014
+        ],
+        [
+         -56.8802,
+         -22.2775
+        ],
+        [
+         -56.8833,
+         -22.2475
+        ],
+        [
+         -56.9056,
+         -22.2664
+        ],
+        [
+         -56.9265,
+         -22.2498
+        ],
+        [
+         -56.9475,
+         -22.2558
+        ],
+        [
+         -56.9588,
+         -22.2379
+        ],
+        [
+         -56.9869,
+         -22.2425
+        ],
+        [
+         -56.9964,
+         -22.2224
+        ],
+        [
+         -57.044,
+         -22.2427
+        ],
+        [
+         -57.0597,
+         -22.2295
+        ],
+        [
+         -57.0826,
+         -22.2511
+        ],
+        [
+         -57.1123,
+         -22.2412
+        ],
+        [
+         -57.1101,
+         -22.2254
+        ],
+        [
+         -57.1839,
+         -22.2364
+        ],
+        [
+         -57.2014,
+         -22.2109
+        ],
+        [
+         -57.2378,
+         -22.2513
+        ],
+        [
+         -57.2914,
+         -22.2186
+        ],
+        [
+         -57.3203,
+         -22.2459
+        ],
+        [
+         -57.3352,
+         -22.2291
+        ],
+        [
+         -57.3743,
+         -22.2322
+        ],
+        [
+         -57.3776,
+         -22.2127
+        ],
+        [
+         -57.407,
+         -22.1977
+        ],
+        [
+         -57.4887,
+         -22.1913
+        ],
+        [
+         -57.5216,
+         -22.1683
+        ],
+        [
+         -57.5403,
+         -22.1811
+        ],
+        [
+         -57.5802,
+         -22.1753
+        ],
+        [
+         -57.5843,
+         -22.1405
+        ],
+        [
+         -57.6123,
+         -22.1245
+        ],
+        [
+         -57.6115,
+         -22.0945
+        ],
+        [
+         -57.6527,
+         -22.1071
+        ],
+        [
+         -57.7073,
+         -22.0908
+        ],
+        [
+         -57.7172,
+         -22.1135
+        ],
+        [
+         -57.7382,
+         -22.1028
+        ],
+        [
+         -57.7394,
+         -22.1345
+        ],
+        [
+         -57.7792,
+         -22.125
+        ],
+        [
+         -57.804,
+         -22.1511
+        ],
+        [
+         -57.8281,
+         -22.1202
+        ],
+        [
+         -57.8633,
+         -22.1374
+        ],
+        [
+         -57.93,
+         -22.1205
+        ],
+        [
+         -57.922,
+         -22.1078
+        ],
+        [
+         -57.9416,
+         -22.0831
+        ],
+        [
+         -57.993,
+         -22.0869
+        ],
+        [
+         -57.984,
+         -22.0653
+        ],
+        [
+         -58.009,
+         -22.0378
+        ],
+        [
+         -57.9661,
+         -22.0051
+        ],
+        [
+         -57.9366,
+         -21.9248
+        ],
+        [
+         -57.9492,
+         -21.902
+        ],
+        [
+         -57.9136,
+         -21.884
+        ],
+        [
+         -57.9657,
+         -21.8517
+        ],
+        [
+         -57.9333,
+         -21.8271
+        ],
+        [
+         -57.9089,
+         -21.7735
+        ],
+        [
+         -57.9469,
+         -21.7425
+        ],
+        [
+         -57.8836,
+         -21.6893
+        ],
+        [
+         -57.9333,
+         -21.6535
+        ],
+        [
+         -57.9416,
+         -21.6196
+        ],
+        [
+         -57.915,
+         -21.5887
+        ],
+        [
+         -57.9596,
+         -21.562
+        ],
+        [
+         -57.968,
+         -21.5255
+        ],
+        [
+         -57.9265,
+         -21.4695
+        ],
+        [
+         -57.909,
+         -21.4044
+        ],
+        [
+         -57.8543,
+         -21.3352
+        ],
+        [
+         -57.8553,
+         -21.3163
+        ],
+        [
+         -57.8979,
+         -21.3055
+        ],
+        [
+         -57.9216,
+         -21.2806
+        ],
+        [
+         -57.8535,
+         -21.2272
+        ],
+        [
+         -57.8642,
+         -21.1378
+        ],
+        [
+         -57.8463,
+         -21.0963
+        ],
+        [
+         -57.8686,
+         -21.0467
+        ],
+        [
+         -57.8175,
+         -20.9809
+        ],
+        [
+         -57.8189,
+         -20.9418
+        ],
+        [
+         -57.8648,
+         -20.948
+        ],
+        [
+         -57.8882,
+         -20.9073
+        ],
+        [
+         -57.9274,
+         -20.9016
+        ],
+        [
+         -57.8547,
+         -20.8351
+        ],
+        [
+         -57.8971,
+         -20.7893
+        ],
+        [
+         -57.9617,
+         -20.7929
+        ],
+        [
+         -57.9358,
+         -20.7472
+        ],
+        [
+         -57.8671,
+         -20.7492
+        ],
+        [
+         -57.87,
+         -20.726
+        ],
+        [
+         -57.9217,
+         -20.6646
+        ],
+        [
+         -57.9556,
+         -20.7041
+        ],
+        [
+         -57.9867,
+         -20.7021
+        ],
+        [
+         -57.9701,
+         -20.6447
+        ],
+        [
+         -58.0122,
+         -20.6144
+        ],
+        [
+         -57.9952,
+         -20.5635
+        ],
+        [
+         -58.0194,
+         -20.5154
+        ],
+        [
+         -57.999,
+         -20.4358
+        ],
+        [
+         -58.0217,
+         -20.4024
+        ],
+        [
+         -58.0711,
+         -20.3891
+        ],
+        [
+         -58.0869,
+         -20.3666
+        ],
+        [
+         -58.1029,
+         -20.321
+        ],
+        [
+         -58.0934,
+         -20.2575
+        ],
+        [
+         -58.1175,
+         -20.249
+        ],
+        [
+         -58.1444,
+         -20.272
+        ],
+        [
+         -58.1613,
+         -20.2603
+        ],
+        [
+         -58.1651,
+         -20.2299
+        ],
+        [
+         -58.1219,
+         -20.1923
+        ],
+        [
+         -58.1681,
+         -20.1729
+        ],
+        [
+         -58.1382,
+         -20.1521
+        ],
+        [
+         -58.1388,
+         -20.1201
+        ],
+        [
+         -58.1639,
+         -20.077
+        ],
+        [
+         -58.1579,
+         -20.0433
+        ],
+        [
+         -58.1763,
+         -20.0292
+        ],
+        [
+         -58.1865,
+         -19.9704
+        ],
+        [
+         -58.2143,
+         -19.9534
+        ],
+        [
+         -58.1966,
+         -19.9262
+        ],
+        [
+         -58.2021,
+         -19.8634
+        ],
+        [
+         -58.1766,
+         -19.8394
+        ],
+        [
+         -58.7139,
+         -20.0041
+        ],
+        [
+         -59.0244,
+         -20.0651
+        ],
+        [
+         -59.239,
+         -20.0777
+        ],
+        [
+         -59.9444,
+         -20.0625
+        ],
+        [
+         -60.4755,
+         -20.0336
+        ],
+        [
+         -60.8891,
+         -19.9763
+        ],
+        [
+         -61.3404,
+         -19.8731
+        ],
+        [
+         -61.7762,
+         -19.7339
+        ],
+        [
+         -61.9225,
+         -20.0892
+        ],
+        [
+         -62.2663,
+         -20.5632
+        ],
+        [
+         -62.2609,
+         -21.0586
+        ],
+        [
+         -62.6401,
+         -22.2364
+        ],
+        [
+         -62.6294,
+         -22.2662
+        ],
+        [
+         -62.6402,
+         -22.2997
+        ],
+        [
+         -62.6214,
+         -22.2913
+        ],
+        [
+         -62.5624,
+         -22.3244
+        ],
+        [
+         -62.5401,
+         -22.3739
+        ],
+        [
+         -62.4744,
+         -22.3759
+        ],
+        [
+         -62.4612,
+         -22.4129
+        ],
+        [
+         -62.4185,
+         -22.4238
+        ],
+        [
+         -62.4055,
+         -22.4497
+        ],
+        [
+         -62.394,
+         -22.4409
+        ],
+        [
+         -62.4,
+         -22.4535
+        ],
+        [
+         -62.378,
+         -22.4799
+        ],
+        [
+         -62.3513,
+         -22.4513
+        ],
+        [
+         -62.3387,
+         -22.481
+        ],
+        [
+         -62.2869,
+         -22.4776
+        ],
+        [
+         -62.2964,
+         -22.5191
+        ],
+        [
+         -62.2659,
+         -22.5141
+        ],
+        [
+         -62.2236,
+         -22.5492
+        ],
+        [
+         -62.2493,
+         -22.5761
+        ],
+        [
+         -62.2408,
+         -22.5925
+        ],
+        [
+         -62.2619,
+         -22.6023
+        ],
+        [
+         -62.2345,
+         -22.6124
+        ],
+        [
+         -62.236,
+         -22.6468
+        ],
+        [
+         -62.2028,
+         -22.6506
+        ],
+        [
+         -62.218,
+         -22.6563
+        ],
+        [
+         -62.1982,
+         -22.6668
+        ],
+        [
+         -62.2072,
+         -22.7041
+        ],
+        [
+         -62.1913,
+         -22.7187
+        ],
+        [
+         -62.1739,
+         -22.7107
+        ],
+        [
+         -62.1481,
+         -22.7472
+        ],
+        [
+         -62.1669,
+         -22.7459
+        ],
+        [
+         -62.1571,
+         -22.7603
+        ],
+        [
+         -62.132,
+         -22.7595
+        ],
+        [
+         -62.1354,
+         -22.7913
+        ],
+        [
+         -62.1127,
+         -22.7954
+        ],
+        [
+         -62.1067,
+         -22.8213
+        ],
+        [
+         -62.0829,
+         -22.8133
+        ],
+        [
+         -62.0713,
+         -22.8531
+        ],
+        [
+         -62.059,
+         -22.8394
+        ],
+        [
+         -62.0602,
+         -22.8596
+        ],
+        [
+         -62.0367,
+         -22.8772
+        ],
+        [
+         -62.0374,
+         -22.914
+        ],
+        [
+         -62.0218,
+         -22.9057
+        ],
+        [
+         -62.0297,
+         -22.9267
+        ],
+        [
+         -61.9997,
+         -22.9287
+        ],
+        [
+         -62.0079,
+         -22.9938
+        ],
+        [
+         -61.9866,
+         -23.0161
+        ],
+        [
+         -61.9264,
+         -23.068
+        ],
+        [
+         -61.8563,
+         -23.0888
+        ],
+        [
+         -61.8166,
+         -23.1254
+        ],
+        [
+         -61.813,
+         -23.1502
+        ],
+        [
+         -61.7663,
+         -23.1589
+        ],
+        [
+         -61.7444,
+         -23.1872
+        ],
+        [
+         -61.7348,
+         -23.2404
+        ],
+        [
+         -61.7105,
+         -23.2424
+        ],
+        [
+         -61.6711,
+         -23.2851
+        ],
+        [
+         -61.605,
+         -23.2866
+        ],
+        [
+         -61.5644,
+         -23.3108
+        ],
+        [
+         -61.5512,
+         -23.3455
+        ],
+        [
+         -61.51,
+         -23.3479
+        ],
+        [
+         -61.5251,
+         -23.3703
+        ],
+        [
+         -61.4935,
+         -23.4215
+        ],
+        [
+         -61.4456,
+         -23.4211
+        ],
+        [
+         -61.3914,
+         -23.4574
+        ],
+        [
+         -61.3531,
+         -23.4472
+        ],
+        [
+         -61.3454,
+         -23.4683
+        ],
+        [
+         -61.3172,
+         -23.471
+        ],
+        [
+         -61.2944,
+         -23.4947
+        ],
+        [
+         -61.2831,
+         -23.4874
+        ],
+        [
+         -61.2783,
+         -23.517
+        ],
+        [
+         -61.242,
+         -23.5458
+        ],
+        [
+         -61.2111,
+         -23.5537
+        ],
+        [
+         -61.1833,
+         -23.539
+        ],
+        [
+         -61.1508,
+         -23.5807
+        ],
+        [
+         -61.1216,
+         -23.5857
+        ],
+        [
+         -61.0877,
+         -23.6139
+        ],
+        [
+         -61.1006,
+         -23.6573
+        ],
+        [
+         -61.0812,
+         -23.6714
+        ],
+        [
+         -61.0825,
+         -23.6896
+        ],
+        [
+         -61.0139,
+         -23.7606
+        ],
+        [
+         -61.0205,
+         -23.7716
+        ],
+        [
+         -60.992,
+         -23.8086
+        ],
+        [
+         -60.9594,
+         -23.8197
+        ],
+        [
+         -60.9346,
+         -23.8089
+        ],
+        [
+         -60.8484,
+         -23.8706
+        ],
+        [
+         -60.7931,
+         -23.8626
+        ],
+        [
+         -60.8045,
+         -23.8854
+        ],
+        [
+         -60.7891,
+         -23.8682
+        ],
+        [
+         -60.7415,
+         -23.8736
+        ],
+        [
+         -60.6279,
+         -23.9245
+        ],
+        [
+         -60.5892,
+         -23.9156
+        ],
+        [
+         -60.586,
+         -23.9564
+        ],
+        [
+         -60.4416,
+         -23.9756
+        ],
+        [
+         -60.3845,
+         -24.0081
+        ],
+        [
+         -60.3688,
+         -24.0336
+        ],
+        [
+         -60.2614,
+         -24.0493
+        ],
+        [
+         -60.153,
+         -24.0393
+        ],
+        [
+         -60.0675,
+         -24.009
+        ],
+        [
+         -60.0074,
+         -24.0277
+        ],
+        [
+         -59.4752,
+         -24.3331
+        ],
+        [
+         -59.4209,
+         -24.4092
+        ],
+        [
+         -59.3731,
+         -24.423
+        ],
+        [
+         -59.3507,
+         -24.483
+        ],
+        [
+         -59.2574,
+         -24.5197
+        ],
+        [
+         -59.2411,
+         -24.5463
+        ],
+        [
+         -59.1858,
+         -24.5635
+        ],
+        [
+         -59.1281,
+         -24.618
+        ],
+        [
+         -59.0643,
+         -24.6276
+        ],
+        [
+         -59.0237,
+         -24.6602
+        ],
+        [
+         -58.9727,
+         -24.6623
+        ],
+        [
+         -58.8077,
+         -24.7724
+        ],
+        [
+         -58.7268,
+         -24.7743
+        ],
+        [
+         -58.7084,
+         -24.8105
+        ],
+        [
+         -58.6886,
+         -24.8102
+        ],
+        [
+         -58.6733,
+         -24.8316
+        ],
+        [
+         -58.5737,
+         -24.8212
+        ],
+        [
+         -58.5264,
+         -24.8508
+        ],
+        [
+         -58.4763,
+         -24.8599
+        ],
+        [
+         -58.4407,
+         -24.8794
+        ],
+        [
+         -58.43,
+         -24.922
+        ],
+        [
+         -58.4133,
+         -24.9204
+        ],
+        [
+         -58.3899,
+         -24.9544
+        ],
+        [
+         -58.3495,
+         -24.9706
+        ],
+        [
+         -58.3298,
+         -25.001
+        ],
+        [
+         -58.2555,
+         -24.9319
+        ],
+        [
+         -58.225,
+         -24.9269
+        ],
+        [
+         -58.1938,
+         -24.968
+        ],
+        [
+         -58.1499,
+         -24.975
+        ],
+        [
+         -58.1373,
+         -25.0116
+        ],
+        [
+         -58.0856,
+         -25.0123
+        ],
+        [
+         -58.0688,
+         -25.0454
+        ],
+        [
+         -58.0059,
+         -25.0349
+        ],
+        [
+         -57.9909,
+         -25.0818
+        ],
+        [
+         -57.8614,
+         -25.0814
+        ],
+        [
+         -57.8368,
+         -25.1315
+        ],
+        [
+         -57.7532,
+         -25.1768
+        ],
+        [
+         -57.7592,
+         -25.22
+        ],
+        [
+         -57.7356,
+         -25.2347
+        ],
+        [
+         -57.7409,
+         -25.2534
+        ],
+        [
+         -57.7228,
+         -25.2528
+        ],
+        [
+         -57.7225,
+         -25.2775
+        ],
+        [
+         -57.6944,
+         -25.286
+        ],
+        [
+         -57.7028,
+         -25.3223
+        ],
+        [
+         -57.5577,
+         -25.4482
+        ],
+        [
+         -57.5798,
+         -25.5114
+        ],
+        [
+         -57.5714,
+         -25.5529
+        ],
+        [
+         -57.5811,
+         -25.5695
+        ],
+        [
+         -57.6047,
+         -25.5685
+        ],
+        [
+         -57.6114,
+         -25.6104
+        ],
+        [
+         -57.6745,
+         -25.5985
+        ],
+        [
+         -57.6744,
+         -25.6593
+        ],
+        [
+         -57.7333,
+         -25.6464
+        ],
+        [
+         -57.7649,
+         -25.6878
+        ],
+        [
+         -57.7622,
+         -25.707
+        ],
+        [
+         -57.7292,
+         -25.7093
+        ],
+        [
+         -57.7338,
+         -25.7247
+        ],
+        [
+         -57.7794,
+         -25.7603
+        ],
+        [
+         -57.8261,
+         -25.7569
+        ],
+        [
+         -57.7976,
+         -25.8245
+        ],
+        [
+         -57.8602,
+         -25.8585
+        ],
+        [
+         -57.8651,
+         -25.8803
+        ],
+        [
+         -57.8407,
+         -25.9116
+        ],
+        [
+         -57.8946,
+         -25.9567
+        ],
+        [
+         -57.8533,
+         -26.0035
+        ],
+        [
+         -57.9202,
+         -26.0324
+        ],
+        [
+         -57.9479,
+         -26.0659
+        ],
+        [
+         -58.017,
+         -26.1039
+        ],
+        [
+         -58.0895,
+         -26.1151
+        ],
+        [
+         -58.1151,
+         -26.1482
+        ],
+        [
+         -58.1157,
+         -26.1842
+        ],
+        [
+         -58.1592,
+         -26.1816
+        ],
+        [
+         -58.1047,
+         -26.2294
+        ],
+        [
+         -58.1638,
+         -26.265
+        ],
+        [
+         -58.1594,
+         -26.3451
+        ],
+        [
+         -58.2217,
+         -26.3979
+        ],
+        [
+         -58.1804,
+         -26.4542
+        ],
+        [
+         -58.231,
+         -26.4701
+        ],
+        [
+         -58.2078,
+         -26.4957
+        ],
+        [
+         -58.2251,
+         -26.5331
+        ],
+        [
+         -58.1982,
+         -26.567
+        ],
+        [
+         -58.1926,
+         -26.5937
+        ],
+        [
+         -58.2092,
+         -26.618
+        ],
+        [
+         -58.1911,
+         -26.6451
+        ],
+        [
+         -58.2593,
+         -26.646
+        ],
+        [
+         -58.2486,
+         -26.7525
+        ],
+        [
+         -58.2929,
+         -26.7582
+        ],
+        [
+         -58.2839,
+         -26.7959
+        ],
+        [
+         -58.3577,
+         -26.8162
+        ],
+        [
+         -58.3219,
+         -26.8477
+        ],
+        [
+         -58.3226,
+         -26.8673
+        ],
+        [
+         -58.3694,
+         -26.8634
+        ],
+        [
+         -58.3859,
+         -26.893
+        ],
+        [
+         -58.4636,
+         -26.9303
+        ],
+        [
+         -58.4984,
+         -26.9249
+        ],
+        [
+         -58.4687,
+         -26.9906
+        ],
+        [
+         -58.5181,
+         -27.003
+        ],
+        [
+         -58.5029,
+         -27.0347
+        ],
+        [
+         -58.509,
+         -27.0625
+        ],
+        [
+         -58.5255,
+         -27.04
+        ],
+        [
+         -58.553,
+         -27.0353
+        ],
+        [
+         -58.5556,
+         -27.1066
+        ],
+        [
+         -58.6492,
+         -27.1296
+        ],
+        [
+         -58.6613,
+         -27.1846
+        ],
+        [
+         -58.5962,
+         -27.2261
+        ],
+        [
+         -58.6102,
+         -27.3062
+        ],
+        [
+         -58.4809,
+         -27.274
+        ],
+        [
+         -58.4157,
+         -27.2902
+        ],
+        [
+         -58.2925,
+         -27.2793
+        ],
+        [
+         -58.2644,
+         -27.2558
+        ],
+        [
+         -58.1722,
+         -27.2771
+        ],
+        [
+         -58.0258,
+         -27.2581
+        ],
+        [
+         -57.909,
+         -27.2988
+        ],
+        [
+         -57.8713,
+         -27.2773
+        ],
+        [
+         -57.8218,
+         -27.331
+        ],
+        [
+         -57.6816,
+         -27.3411
+        ],
+        [
+         -57.4957,
+         -27.4438
+        ],
+        [
+         -57.3262,
+         -27.415
+        ],
+        [
+         -57.2334,
+         -27.467
+        ],
+        [
+         -57.0611,
+         -27.484
+        ],
+        [
+         -56.907,
+         -27.4084
+        ],
+        [
+         -56.7505,
+         -27.4977
+        ],
+        [
+         -56.7274,
+         -27.4924
+        ],
+        [
+         -56.7191,
+         -27.4662
+        ],
+        [
+         -56.6941,
+         -27.4519
+        ],
+        [
+         -56.5893,
+         -27.4382
+        ],
+        [
+         -56.5488,
+         -27.4584
+        ],
+        [
+         -56.4817,
+         -27.5558
+        ],
+        [
+         -56.4078,
+         -27.5918
+        ],
+        [
+         -56.3675,
+         -27.5811
+        ],
+        [
+         -56.3536,
+         -27.5351
+        ],
+        [
+         -56.2958,
+         -27.4789
+        ],
+        [
+         -56.2925,
+         -27.411
+        ],
+        [
+         -56.2091,
+         -27.3851
+        ],
+        [
+         -56.1756,
+         -27.3402
+        ],
+        [
+         -56.0981,
+         -27.3083
+        ],
+        [
+         -56.0465,
+         -27.3066
+        ],
+        [
+         -55.9595,
+         -27.3483
+        ],
+        [
+         -55.8886,
+         -27.3412
+        ],
+        [
+         -55.8636,
+         -27.3919
+        ],
+        [
+         -55.8266,
+         -27.425
+        ],
+        [
+         -55.7315,
+         -27.4432
+        ],
+        [
+         -55.6884,
+         -27.3827
+        ],
+        [
+         -55.5907,
+         -27.3263
+        ],
+        [
+         -55.6012,
+         -27.2861
+        ],
+        [
+         -55.5769,
+         -27.2444
+        ],
+        [
+         -55.6168,
+         -27.2103
+        ],
+        [
+         -55.62,
+         -27.1823
+        ],
+        [
+         -55.6064,
+         -27.1628
+        ],
+        [
+         -55.5623,
+         -27.1595
+        ],
+        [
+         -55.5552,
+         -27.106
+        ],
+        [
+         -55.4524,
+         -27.1024
+        ],
+        [
+         -55.4442,
+         -27.0228
+        ],
+        [
+         -55.3759,
+         -26.9652
+        ],
+        [
+         -55.3041,
+         -26.9628
+        ],
+        [
+         -55.2621,
+         -26.9372
+        ],
+        [
+         -55.2067,
+         -26.9689
+        ],
+        [
+         -55.1398,
+         -26.9523
+        ],
+        [
+         -55.1396,
+         -26.8641
+        ],
+        [
+         -55.0539,
+         -26.7983
+        ],
+        [
+         -54.9597,
+         -26.7854
+        ],
+        [
+         -54.941,
+         -26.6814
+        ],
+        [
+         -54.8765,
+         -26.6564
+        ],
+        [
+         -54.8227,
+         -26.6739
+        ],
+        [
+         -54.7883,
+         -26.6334
+        ],
+        [
+         -54.7854,
+         -26.587
+        ],
+        [
+         -54.8079,
+         -26.5587
+        ],
+        [
+         -54.7996,
+         -26.5336
+        ],
+        [
+         -54.7046,
+         -26.4461
+        ],
+        [
+         -54.6965,
+         -26.3776
+        ],
+        [
+         -54.6482,
+         -26.3098
+        ],
+        [
+         -54.6785,
+         -26.2625
+        ],
+        [
+         -54.6178,
+         -26.2152
+        ],
+        [
+         -54.6726,
+         -26.1563
+        ],
+        [
+         -54.6432,
+         -26.0923
+        ],
+        [
+         -54.6793,
+         -26.0064
+        ],
+        [
+         -54.6692,
+         -25.9823
+        ],
+        [
+         -54.6107,
+         -25.9774
+        ],
+        [
+         -54.6225,
+         -25.9155
+        ],
+        [
+         -54.5874,
+         -25.8347
+        ],
+        [
+         -54.6289,
+         -25.7712
+        ],
+        [
+         -54.6576,
+         -25.6851
+        ],
+        [
+         -54.6447,
+         -25.661
+        ],
+        [
+         -54.5813,
+         -25.6613
+        ],
+        [
+         -54.5969,
+         -25.6231
+        ],
+        [
+         -54.5969,
+         -25.4915
+        ],
+        [
+         -54.6192,
+         -25.4529
+        ],
+        [
+         -54.5845,
+         -25.3973
+        ],
+        [
+         -54.5116,
+         -25.3284
+        ],
+        [
+         -54.4873,
+         -25.2916
+        ],
+        [
+         -54.4695,
+         -25.2143
+        ],
+        [
+         -54.417,
+         -25.161
+        ],
+        [
+         -54.4175,
+         -25.1366
+        ],
+        [
+         -54.458,
+         -25.08
+        ],
+        [
+         -54.4399,
+         -24.9669
+        ],
+        [
+         -54.393,
+         -24.7874
+        ],
+        [
+         -54.33,
+         -24.688
+        ],
+        [
+         -54.3165,
+         -24.6125
+        ],
+        [
+         -54.335,
+         -24.4992
+        ],
+        [
+         -54.2597,
+         -24.3463
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "aviso": null,
+ "ultimo_evento": {
+  "tipo": "cota",
+  "cota": 5.5,
+  "sentido": "subió",
+  "data": "2026-12-08",
+  "nivel": 5.5,
+  "texto": "El río Paraguay en Asunción pasó 5,50 m el 08/12/2026"
+ },
+ "falhas": [],
+ "falhas_seguidas_max": 0,
+ "aviso_fonte": null
+}

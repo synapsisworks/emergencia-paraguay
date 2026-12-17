@@ -1,0 +1,12 @@
+name = "vigia-painel-emergencia"
+main = "vigia.js"
+compatibility_date = "2026-12-01"
+workers_dev = false   # sem endereço público: só o Cron Trigger
+
+[triggers]
+crons = ["10,40 * * * *"]   # 3 min depois das rodadas do GitHub (7 e 37), com folga para a publicação
+
+[vars]
+PAINEL_URL = "https://emergencia.synapsisworks.com/"
+GITHUB_REPO = "synapsisworks/emergencia-paraguay"
+GITHUB_WORKFLOW = "painel-emergencia.yml"
