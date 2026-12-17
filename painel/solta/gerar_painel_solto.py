@@ -137,13 +137,7 @@ def headers():
     csp = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
            "img-src 'self' data: blob:; connect-src 'self' https://mapas.synapsisworks.com; worker-src 'self' blob:; "
            f"manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors {anc}; upgrade-insecure-requests")
-    return f"""https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-/*
+    return f"""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)

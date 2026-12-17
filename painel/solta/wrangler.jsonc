@@ -1,0 +1,10 @@
+// Página solta do painel de emergência: Worker só com arquivos estáticos (sem código rodando a cada visita: pedidos
+// a arquivo estático são grátis e sem limite). Publicado por publicar_painel.py a cada rodada.
+{
+  "name": "emergencia-paraguay",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "none" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "emergencia.synapsisworks.com", "custom_domain": true }]
+}

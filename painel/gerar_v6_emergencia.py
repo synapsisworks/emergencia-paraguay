@@ -130,13 +130,25 @@ def faixa_rio(D, agora):
     return cartao_alerta(cor, "Alerta por el río", "Antes de salir", PASSOS[a["acao"]][1], fonte, a["vigente_hasta"])
 
 
+# Tempestade e enchente repentina (P1, Davy 16/12/2026, rodada _opcoes/rodada-emergencia-prioridade/): antes só dizia
+# "seguí los avisos". Passos da SEN e dos Bombeiros (Última Hora, ABC e La Nación, 2026), conferidos em 16/12/2026.
+PASSOS_TORMENTA = ["No cruces calles ni arroyos con raudal, ni a pie ni en auto: esperá en un lugar alto.",
+                   "Quedate bajo techo hasta que pase la tormenta y desenchufá los aparatos eléctricos.",
+                   "Alejate de árboles, carteles y cables. Si ves un cable caído, llamá al 132."]
+FONTE_TORMENTA = "Recomendaciones de la Secretaría de Emergencia Nacional y de los Bomberos"
+
+
 def faixa_aviso(D, agora):
-    a = D.get("aviso")
-    if not a or not vigente(a["vigente_hasta"], agora):
-        return ""
-    onde = f'Tormentas en {a["departamentos"]}' if a.get("departamentos") else (f'Tormentas en {a["zona"]}' if a.get("zona") else a["titulo"])
-    fonte = f'Aviso DMH{" N° " + a["numero"] if a.get("numero") else ""} hasta el {data_hora(a["vigente_hasta"])} · Fuente: DMH-DINAC, emitido el {data_hora(a["emitido"])}'
-    return cartao_alerta("tempo", "Aviso meteorológico", onde, [f'{a["titulo"]}.'] + PASSOS["Informate"][1], fonte, a["vigente_hasta"])
+    """Cartão de tempestade em Qué hacer: com o aviso numerado da Meteorologia ou, sem ele, com o alerta CAP em vigor."""
+    a, cap = D.get("aviso"), D.get("cap") or {}
+    if a and vigente(a["vigente_hasta"], agora):
+        onde = f'Tormentas en {a["departamentos"]}' if a.get("departamentos") else (f'Tormentas en {a["zona"]}' if a.get("zona") else "Durante la tormenta")
+        fonte = f'Aviso{" N° " + a["numero"] if a.get("numero") else ""} de Meteorología hasta el {data_hora(a["vigente_hasta"])} · {FONTE_TORMENTA}'
+        return cartao_alerta("tempo", "Aviso meteorológico", onde, PASSOS_TORMENTA, fonte, a["vigente_hasta"])
+    if cap.get("vigente_hasta") and vigente(cap["vigente_hasta"], agora):
+        fonte = f'Alerta de tormentas de Meteorología hasta el {data_hora(cap["vigente_hasta"])} · {FONTE_TORMENTA}'
+        return cartao_alerta("tempo", "Aviso meteorológico", "Durante la tormenta", PASSOS_TORMENTA, fonte, cap["vigente_hasta"])
+    return ""
 
 
 # ------------------------------------------------------------------ conteúdo editorial (fonte e data em cada item)
@@ -722,7 +734,9 @@ def aba_hacer(D, agora):
 <h3 class="em-h3">Adónde ir</h3>
 <p class="em-graf-sub">Los 3 más cerca de donde estás.</p>
 <div class="em-perto" id="em-perto"><button type="button" class="em-perto-bt" id="em-perto-bt" data-sem-rolar>{ic3("pin")}<span>Ver los 3 refugios más cerca</span></button>
-<p class="em-perto-st" id="em-perto-st" aria-live="polite" hidden></p><ol class="em-perto-l" id="em-perto-l" hidden></ol></div>
+<p class="em-perto-st" id="em-perto-st" aria-live="polite" hidden></p>
+<div class="em-perto-alt" id="em-perto-alt" hidden><label class="sr" for="em-perto-sel">Tu barrio</label><select id="em-perto-sel" class="em-perto-sel"></select><button type="button" class="em-perto-mapa" id="em-perto-mapa">{ic3("pin")}<span>Ver todos en el mapa</span></button></div>
+<ol class="em-perto-l" id="em-perto-l" hidden></ol></div>
 <div class="em-faixas" id="em-faixas">{faixa_rio(D, agora)}{faixa_aviso(D, agora)}</div>
 <h3 class="em-h3">Otros números</h3>
 <ul class="em-tels" aria-label="Teléfonos de emergencia">{tels}</ul>
