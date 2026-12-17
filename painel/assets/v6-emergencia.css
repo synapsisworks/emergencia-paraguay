@@ -158,7 +158,18 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 .em-tit h1 { font: var(--em-p2) var(--em-f4)/var(--em-lh-tit) var(--em-letra); color: var(--em-tinta); }
 
 /* faixa de estado (R1): vermelha enquanto o alerta do rio vale; vencido, uma linha cinza com o mesmo trio */
-.em-estado-rio { margin: 0 calc(-1 * var(--em-e4)); padding: var(--em-e3) var(--em-e4) var(--em-e4); background: var(--em-perigo); color: var(--em-sobre); }
+/* E1 (Davy, 17/12/2026): duas informações, dois fundos. A faixa vermelha leva só a ordem (alerta e 911); o rio fica em
+   fundo branco, com o vermelho só no selo do estado («sobre la cota crítica») */
+.em-estado-rio { margin: 0 calc(-1 * var(--em-e4)); padding: 0 0 var(--em-e4); color: var(--em-tinta); }
+.em-estado-rio:not(.vencido) .em-er-topo:has(.em-er-al) { padding: var(--em-e3) var(--em-e4); background: var(--em-perigo); color: var(--em-sobre); }
+.em-estado-rio:not(.vencido) > :not(.em-er-topo) { padding-inline: var(--em-e4); }
+.em .em-estado-rio .em-er-rot { margin-top: var(--em-e3); font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
+.em-estado-rio.vencido .em-er-rot, .em-er-topo:not(:has(.em-er-al)) ~ .em-er-rot { display: none; }
+.em-er-lin { display: inline-flex; align-items: center; padding: var(--em-e1) var(--em-e2); border-radius: var(--em-pilula); background: var(--em-perigo-f); color: var(--em-perigo);
+  font: var(--em-p2) var(--em-f1)/var(--em-lh-tit) var(--em-letra); align-self: center; }
+.em-num .em-var-h { flex-basis: 100%; }
+.em-estado-rio:not(.vencido) .em-var-h { font: var(--em-p2) var(--em-f2)/var(--em-lh-tit) var(--em-letra); }
+.em-estado-rio .em-meta { color: var(--em-sec); }
 .em-er-t { font: var(--em-p2) var(--em-f2)/var(--em-lh-tit) var(--em-letra); }
 /* P7 (Davy, 17/12/2026): o 911 colado ao alerta, à direita, no primeiro quadro do celular */
 .em-er-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--em-e3); }
@@ -176,7 +187,6 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 .em-er-al-t { font: var(--em-p2) var(--em-f3)/var(--em-lh-tit) var(--em-letra); }
 .em-er-al-q { font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); }
 .em-er-rio { display: none; }
-.em-estado-rio:not(.vencido) .em-er-topo:has(.em-er-al) + .em-num { margin-top: var(--em-e3); padding-top: var(--em-e3); border-top: 1px solid rgba(255, 255, 255, .35); }
 .em-estado-rio.vencido .em-er-al, .em-estado-rio.vencido .em-er-lin { display: none; }
 .em-estado-rio.vencido .em-er-rio, .em-er-t:not(:has(.em-er-al)) .em-er-rio { display: inline; }
 .em-er-topo:not(:has(.em-er-al)) ~ .em-num .em-er-lin { display: none; }
@@ -191,8 +201,8 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 @media (max-width: 599px) { .em-meta .em-prox { flex-basis: 100%; } .em-meta .em-prox::before { content: none; } }
 .em-meta b { font-weight: var(--em-p2); font-variant-numeric: tabular-nums; }
 .em-prox { margin-top: var(--em-e2); }
-.em-prox-barra { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
-.em-prox-barra i { display: block; height: 100%; background: var(--em-sobre); transform-origin: left center; transform: scaleX(0); transition: transform 1s linear; }
+.em-prox-barra { display: block; height: 3px; border-radius: 2px; background: var(--em-fio); overflow: hidden; }
+.em-prox-barra i { display: block; height: 100%; background: var(--em-sec); transform-origin: left center; transform: scaleX(0); transition: transform 1s linear; }
 .em-prox.espera .em-prox-barra i { transform: scaleX(1); animation: em-prox-vai 1.4s linear infinite; }
 @keyframes em-prox-vai { 50% { opacity: .35; } }
 .em-estado-rio.vencido { margin: 0; padding: var(--em-e3) 0; background: none; color: var(--em-tinta); border-top: 1px solid var(--em-fio); }

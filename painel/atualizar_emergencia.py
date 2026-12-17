@@ -303,6 +303,7 @@ def ler_ocupacao_refugios(base):
     ult = completos[-1]
     parcial = serie[-1] if serie[-1][0] > ult[0] else None
     por, atual = refugios_um_a_um(linhas, cab_i, cols, ano)
+    por_coords(por, base)
     return {"data": ult[0], "familias": ult[1], "serie": serie, "parcial": parcial, "refugios": n_ref, "capacidade": cap,
             "atual": atual, "por_refugio": por,
             "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano"}
@@ -326,6 +327,70 @@ def ler_contatos(txt, rot):
     return out
 
 
+COORDS_CACHE = AQUI / "assets" / "emergencia-refugios-coords.json"
+
+
+def ler_coords_portal(base):
+    """Coordenadas que o portal municipal publica no código da página (COORDS_FALLBACK, 75 refúgios em 17/12/2026),
+    por nome do refúgio. Guardadas em cache: se a página cair, vale a última lida."""
+    try:
+        t = baixar(base + "/")
+        i = t.index("{", t.index("COORDS_FALLBACK"))
+        d = 0
+        for j in range(i, len(t)):
+            d += {"{": 1, "}": -1}.get(t[j], 0)
+            if d == 0:
+                break
+        C = {str(k): [float(v[0]), float(v[1])] for k, v in json.loads(t[i:j + 1]).items()
+             if isinstance(v, list) and len(v) == 2}
+        if len(C) >= 20:
+            COORDS_CACHE.write_text(json.dumps({"lido_em": agora().isoformat(), "fonte": base, "coords": C}, ensure_ascii=False, indent=0), encoding="utf-8")
+            return C
+    except Exception as ex:
+        print(f"aviso: coordenadas do portal municipal não lidas ({ex}); uso o cache", file=sys.stderr)
+    return json.loads(COORDS_CACHE.read_text(encoding="utf-8"))["coords"] if COORDS_CACHE.exists() else {}
+
+
+def _n(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\(.*?\)", " ", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _dentro_de_asuncion():
+    """Área de Asunción: o contorno dos centros dos 68 barrios, com folga de 2 km (beira do rio e divisa com Lambaré).
+    Ponto fora dela não é de refúgio de Asunción: vira «sin ubicación», nunca é chutado."""
+    from shapely.geometry import MultiPoint
+    B = json.loads((AQUI / "assets" / "emergencia-barrios-asu.json").read_text(encoding="utf-8"))["barrios"]
+    return MultiPoint([tuple(b["centro"]) for b in B if b.get("centro")]).convex_hull.buffer(0.018)
+
+
+def por_coords(por, base):
+    """Cada refúgio ganha lat/lon: primeiro a coordenada já verificada do nosso arquivo (por ID), depois a do portal
+    municipal pelo nome (igual, ou o nome do portal como começo do nome da planilha, com 10 letras ou mais)."""
+    from shapely.geometry import Point
+    area = _dentro_de_asuncion()
+    est = json.loads((AQUI / "assets" / "emergencia-refugios.json").read_text(encoding="utf-8"))["refugios"]
+    por_id = {r["id"]: r for r in est if r.get("id") and r.get("lat")}
+    C = {_n(k): v for k, v in ler_coords_portal(base).items()}
+    for x in por:
+        lat = lon = None
+        fonte = ""
+        if x["id"] in por_id:
+            lat, lon, fonte = por_id[x["id"]]["lat"], por_id[x["id"]]["lon"], "matriz"
+        else:
+            nx = _n(x["nome"])
+            v = C.get(nx) or next((c for k, c in C.items() if len(k) >= 10 and (nx.startswith(k) or k.startswith(nx) and len(nx) >= 10)), None)
+            if v:
+                lat, lon, fonte = v[0], v[1], "portal"
+        if lat is not None and not area.contains(Point(lon, lat)):
+            x["fora"] = [lat, lon]
+            lat = lon = None
+            fonte = ""
+        x.update(lat=lat, lon=lon, coord=fonte)
+
+
 def refugios_um_a_um(linhas, cab_i, cols, ano):
     """Cada refúgio com o último conteo do dia (a coluna do dia mais recente que tem número) e a data dele. A coluna
     «Cantidad de Familias» é a capacidade prevista (a planilha diz «Capacidad prevista (no ocupación)»): não vira
@@ -334,6 +399,9 @@ def refugios_um_a_um(linhas, cab_i, cols, ano):
     i_mun = next((i for i, c in enumerate(cab) if c.startswith("contacto mun")), None)
     i_sen = next((i for i, c in enumerate(cab) if c == "contacto sen"), None)
     i_cap = next(i for i, c in enumerate(cab) if c.startswith("cantidad de familias"))
+    i_zona = next((i for i, c in enumerate(cab) if c == "zona"), None)
+    i_geo = next((i for i, c in enumerate(cab) if c.startswith("estado georref")), None)
+    pega = lambda l, i: l[i].strip() if i is not None and i < len(l) else ""
     por, soma, soma_muni, sem, datas = [], 0, 0, 0, []
     for l in linhas[cab_i + 1:]:
         if len(l) <= i_cap or not l[2].strip():
@@ -352,7 +420,8 @@ def refugios_um_a_um(linhas, cab_i, cols, ano):
         soma_muni += fam if fam is not None else (cap or 0)
         cont = (ler_contatos(l[i_mun], "Mun.") if i_mun is not None and i_mun < len(l) else []) + \
                (ler_contatos(l[i_sen], "SEN") if i_sen is not None and i_sen < len(l) else [])
-        por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data, "contatos": cont[:4]})
+        por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data, "contatos": cont[:4],
+                    "capacidade": cap, "zona": pega(l, i_zona), "georref": pega(l, i_geo).upper()})
     atual = {"familias": soma, "pessoas": soma * 5, "refugios": len(por), "sem_conteo": sem,
              "desde": min(datas) if datas else None, "ate": max(datas) if datas else None, "muni_familias": soma_muni}
     return por, atual

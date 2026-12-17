@@ -350,15 +350,18 @@ def bloco_estado(D, agora):
     est = estado_rio(r["nivel"])
     if a:
         nivel = "Alerta amarilla" if a["cor"] == "amarilla" else "Alerta roja"
-        al = (f'<span class="em-er-al"><b class="em-er-al-t" id="em-er-al-t">{nivel} · {e(ACAO_VOS.get(a["acao"], a["acao"]))}</b>'
-              f'<span class="em-er-al-q" id="em-er-al-q">Bañados y Chacarita · hasta el {data_hora(a["vigente_hasta"])}</span>'
-              f'<span class="em-er-al-q">Aviso de la Municipalidad de Asunción</span></span>')
+        # E1 (Davy, 17/12/2026, rodada _opcoes/rodada-emergencia-cartao-alerta-2026-12-17/): a faixa vermelha fica só com a
+        # ordem (nível e ação em duas linhas, onde, quem avisa e até quando) e o 911 ao lado; o rio vai para o fundo branco
+        al = (f'<span class="em-er-al"><b class="em-er-al-t" id="em-er-al-t">{nivel}<br>{e(ACAO_VOS.get(a["acao"], a["acao"]))}</b>'
+              f'<span class="em-er-al-q">Bañados y Chacarita · Municipalidad</span>'
+              f'<span class="em-er-al-q" id="em-er-al-q">Hasta el {data_hora(a["vigente_hasta"])}</span></span>')
     else:
         al = ""
     # P7 (Davy, 17/12/2026): o 911 colado ao alerta, no primeiro quadro do celular (antes eram 2 toques: aba e botão)
     return f'''<section class="em-estado-rio{"" if on else " vencido"}" id="em-estado" data-vence="{e(a["vigente_hasta"]) if a else ""}" aria-label="Alerta y río ahora">
 <div class="em-er-topo"><p class="em-er-t">{al}<span class="em-er-rio"><span class="em-er-sem">Sin alerta vigente · </span><span id="em-er-est">{est}</span> · Río Paraguay en Asunción</span></p><a class="em-er-911" href="tel:911" aria-label="Llamá al 911">{ic3("tel")}911</a></div>
-<div class="em-num"><p class="val" id="em-nivel" aria-live="polite">{br(r["nivel"])}<small> m</small></p><span class="em-var-h"><span id="em-var-h">{"Sube" if vc >= 0 else "Baja"} {abs(vc)} cm por día</span><span class="em-er-lin"> · <span id="em-er-est-l">{est[0].lower() + est[1:]}</span></span></span></div>
+<p class="em-er-rot">Río Paraguay en Asunción</p>
+<div class="em-num"><p class="val" id="em-nivel" aria-live="polite">{br(r["nivel"])}<small> m</small></p><span class="em-er-lin"><span id="em-er-est-l">{est[0].lower() + est[1:]}</span></span><span class="em-var-h"><span id="em-var-h">{"Sube" if vc >= 0 else "Baja"} {abs(vc)} cm por día</span></span></div>
 <div class="em-meta" id="em-meta"><span id="em-leitura">Medición oficial del {data_curta(r["data"])}{velho}</span><span class="em-hace-w" hidden>actualizado <span id="em-hace">hace instantes</span> (<span id="em-hora">{D["coletado_em"][11:16]}</span>)</span><span class="em-prox" id="em-prox" hidden aria-live="off"><span class="em-prox-tx" id="em-prox-tx"></span><i class="em-prox-barra" aria-hidden="true"><i id="em-prox-b"></i></i></span></div>
 </section>'''
 
@@ -444,10 +447,10 @@ def bloco_refugios(R, fonte):
                   f'<span class="q">{e(" · ".join(x for x in (r.get("zona"), "conteo del " + data_curta(r["ocup_data"]) if r.get("ocup_data") else "sin conteo", "ubicación por verificar" if "VERIFICAR" == r.get("georref") else "") if x))}</span>'
                   f'<span class="n">{mil(r["ocup"]) if r.get("ocup") is not None else "s/d"}<small>familias</small></span></button></li>' for r in com[:8])
     return f'''<section class="em-bloco" aria-labelledby="em-h-ref" id="em-refugios"><h2 id="em-h-ref">Refugios con ubicación</h2>
-<p class="em-lead em-leve">{len(com)} de los {len(R)} refugios de la matriz municipal tienen coordenadas. Tocá uno para verlo en el mapa.</p>
-<p class="em-graf-sub">{len(com)} de los {len(R)} refugios de la matriz municipal tienen coordenadas. Tocá uno para verlo en el mapa.</p>
+<p class="em-lead em-leve">{len(com)} de los {len(R)} refugios de la Municipalidad tienen ubicación. Tocá uno para verlo en el mapa.</p>
+<p class="em-graf-sub">{len(com)} de los {len(R)} refugios de la Municipalidad tienen ubicación. Tocá uno para verlo en el mapa.</p>
 <ul class="em-refs">{lis}</ul>
-<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción, planilla de refugios"><b>Fuente:</b> {e(fonte)}. Familias: último conteo de cada refugio en la planilla del COE, que la Municipalidad actualiza a mano; revisamos cada 30 minutos. Contactos: los que publica el portal municipal de emergencia.</p></section>'''
+<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción, planilla de refugios"><b>Fuente:</b> Municipalidad de Asunción, planilla de refugios del COE (emergencia.asuncion.gov.py). Ubicación: la matriz municipal verificada y las coordenadas que publica el portal municipal de emergencia, solo las que caen dentro de Asunción; los demás refugios quedan sin ubicación hasta que la Municipalidad la publique. Familias: último conteo de cada refugio en la planilla del COE, que la Municipalidad actualiza a mano; revisamos cada 30 minutos. Contactos: los que publica el portal municipal de emergencia.</p></section>'''
 
 
 PRIORIDADE = ["Concepción", "Pilar", "Alberdi", "Villeta", "Vallemi", "Humaitá"]
@@ -609,6 +612,16 @@ def juntar_ocupacao(R, D):
     o portal municipal publica (lidos pelo coletor a cada 30 min). Casa pelo ID e, sem ID, pelo nome."""
     O = D.get("refugios_ocupacao") or {}
     por = O.get("por_refugio") or []
+    # desde 17/12/2026 a lista inteira vem da planilha ao vivo (103 refúgios), com as coordenadas que o coletor achou
+    # (matriz verificada e portal municipal, só dentro de Asunción); refúgio sem ID ganha um a partir do nome
+    if por and any("lat" in x for x in por):
+        out = []
+        for k, x in enumerate(por):
+            rid = x.get("id") or "SN-" + re.sub(r"[^a-z0-9]+", "-", _norm(x["nome"])).strip("-")[:40]
+            out.append({"id": rid, "nome": x["nome"], "familias": x.get("capacidade"), "zona": x.get("zona") or "",
+                        "georref": x.get("georref") or "", "lat": x.get("lat"), "lon": x.get("lon"),
+                        "ocup": x.get("familias"), "ocup_data": x.get("data"), "contatos": x.get("contatos") or [], "ocup_ok": True})
+        return out
     ids = {x["id"]: x for x in por if x.get("id")}
     nomes = {_norm(x["nome"]): x for x in por}
     out = []

@@ -1,38 +1,38 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-17T12:32:16-03:00",
+ "coletado_em": "2026-12-17T13:32:17-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "altura_municipal": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "refugios_ocupacao": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-17T12:32:16-03:00"
+   "em": "2026-12-17T13:32:17-03:00"
   }
  },
  "cotas": [
@@ -61,7 +61,7 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-17T12:32:44-03:00",
+  "dado_de": "2026-12-17T13:32:51-03:00",
   "dias": [
    "2026-12-15",
    "2026-12-16",
@@ -84,7 +84,7 @@
     ],
     "mm24": 1.5,
     "mm72": 158.9,
-    "ultima": "2026-12-17 15:10:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -97,11 +97,11 @@
     "dias": [
      101.2,
      0,
-     0
+     0.1
     ],
-    "mm24": 0,
-    "mm72": 101.2,
-    "ultima": "2026-12-17 15:20:00",
+    "mm24": 0.1,
+    "mm72": 101.3,
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -152,7 +152,7 @@
     ],
     "mm24": 0,
     "mm72": 29.0,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -169,7 +169,7 @@
     ],
     "mm24": 0,
     "mm72": 25.5,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -186,7 +186,7 @@
     ],
     "mm24": 0,
     "mm72": 24.8,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -203,7 +203,7 @@
     ],
     "mm24": 0,
     "mm72": 20.8,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -220,7 +220,7 @@
     ],
     "mm24": 0,
     "mm72": 16.0,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -237,7 +237,7 @@
     ],
     "mm24": 0,
     "mm72": 15.5,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -254,7 +254,7 @@
     ],
     "mm24": 0,
     "mm72": 6.3,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -271,7 +271,7 @@
     ],
     "mm24": 0,
     "mm72": 5.1,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -284,11 +284,11 @@
     "dias": [
      1.9,
      1.2,
-     0.2
+     0.4
     ],
-    "mm24": 1.2,
-    "mm72": 3.3,
-    "ultima": "2026-12-17 15:20:00",
+    "mm24": 1.1,
+    "mm72": 3.5,
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -301,11 +301,11 @@
     "dias": [
      0.4,
      0.9,
-     0.7
+     0.8
     ],
     "mm24": 1.1,
-    "mm72": 2.0,
-    "ultima": "2026-12-17 15:10:00",
+    "mm72": 2.1,
+    "ultima": "2026-12-17 16:10:00",
     "transmissao": "actualizado"
    },
    {
@@ -320,9 +320,9 @@
      0.7,
      0.3
     ],
-    "mm24": 0.7,
+    "mm24": 0.6,
     "mm72": 1.6,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -339,7 +339,7 @@
     ],
     "mm24": 0,
     "mm72": 1.1,
-    "ultima": "2026-12-17 14:50:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -356,7 +356,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -373,24 +373,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086237",
-    "nome": "Juan Manuel Frutos",
-    "depto": "Caaguazú",
-    "cidade": "Dr. Juan Manuel Frutos",
-    "lat": -25.38612,
-    "lon": -55.83311,
-    "dias": [
-     0.3,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.3,
-    "ultima": "2026-12-17 15:10:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -407,58 +390,24 @@
     ],
     "mm24": 0,
     "mm72": 0.3,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "6000086281",
-    "nome": "Paranambu",
-    "depto": "Alto Paraná",
-    "cidade": "Ñacunday",
-    "lat": -25.98102,
-    "lon": -54.68118,
+    "cod": "0000086237",
+    "nome": "Juan Manuel Frutos",
+    "depto": "Caaguazú",
+    "cidade": "Dr. Juan Manuel Frutos",
+    "lat": -25.38612,
+    "lon": -55.83311,
     "dias": [
-     0.2,
+     0.3,
      0,
      0
     ],
     "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086268",
-    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
-    "depto": "Caazapá",
-    "cidade": "Caazapá",
-    "lat": -26.16986,
-    "lon": -56.35988,
-    "dias": [
-     0.2,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "4000086248",
-    "nome": "Cooperativa Unión Curupayty Ltda",
-    "depto": "Alto Paraná",
-    "cidade": "Santa Rosa del Monday",
-    "lat": -25.8425,
-    "lon": -54.9712,
-    "dias": [
-     0,
-     0.2,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 15:10:00",
+    "mm72": 0.3,
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -475,24 +424,58 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086248",
-    "nome": "Biblioteca Municipal de Ciudad del Este",
-    "depto": "Alto Paraná",
-    "cidade": "Ciudad del Este",
-    "lat": -25.51946,
-    "lon": -54.61239,
+    "cod": "0000086268",
+    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
+    "depto": "Caazapá",
+    "cidade": "Caazapá",
+    "lat": -26.16986,
+    "lon": -56.35988,
     "dias": [
-     0.1,
+     0.2,
      0,
      0
     ],
     "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
+    "mm72": 0.2,
+    "ultima": "2026-12-17 16:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "4000086248",
+    "nome": "Cooperativa Unión Curupayty Ltda",
+    "depto": "Alto Paraná",
+    "cidade": "Santa Rosa del Monday",
+    "lat": -25.8425,
+    "lon": -54.9712,
+    "dias": [
+     0,
+     0.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.2,
+    "ultima": "2026-12-17 15:50:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "6000086281",
+    "nome": "Paranambu",
+    "depto": "Alto Paraná",
+    "cidade": "Ñacunday",
+    "lat": -25.98102,
+    "lon": -54.68118,
+    "dias": [
+     0.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.2,
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -509,75 +492,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086297",
-    "nome": "Costanera Encarnación",
-    "depto": "Itapúa",
-    "cidade": "Encarnación",
-    "lat": -27.34065,
-    "lon": -55.86971,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086267",
-    "nome": "Santa Inés (Itaipú) - Yuty",
-    "depto": "Caazapá",
-    "cidade": "Yuty",
-    "lat": -26.61814,
-    "lon": -56.24936,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 14:50:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086247",
-    "nome": "Facultad de Ingeniería Agronómica - UNE",
-    "depto": "Alto Paraná",
-    "cidade": "Minga Guazú",
-    "lat": -25.49537,
-    "lon": -54.7727,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086234",
-    "nome": "Aeropuerto Cap. Walter Gwynn",
-    "depto": "Caaguazú",
-    "cidade": "Coronel Oviedo",
-    "lat": -25.51539,
-    "lon": -56.40836,
-    "dias": [
-     0,
-     0.1,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -594,7 +509,92 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 15:20:00",
+    "ultima": "2026-12-17 16:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086297",
+    "nome": "Costanera Encarnación",
+    "depto": "Itapúa",
+    "cidade": "Encarnación",
+    "lat": -27.34065,
+    "lon": -55.86971,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 16:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086234",
+    "nome": "Aeropuerto Cap. Walter Gwynn",
+    "depto": "Caaguazú",
+    "cidade": "Coronel Oviedo",
+    "lat": -25.51539,
+    "lon": -56.40836,
+    "dias": [
+     0,
+     0.1,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 16:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086247",
+    "nome": "Facultad de Ingeniería Agronómica - UNE",
+    "depto": "Alto Paraná",
+    "cidade": "Minga Guazú",
+    "lat": -25.49537,
+    "lon": -54.7727,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 16:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086267",
+    "nome": "Santa Inés (Itaipú) - Yuty",
+    "depto": "Caazapá",
+    "cidade": "Yuty",
+    "lat": -26.61814,
+    "lon": -56.24936,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 16:10:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086248",
+    "nome": "Biblioteca Municipal de Ciudad del Este",
+    "depto": "Alto Paraná",
+    "cidade": "Ciudad del Este",
+    "lat": -25.51946,
+    "lon": -54.61239,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 16:20:00",
     "transmissao": "actualizado"
    }
   ],
@@ -658,7 +658,13 @@
       "nome": "Luis Benitez",
       "tel": "0981553678"
      }
-    ]
+    ],
+    "capacidade": 93,
+    "zona": "NORTE - Tablada",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.248881,
+    "lon": -57.591643,
+    "coord": "matriz"
    },
    {
     "id": "REF-005",
@@ -681,7 +687,13 @@
       "nome": "Hermano Juan",
       "tel": "0994276802"
      }
-    ]
+    ],
+    "capacidade": 1100,
+    "zona": "NORTE - Macropredio",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.244959,
+    "lon": -57.580473,
+    "coord": "matriz"
    },
    {
     "id": "REF-006",
@@ -704,7 +716,13 @@
       "nome": "Eunice Benitez",
       "tel": "0961247791"
      }
-    ]
+    ],
+    "capacidade": 200,
+    "zona": "CHACARITA - Macropredio",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.274411,
+    "lon": -57.61626,
+    "coord": "matriz"
    },
    {
     "id": "REF-007",
@@ -722,7 +740,13 @@
       "nome": "Luis Benitez",
       "tel": "0981553678"
      }
-    ]
+    ],
+    "capacidade": 279,
+    "zona": "NORTE - Bañado Cara Cara",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.249041,
+    "lon": -57.591694,
+    "coord": "matriz"
    },
    {
     "id": "REF-009",
@@ -735,7 +759,13 @@
       "nome": "Joel Pereira",
       "tel": "0994742249"
      }
-    ]
+    ],
+    "capacidade": 242,
+    "zona": "SUR - Republicano bajo",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.324794,
+    "lon": -57.641224,
+    "coord": "matriz"
    },
    {
     "id": "REF-010",
@@ -748,7 +778,13 @@
       "nome": "Teresa Cardenas",
       "tel": "0982459482"
      }
-    ]
+    ],
+    "capacidade": 13,
+    "zona": "SUR - Cerro Lambaré",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3370119,
+    "lon": -57.6332655,
+    "coord": "matriz"
    },
    {
     "id": "REF-011",
@@ -761,7 +797,13 @@
       "nome": "Fabio Rosa",
       "tel": "0972438793"
      }
-    ]
+    ],
+    "capacidade": 65,
+    "zona": "Chacarita",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2765651,
+    "lon": -57.6456507,
+    "coord": "matriz"
    },
    {
     "id": "REF-012",
@@ -779,14 +821,26 @@
       "nome": "Hipolito Caballero Jimmy",
       "tel": "0986491285"
      }
-    ]
+    ],
+    "capacidade": 262,
+    "zona": "NORTE - Zeballos",
+    "georref": "VERIFICAR",
+    "lat": -25.2397089,
+    "lon": -57.5567828,
+    "coord": "matriz"
    },
    {
     "id": "REF-013",
     "nome": "ECEME - Campo Grande",
     "familias": null,
     "data": null,
-    "contatos": []
+    "contatos": [],
+    "capacidade": null,
+    "zona": "NORTE - Loma Pyta",
+    "georref": "VERIFICAR",
+    "lat": -25.2525215,
+    "lon": -57.5459159,
+    "coord": "matriz"
    },
    {
     "id": "REF-014",
@@ -804,21 +858,39 @@
       "nome": "Sofía Rojas",
       "tel": "0994345467"
      }
-    ]
+    ],
+    "capacidade": 1000,
+    "zona": "SUR - Tacumbú",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.30261,
+    "lon": -57.6600208,
+    "coord": "matriz"
    },
    {
     "id": "REF-016",
     "nome": "Plaza 37",
     "familias": 2,
     "data": "2026-12-12",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 2,
+    "zona": "SUR - Santa Ana",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.316345,
+    "lon": -57.6499502,
+    "coord": "matriz"
    },
    {
     "id": "",
     "nome": "Cancha Maracana i",
     "familias": null,
     "data": null,
-    "contatos": []
+    "contatos": [],
+    "capacidade": 15,
+    "zona": "SUR - Santa Ana",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3139031,
+    "lon": -57.6527427,
+    "coord": "portal"
    },
    {
     "id": "",
@@ -831,7 +903,13 @@
       "nome": "Raquel Irala",
       "tel": "0984539160"
      }
-    ]
+    ],
+    "capacidade": 50,
+    "zona": "SUR- Santa Ana",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3139031,
+    "lon": -57.6527427,
+    "coord": "portal"
    },
    {
     "id": "REF-018",
@@ -854,7 +932,13 @@
       "nome": "Jenny Olivia Ramirez Monges",
       "tel": "0976987602"
      }
-    ]
+    ],
+    "capacidade": 55,
+    "zona": "NORTE - San Francisco",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.233822,
+    "lon": -57.575171,
+    "coord": "matriz"
    },
    {
     "id": "",
@@ -867,28 +951,52 @@
       "nome": "Jenny Olivia Ramirez Monges",
       "tel": "0976987602"
      }
-    ]
+    ],
+    "capacidade": 8,
+    "zona": "NORTE",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2333734,
+    "lon": -57.5756916,
+    "coord": "portal"
    },
    {
     "id": "REF-020",
     "nome": "Parroquia Cristo Solidario",
     "familias": 11,
     "data": "2026-12-12",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 11,
+    "zona": "SUR - San Cayetano",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3219648,
+    "lon": -57.6456291,
+    "coord": "matriz"
    },
    {
     "id": "REF-023",
     "nome": "Vy'a Renda",
     "familias": 55,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 55,
+    "zona": "SUR - San Cayetano",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3073931,
+    "lon": -57.6472398,
+    "coord": "matriz"
    },
    {
     "id": "REF-024",
     "nome": "Refugio Cnel Escurra",
     "familias": 160,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 160,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3103758,
+    "lon": -57.6459249,
+    "coord": "matriz"
    },
    {
     "id": "REF-025",
@@ -906,7 +1014,13 @@
       "nome": "Walter Julio",
       "tel": "0992493248"
      }
-    ]
+    ],
+    "capacidade": 350,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.26016,
+    "lon": -57.6094549,
+    "coord": "matriz"
    },
    {
     "id": "REF-026",
@@ -919,7 +1033,13 @@
       "nome": "Pablo Baungarten",
       "tel": "0986910567"
      }
-    ]
+    ],
+    "capacidade": 15,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.278416,
+    "lon": -57.622929,
+    "coord": "portal"
    },
    {
     "id": "REF-027",
@@ -937,7 +1057,13 @@
       "nome": "Diana Ibañez",
       "tel": "0981096261"
      }
-    ]
+    ],
+    "capacidade": 80,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.292808,
+    "lon": -57.654575,
+    "coord": "matriz"
    },
    {
     "id": "REF-028",
@@ -955,7 +1081,13 @@
       "nome": "Lidia Chavez",
       "tel": "0985152721"
      }
-    ]
+    ],
+    "capacidade": 23,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3392754,
+    "lon": -57.6383422,
+    "coord": "matriz"
    },
    {
     "id": "",
@@ -973,7 +1105,13 @@
       "nome": "Lidia Chavez",
       "tel": "0985152721"
      }
-    ]
+    ],
+    "capacidade": 27,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3392,
+    "lon": -57.639562,
+    "coord": "portal"
    },
    {
     "id": "",
@@ -991,7 +1129,13 @@
       "nome": "Lidia Chavez",
       "tel": "0985152721"
      }
-    ]
+    ],
+    "capacidade": 50,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3413385,
+    "lon": -57.6391407,
+    "coord": "portal"
    },
    {
     "id": "REF-029",
@@ -1004,21 +1148,39 @@
       "nome": "Eugenia Recalde",
       "tel": "0991987648"
      }
-    ]
+    ],
+    "capacidade": 68,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.296743,
+    "lon": -57.663967,
+    "coord": "portal"
    },
    {
     "id": "REF-030",
     "nome": "Refugio San Isidro",
     "familias": 161,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 161,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3206101,
+    "lon": -57.6371827,
+    "coord": "matriz"
    },
    {
     "id": "REF-031",
     "nome": "Centro Concepcionero",
     "familias": 96,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 96,
+    "zona": "SUR - Yukyty",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3372627,
+    "lon": -57.6377899,
+    "coord": "matriz"
    },
    {
     "id": "REF-032",
@@ -1036,7 +1198,13 @@
       "nome": "Anali Anzoátegui",
       "tel": "0994531438"
      }
-    ]
+    ],
+    "capacidade": 33,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-034",
@@ -1054,7 +1222,13 @@
       "nome": "Juan Carlos Torres",
       "tel": "0983773348"
      }
-    ]
+    ],
+    "capacidade": 140,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.319968,
+    "lon": -57.6316876,
+    "coord": "matriz"
    },
    {
     "id": "REF-035",
@@ -1072,35 +1246,65 @@
       "nome": "Juan Carlos Torres",
       "tel": "0983773348"
      }
-    ]
+    ],
+    "capacidade": 144,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3210424,
+    "lon": -57.6314549,
+    "coord": "matriz"
    },
    {
     "id": "REF-037",
     "nome": "21 proyectadas - José Marti",
     "familias": 6,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 6,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.312449,
+    "lon": -57.634761,
+    "coord": "matriz"
    },
    {
     "id": "REF-038",
     "nome": "21 proyectadas",
     "familias": 550,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 550,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.312449,
+    "lon": -57.634761,
+    "coord": "portal"
    },
    {
     "id": "REF-039",
     "nome": "Albergue Lombardo 290 (cerrito)",
     "familias": 45,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 45,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.25603,
+    "lon": -57.5950467,
+    "coord": "matriz"
    },
    {
     "id": "REF-040",
     "nome": "Casita de colores",
     "familias": 450,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 450,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.271628,
+    "lon": -57.61237,
+    "coord": "matriz"
    },
    {
     "id": "REF-041",
@@ -1113,7 +1317,13 @@
       "nome": "Leonarda Clementina Rolón de Sosa",
       "tel": "0981676658"
      }
-    ]
+    ],
+    "capacidade": 380,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.319134,
+    "lon": -57.6363257,
+    "coord": "matriz"
    },
    {
     "id": "REF-042",
@@ -1131,28 +1341,52 @@
       "nome": "Mirta Liliana Saldivar Duarte",
       "tel": "0987225723"
      }
-    ]
+    ],
+    "capacidade": 192,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3196965,
+    "lon": -57.6366851,
+    "coord": "portal"
    },
    {
     "id": "REF-043",
     "nome": "Calle Iglesia San Pedro y San Pablo (costado plaza san isidro)",
     "familias": 55,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 55,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.321072,
+    "lon": -57.636501,
+    "coord": "portal"
    },
    {
     "id": "REF-044",
     "nome": "Calle Sargento Benitez",
     "familias": 21,
     "data": "2026-12-14",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 21,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.249818,
+    "lon": -57.5948189,
+    "coord": "portal"
    },
    {
     "id": "REF-045",
     "nome": "Cañadon Sargento Benitez",
     "familias": 18,
     "data": "2026-12-14",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 18,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-046",
@@ -1170,7 +1404,13 @@
       "nome": "Daniel Irala",
       "tel": "0972466278"
      }
-    ]
+    ],
+    "capacidade": 86,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.260372,
+    "lon": -57.5898144,
+    "coord": "portal"
    },
    {
     "id": "",
@@ -1188,7 +1428,13 @@
       "nome": "Daniel Irala",
       "tel": "0972466278"
      }
-    ]
+    ],
+    "capacidade": 32,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.260536,
+    "lon": -57.5882297,
+    "coord": "portal"
    },
    {
     "id": "REF-047",
@@ -1201,7 +1447,13 @@
       "nome": "Jenny Olivia Ramirez Monges",
       "tel": "0976987602"
      }
-    ]
+    ],
+    "capacidade": 25,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.234035,
+    "lon": -57.5756387,
+    "coord": "portal"
    },
    {
     "id": "REF-048",
@@ -1214,7 +1466,13 @@
       "nome": "Teresa Cardenas",
       "tel": "0982459482"
      }
-    ]
+    ],
+    "capacidade": 47,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3373154,
+    "lon": -57.6403331,
+    "coord": "portal"
    },
    {
     "id": "REF-049",
@@ -1227,35 +1485,65 @@
       "nome": "Teresa Cardenas",
       "tel": "0982459482"
      }
-    ]
+    ],
+    "capacidade": 78,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.339222,
+    "lon": -57.6368147,
+    "coord": "portal"
    },
    {
     "id": "REF-052",
     "nome": "Seccional 45",
     "familias": 12,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 12,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.319762,
+    "lon": -57.6459968,
+    "coord": "portal"
    },
    {
     "id": "REF-053",
     "nome": "Artigas y Perú",
     "familias": 50,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 50,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.279544,
+    "lon": -57.6162287,
+    "coord": "portal"
    },
    {
     "id": "REF-055",
     "nome": "Club Oriental",
     "familias": 40,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 40,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-056",
     "nome": "Sport Paraguay (cancha y vereda)",
     "familias": 300,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 300,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-057",
@@ -1268,35 +1556,65 @@
       "nome": "Lidia Chavez",
       "tel": "0985152721"
      }
-    ]
+    ],
+    "capacidade": 48,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.339922,
+    "lon": -57.6395587,
+    "coord": "portal"
    },
    {
     "id": "REF-058",
     "nome": "Zona detrás del cerro Lambaré",
     "familias": 200,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 200,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-059",
     "nome": "Cancha Areco Comunidad Índigena 1",
     "familias": 26,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 26,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3254511,
+    "lon": -57.6341686,
+    "coord": "portal"
    },
    {
     "id": "REF-065",
     "nome": "Gondra",
     "familias": 50,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 50,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.283721,
+    "lon": -57.6251147,
+    "coord": "portal"
    },
    {
     "id": "REF-066",
     "nome": "Costado del Cabildo",
     "familias": 120,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 120,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.280617,
+    "lon": -57.6332817,
+    "coord": "portal"
    },
    {
     "id": "REF-068",
@@ -1309,14 +1627,26 @@
       "nome": "Marcos Rossi",
       "tel": "0981698709"
      }
-    ]
+    ],
+    "capacidade": null,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2265978,
+    "lon": -57.56771,
+    "coord": "portal"
    },
    {
     "id": "REF-069",
     "nome": "Via Ferrea y Peru",
     "familias": 30,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 30,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.279737,
+    "lon": -57.615181,
+    "coord": "portal"
    },
    {
     "id": "REF-070",
@@ -1329,14 +1659,26 @@
       "nome": "Ana Teresa Cardenas",
       "tel": "0982459482"
      }
-    ]
+    ],
+    "capacidade": 5,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-073",
     "nome": "Paseo Central Nuestra Señora de la Asunción",
     "familias": 75,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 75,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.325676,
+    "lon": -57.6341807,
+    "coord": "portal"
    },
    {
     "id": "REF-074",
@@ -1349,7 +1691,13 @@
       "nome": "Joel Pereira",
       "tel": "0994742249"
      }
-    ]
+    ],
+    "capacidade": 12,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3232012,
+    "lon": -57.6404172,
+    "coord": "portal"
    },
    {
     "id": "REF-075",
@@ -1362,7 +1710,13 @@
       "nome": "Joel Pereira",
       "tel": "0994742249"
      }
-    ]
+    ],
+    "capacidade": 102,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.323119,
+    "lon": -57.6366627,
+    "coord": "portal"
    },
    {
     "id": "REF-076",
@@ -1375,7 +1729,13 @@
       "nome": "Joel Pereira",
       "tel": "0994742249"
      }
-    ]
+    ],
+    "capacidade": 25,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3206964,
+    "lon": -57.6407794,
+    "coord": "portal"
    },
    {
     "id": "REF-079",
@@ -1388,7 +1748,13 @@
       "nome": "Jenny Olivia Ramirez Monges",
       "tel": "0976987602"
      }
-    ]
+    ],
+    "capacidade": 10,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.233561,
+    "lon": -57.5738417,
+    "coord": "portal"
    },
    {
     "id": "REF-080",
@@ -1401,7 +1767,13 @@
       "nome": "Ariel Bedoya",
       "tel": "0971102244"
      }
-    ]
+    ],
+    "capacidade": 24,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2976451,
+    "lon": -57.6633254,
+    "coord": "portal"
    },
    {
     "id": "REF-081",
@@ -1414,7 +1786,13 @@
       "nome": "Ariel Bedoya",
       "tel": "0971102244"
      }
-    ]
+    ],
+    "capacidade": 7,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.295284,
+    "lon": -57.6663857,
+    "coord": "portal"
    },
    {
     "id": "REF-082",
@@ -1427,7 +1805,13 @@
       "nome": "Liza Acosta",
       "tel": "0981738467"
      }
-    ]
+    ],
+    "capacidade": 10,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-083",
@@ -1440,77 +1824,143 @@
       "nome": "Liza Acosta",
       "tel": "0981738467"
      }
-    ]
+    ],
+    "capacidade": 25,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.283789,
+    "lon": -57.6653305,
+    "coord": "portal"
    },
    {
     "id": "REF-084",
     "nome": "Cañadon Chaqueño y Soldado Román (San Jorge)",
     "familias": 53,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 53,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.252398,
+    "lon": -57.5897267,
+    "coord": "portal"
    },
    {
     "id": "REF-085",
     "nome": "Milenium",
     "familias": 103,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 103,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.250624,
+    "lon": -57.5913427,
+    "coord": "portal"
    },
    {
     "id": "REF-086",
     "nome": "Capecha 2",
     "familias": 46,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 46,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.254119,
+    "lon": -57.5991809,
+    "coord": "portal"
    },
    {
     "id": "REF-087",
     "nome": "Don Nery (Arroyense)",
     "familias": 65,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 65,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-088",
     "nome": "EEUU de 7ma  a 29",
     "familias": 105,
     "data": "2026-12-14",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 105,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.304949,
+    "lon": -57.6404797,
+    "coord": "portal"
    },
    {
     "id": "REF-089",
     "nome": "Cementerio del Sur",
     "familias": 50,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 50,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.303788,
+    "lon": -57.6471211,
+    "coord": "portal"
    },
    {
     "id": "REF-090",
     "nome": "ANDE'I",
     "familias": 19,
     "data": "2026-12-12",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 19,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2966861,
+    "lon": -57.6444876,
+    "coord": "portal"
    },
    {
     "id": "REF-091",
     "nome": "Sub estatica",
     "familias": 12,
     "data": "2026-12-12",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 12,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "REF-093",
     "nome": "Delfin Chamorro",
     "familias": 14,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 14,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.3167146,
+    "lon": -57.6424099,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Parque Mburicao",
     "familias": 400,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 400,
+    "zona": "NORTE",
+    "georref": "VERIFICAR",
+    "lat": -25.2738756,
+    "lon": -57.5939261,
+    "coord": "portal"
    },
    {
     "id": "",
@@ -1523,49 +1973,91 @@
       "nome": "Juana Chavez",
       "tel": "0984876980"
      }
-    ]
+    ],
+    "capacidade": 21,
+    "zona": "NORTE",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.336061,
+    "lon": -57.633826,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Calle Molinas atrás de la UCA",
     "familias": 30,
     "data": "2026-12-13",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 30,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.324867,
+    "lon": -57.6368308,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Santa Rosa Baja",
     "familias": 30,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 30,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": -25.2496384,
+    "lon": -57.5871992,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Santa Rosa Alta  - calle Gral. Roa",
     "familias": 30,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 30,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.25055,
+    "lon": -57.5897539,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Colegio Presidente Franco",
     "familias": 2,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 2,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Colegio Vicepresidente Sanchez",
     "familias": 5,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 5,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Patricio Escobar",
     "familias": 22,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 22,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
@@ -1578,7 +2070,13 @@
       "nome": "Diana Ibañez",
       "tel": "0981096261"
      }
-    ]
+    ],
+    "capacidade": 30,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2954896,
+    "lon": -57.6602054,
+    "coord": "portal"
    },
    {
     "id": "",
@@ -1591,144 +2089,264 @@
       "nome": "Liza Acosta",
       "tel": "0981738467"
      }
-    ]
+    ],
+    "capacidade": 18,
+    "zona": "",
+    "georref": "VERIFICADO O.M.",
+    "lat": -25.2894686,
+    "lon": -57.6670943,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Paseo Yegros",
     "familias": null,
     "data": null,
-    "contatos": []
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "VERIFICAR",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Avda. Novena",
     "familias": 50,
     "data": "2026-12-14",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 50,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Stella Marys",
     "familias": 16,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 16,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "4 de mayo",
     "familias": 9,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 9,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Albergue casa Familiar",
     "familias": 166,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 166,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "San Justo",
     "familias": 20,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 20,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Capecha 1",
     "familias": 45,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 45,
+    "zona": "",
+    "georref": "",
+    "lat": -25.254119,
+    "lon": -57.5991809,
+    "coord": "portal"
    },
    {
     "id": "",
     "nome": "Tablada zona frigoríficos",
     "familias": null,
     "data": null,
-    "contatos": []
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Colegio Dalquist",
     "familias": 15,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 15,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Chivato",
     "familias": 8,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 8,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Japon'i",
     "familias": 16,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 16,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Expopar 2",
     "familias": 16,
     "data": "2026-12-15",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 16,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Musicos del Paraguay",
     "familias": 25,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 25,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Tomas Romero Pereira",
     "familias": 4,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 4,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Villa Cateura",
     "familias": 60,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 60,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Predio Centro 10",
     "familias": 2,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 2,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Catalina Dominguez",
     "familias": 7,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 7,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Agapito Morel y Sargento Florentin",
     "familias": 5,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 5,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
     "nome": "Agapito Morel y Eulogio Florentin",
     "familias": 7,
     "data": "2026-12-16",
-    "contatos": []
+    "contatos": [],
+    "capacidade": 7,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    }
   ],
   "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano",
-  "dado_de": "2026-12-17T12:32:16-03:00",
+  "dado_de": "2026-12-17T13:32:17-03:00",
   "ok": true
  },
  "serie": [
@@ -1977,7 +2595,7 @@
    7.5
   ]
  ],
- "serie_dado_de": "2026-12-17T12:32:16-03:00",
+ "serie_dado_de": "2026-12-17T13:32:17-03:00",
  "conferencia": {
   "municipal": 7.5,
   "data": "2026-12-17",
@@ -1999,7 +2617,7 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-17T12:32:16-03:00",
+  "dado_de": "2026-12-17T13:32:17-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
@@ -2010,7 +2628,7 @@
   "media": 2.81,
   "dia": "17/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-17T12:32:16-03:00"
+  "dado_de": "2026-12-17T13:32:17-03:00"
  },
  "portos": [
   {
@@ -2503,7 +3121,7 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-17T12:32:16-03:00",
+ "portos_dado_de": "2026-12-17T13:32:17-03:00",
  "normais_portos": {
   "Asunción": {
    "p10": 1.15,

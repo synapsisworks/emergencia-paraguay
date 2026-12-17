@@ -114,8 +114,8 @@
     // A1: o alerta do alto da folha segue o JSON novo (nível, ação e validade), no mesmo desenho do gerador
     var at = $("#em-er-al-t"), aq = $("#em-er-al-q");
     if (a && at && aq) {
-      at.textContent = (a.cor === "amarilla" ? "Alerta amarilla" : "Alerta roja") + " · " + (ACAO_VOS[a.acao] || a.acao);
-      aq.textContent = "Bañados y Chacarita · hasta el " + dataHora(a.vigente_hasta);
+      at.replaceChildren(document.createTextNode(a.cor === "amarilla" ? "Alerta amarilla" : "Alerta roja"), h("br", {}, []), document.createTextNode(ACAO_VOS[a.acao] || a.acao));
+      aq.textContent = "Hasta el " + dataHora(a.vigente_hasta);
     }
   }
   var ACAO_VOS = { "Prepárate para salir": "Preparate para salir", "Salí ahora": "Salí ahora", "Informate": "Informate" };
