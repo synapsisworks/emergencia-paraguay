@@ -1,5 +1,7 @@
 # Painel de emergência das cheias (emergencia.synapsisworks.com): coleta, gera, publica e prova, a cada 30 min.
 # Fica em .github/workflows/ do repositório da página (montado por solta/exportar_repositorio.py).
+# Agendamento: o GitHub só registra o cron num push que muda este arquivo. Ligar o workflow pela API (gh workflow
+# enable) não basta: em 17/12/2026 ele ficou 1h30 sem rodada agendada depois de religado.
 # Plano B do agendador: o vigia (Worker da Cloudflare) dispara este workflow se a página passar de 75 min sem coleta.
 name: Painel de emergência
 
