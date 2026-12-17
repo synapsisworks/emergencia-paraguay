@@ -340,7 +340,10 @@
       return b;
     }));
     var zn = z ? ", zona " + z.nome : "";
-    out.replaceChildren(h("p", { "class": "em-resp-tit" }, [achado.nome, h("span", {}, [" · " + (achado.cidade || "Gran Asunción") + (achado.distrito ? ", distrito " + achado.distrito : "") + zn])]), grade, txt, passo(z), h("p", { "class": "em-demo" }, [B.geral.demo]));
+    // população do barrio (Censo 2022, INE): só Asunción, onde o INE publica por barrio
+    var POP = ((window.EM_PREV || {}).populacao || {}).barrios || {}, np = !achado.fora && POP[achado.nome];
+    var pop = np ? h("p", { "class": "em-pop" }, [Number(np).toLocaleString("es-PY") + " personas vivían en el barrio en 2022 (Censo, Instituto Nacional de Estadística)."]) : null;
+    out.replaceChildren.apply(out, [h("p", { "class": "em-resp-tit" }, [achado.nome, h("span", {}, [" · " + (achado.cidade || "Gran Asunción") + (achado.distrito ? ", distrito " + achado.distrito : "") + zn])]), pop, grade, txt, passo(z), h("p", { "class": "em-demo" }, [B.geral.demo])].filter(Boolean));
     mostrar(0);
     out.hidden = false;
     try { localStorage.setItem("en-emergencia-barrio", achado.nome); } catch (e) { /* modo privado */ }
@@ -531,6 +534,40 @@
     } else if (p.tipo === "saude" && p.h) {
       c = { tipo: p.h.tipo === "hospital" ? "Hospital" : "Puesto de salud", ic: "saude", nome: p.h.nome,
         fatos: [["info", "Confirmá la atención por teléfono antes de ir"]], acoes: [rota(p.h), tel("141", "SEME · 141")], fonte: "OpenStreetMap (ODbL), 15/12/2026" };
+    } else if (p.tipo === "prev" && p.P && p.P.deptos && p.P.deptos[p.nome]) {
+      // L1+M1+D1 (Davy, 17/12/2026): faixa única dos dois modelos, dia por dia, e o aviso de que não é alerta
+      var PV = p.P, dp = PV.deptos[p.nome], ds2 = PV.dias || [], SEMA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      var nomeDia = function (iso) { return SEMA[new Date(iso + "T12:00:00-03:00").getDay()] + " " + Number(iso.slice(8, 10)); };
+      var faixa = function (a) { return a[1] < 1 ? "sin lluvia" : (a[0] === a[1] ? a[1] + " mm" : a[0] + " a " + a[1] + " mm"); };
+      var a0 = dp.dias[p.dia] || [0, 0, 0];
+      // o dia mais chuvoso: com empate, os dois dias (crítica da rodada)
+      var topo = Math.max.apply(null, dp.dias.map(function (a) { return a[1]; }));
+      var piores = ds2.filter(function (d, i) { return dp.dias[i] && dp.dias[i][1] === topo && topo >= 1; }).map(nomeDia);
+      var fatos = [];
+      if (dp.divergem && dp.divergem[p.dia]) fatos.push(["info", "El rango es amplio porque los dos modelos no coinciden."]);
+      if (a0[2] > a0[1]) fatos.push(["chuva", "Hasta " + a0[2] + " mm en algunas zonas del departamento."]);
+      fatos.push(["hora", ds2.map(function (d, i) { return nomeDia(d) + ": " + faixa(dp.dias[i]); }).join(" · ")]);
+      if (piores.length) fatos.push(["chuva", "El día más lluvioso: " + piores.join(" y ") + "."]);
+      fatos.push(["alerta", PV.aviso || "Es un pronóstico. Las alertas oficiales son de Meteorología y de la Secretaría de Emergencia Nacional."]);
+      // hora da corrida em Asunción (UTC-3), sem sigla para o leitor
+      var rodLocal = function (iso) { var d = new Date(String(iso).replace(/Z$/, ":00Z")); if (isNaN(d)) return "";
+        var l = new Date(d.getTime() - 3 * 3600000).toISOString(); return dataBR(l.slice(0, 10)) + ", " + l.slice(11, 16); };
+      var rods = PV.rodadas || {}, rodTx = Object.keys(rods).map(function (k) { return (k === "ECMWF" ? "modelo europeo" : "modelo estadounidense") + " del " + rodLocal(rods[k]); }).join(" y ");
+      c = { tipo: "Pronóstico de lluvia · " + nomeDia(ds2[p.dia] || ""), ic: "chuva", nome: p.nome,
+        num: a0[1] < 1 ? "Sin lluvia" : (a0[0] === a0[1] ? a0[1] + " mm" : a0[0] + " a " + a0[1] + " mm"), numRot: a0[1] < 1 ? "prevista para ese día" : "puede llover ese día",
+        fatos: fatos, acoes: [], fonte: "Centro Europeo de Previsiones Meteorológicas, con el Servicio Meteorológico Nacional de Estados Unidos de respaldo" + (rodTx ? " · " + rodTx : "") };
+    } else if (p.tipo === "dep" && p.d) {
+      // S1 (Davy, 17/12/2026): os dois números da SEN, cada um com o que conta
+      var S = p.S || {}, d0 = p.d, per = S.periodo || [];
+      var fat = [];
+      if (d0.fam > 0 && d0.geral > 0) fat.push(["info", mil(d0.geral) + " familias asistidas por inundación, tormenta y sequía"]);
+      if (d0.pop) fat.push(["pin", mil(d0.pop) + " personas vivían en el departamento en 2022"]);
+      if (per.length === 2) fat.push(["hora", "Familias asistidas del " + dataBR(per[0]) + " al " + dataBR(per[1])]);
+      if (S.ok === false) fat.push(["alerta", "El sitio de la Secretaría no respondió en la última consulta: es el último dato publicado"]);
+      c = { tipo: "Departamento", ic: "zona", nome: d0.nome,
+        num: d0.fam > 0 ? mil(d0.fam) : (d0.geral > 0 ? mil(d0.geral) : ""),
+        numRot: d0.fam > 0 ? "familias asistidas por la crecida del río" : (d0.geral > 0 ? "familias asistidas por inundación, tormenta y sequía" : ""),
+        fatos: fat, acoes: [], fonte: "Secretaría de Emergencia Nacional, actualizado el " + (S.dado_de ? dataHora(S.dado_de) : "sin fecha") + (d0.pop ? " · población: Instituto Nacional de Estadística, Censo 2022" : "") };
     } else if (p.tipo === "zonam" && p.z) {
       c = { tipo: "Zona afectada · Centro Municipal N° " + p.z.id, ic: "zona", nome: p.z.nome, num: mil(p.z.familias), numRot: "familias afectadas",
         fatos: [["info", "Informe municipal sin fecha: no se suma a las 6.935 desplazadas del 14/12"]].concat(p.z.barrios && p.z.barrios.length ? [["pin", p.z.barrios.join(", ")]] : []),
@@ -558,6 +595,8 @@
   var pBt = $("#em-perto-bt"), pSt = $("#em-perto-st"), pL = $("#em-perto-l"), pAlt = $("#em-perto-alt"), pSel = $("#em-perto-sel"), pMapa = $("#em-perto-mapa");
   // toda resposta fica visível: mesmo texto de novo pisca, para o segundo toque não parecer "não aconteceu nada"
   var st = function (t) { pSt.hidden = false; pSt.textContent = t; pSt.classList.remove("em-novo"); void pSt.offsetWidth; pSt.classList.add("em-novo"); };
+  // a resposta sobe para a área visível (no celular ela nascia no pé da tela, atrás das barras do site)
+  var mostrarResp = function (el) { if (el && !el.hidden) el.scrollIntoView({ block: "nearest", behavior: reduzMov ? "auto" : "smooth" }); };
   var refsJa = function () { return (window.EMMapa && window.EMMapa.refugios && window.EMMapa.refugios()) || []; };
   function listar(la, lo, origem) {
     var refs = refsJa();
@@ -571,19 +610,22 @@
     else if (origem) st(origem); else pSt.hidden = true;
     pL.replaceChildren.apply(pL, top.map(function (t) {
       var p = t.f.properties, c = t.f.geometry.coordinates;
-      var km = t.d < 1 ? Math.round(t.d * 1000 / 50) * 50 + " m" : br(t.d, 1) + " km";
+      var m50 = Math.round(t.d * 1000 / 50) * 50, km = m50 < 1000 ? m50 + " m" : br(Math.max(t.d, 1), 1) + " km";
       var ver = h("button", { type: "button", "class": "em-perto-ver" }, ["Ver en el mapa"]);
       ver.addEventListener("click", function () { if (window.EMMapa) { window.EMMapa.ligar(["refugios"]); window.EMMapa.irPara(p.id); } window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" }); });
       return h("li", {}, [h("div", { "class": "em-perto-tx" }, [h("b", {}, [p.nome]), h("span", {}, [km + " en línea recta" + (p.zona ? " · zona " + p.zona : "")])]),
         h("div", { "class": "em-perto-acoes" }, [h("a", { "class": "em-det-bt pri", href: "https://www.google.com/maps/dir/?api=1&destination=" + Number(c[1]) + "," + Number(c[0]), target: "_blank", rel: "noopener" }, [svgIc(IC.rota), "Cómo llegar"]), ver])]);
     }));
-    pL.hidden = false;
+    pL.hidden = false; mostrarResp(pL);
   }
   // sem localização (negada, sem GPS ou no painel do app), o botão continua útil: escolher o barrio (o centro dele
   // vira o ponto de partida) ou ver todos os refúgios no mapa (Davy, 16/12/2026: "quando clico no botão não acontece nada")
   var COM_CENTRO = (B && B.barrios ? B.barrios : []).filter(function (b) { return b.centro; });
-  function semLocal(t) {
-    st(t);
+  /* com barrio já escolhido, a lista vem dele e a frase dizia só «Desde el centro de X»: o segundo toque sem localização
+     mostrava a tela igual e parecia não responder (teste de 17/12/2026). A primeira frase curta da tentativa entra antes. */
+  var motivoSemLocal = "";
+  function semLocal(t, curto) {
+    st(t); motivoSemLocal = curto || "";
     if (!pAlt) return;
     if (!pSel.options.length) {
       pSel.appendChild(h("option", { value: "" }, ["Elegí tu barrio"]));
@@ -593,11 +635,12 @@
       try { var salvo = localStorage.getItem("en-emergencia-barrio"); COM_CENTRO.forEach(function (b, i) { if (b.nome === salvo) pSel.value = String(i); }); } catch (e) { /* sem armazenamento */ }
     }
     pAlt.hidden = false;
-    if (pSel.value) pSel.dispatchEvent(new Event("change"));
+    if (pSel.value) pSel.dispatchEvent(new Event("change")); else mostrarResp(pAlt);
   }
   if (pSel) pSel.addEventListener("change", function () {
     var b = COM_CENTRO[+pSel.value]; if (!pSel.value || !b) { pL.hidden = true; return; }
-    listar(b.centro[1], b.centro[0], "Desde el centro de " + b.nome + ".");
+    listar(b.centro[1], b.centro[0], (motivoSemLocal ? motivoSemLocal + " Refugios desde el centro de " : "Desde el centro de ") + b.nome + ".");
+    motivoSemLocal = "";
   });
   if (pMapa) pMapa.addEventListener("click", function () {
     if (window.EMMapa) window.EMMapa.ligar(["refugios"]);
@@ -605,16 +648,24 @@
     window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" });
     st("Refugios activados en el mapa.");
   });
+  // o segundo toque nunca repete a mesma tela: com a localização negada, diz como permitir e leva ao campo do barrio;
+  // com a localização, refaz a lista e diz que atualizou (Davy, 16/12/2026: "quando clico de novo não acontece nada")
+  var negadas = 0, achadas = 0, pBtTx = pBt && pBt.querySelector("span");
   if (pBt) pBt.addEventListener("click", function () {
     if (!refsJa().length) { st("El mapa todavía está cargando. Probá de nuevo en unos segundos."); return; }
-    if (!navigator.geolocation) { semLocal("Tu navegador no comparte la ubicación. Elegí tu barrio o mirá todos en el mapa."); return; }
+    if (!navigator.geolocation) { semLocal("Tu navegador no comparte la ubicación. Elegí tu barrio o mirá todos en el mapa."); if (pSel) pSel.focus(); return; }
     st("Buscando tu ubicación…"); pBt.disabled = true;
     navigator.geolocation.getCurrentPosition(function (pos) {
-      pBt.disabled = false; if (pAlt) pAlt.hidden = true;
-      listar(pos.coords.latitude, pos.coords.longitude, "");
+      pBt.disabled = false; if (pAlt) pAlt.hidden = true; negadas = 0;
+      listar(pos.coords.latitude, pos.coords.longitude, achadas++ ? "Lista actualizada con tu ubicación." : "");
+      if (pBtTx) pBtTx.textContent = "Actualizar con mi ubicación";
     }, function () {
       pBt.disabled = false;
-      semLocal("No pudimos ver tu ubicación. Elegí tu barrio o mirá todos los refugios en el mapa.");
+      var otra = negadas++;
+      semLocal(otra ? "Tu teléfono sigue sin compartir la ubicación. Permitila en los ajustes del navegador, o elegí tu barrio acá abajo."
+        : "No pudimos ver tu ubicación. Elegí tu barrio o mirá todos los refugios en el mapa.",
+        otra ? "Tu teléfono sigue sin compartir la ubicación." : "No pudimos ver tu ubicación.");
+      if (negadas > 1 && pSel) pSel.focus({ preventScroll: true });
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   });
 
@@ -659,7 +710,19 @@
     graficos();
   }
   abas.forEach(function (b, i) {
-    b.addEventListener("click", function () { abrirAba(b.dataset.a); });
+    b.addEventListener("click", function () {
+      // tocar na aba que já está aberta leva ao começo dela, com a barra colada no topo (como no iPhone; pedido da
+      // publicação, 17/12/2026: na página solta, com a barra no meio da tela, o toque não fazia nada)
+      if (b.getAttribute("aria-selected") === "true") {
+        var sec = $("#em-a-" + b.dataset.a), barra = $(".em-abas");
+        if (sec && barra) {
+          var alvo = window.scrollY + sec.getBoundingClientRect().top - barra.getBoundingClientRect().height;
+          if (Math.abs(alvo - window.scrollY) > 1) window.scrollTo({ top: Math.max(0, alvo), behavior: reduzMov ? "auto" : "smooth" });
+        }
+        return;
+      }
+      abrirAba(b.dataset.a);
+    });
     b.addEventListener("keydown", function (e) {
       var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
       if (j == null) return; e.preventDefault(); abrirAba(abas[(j + abas.length) % abas.length].dataset.a, true);
@@ -697,4 +760,21 @@ document.addEventListener("click", ev => {
     p.hidden = !vivas;
   }
   vencer(); setInterval(vencer, 60000);
+})();
+
+/* previsões (chuva por departamento e subida do rio): o bloco do rio some quando a corrida vence; o arquivo novo chega a
+   cada 30 min sem recarregar e passa para o mapa (window.EMMapa.prev). Previsão velha nunca fica na tela. */
+(function () {
+  var raiz = document.body.dataset.raiz || "../";
+  function vencerPrev() {
+    document.querySelectorAll(".em-prev-rio[data-vence]").forEach(function (b) { b.hidden = !(new Date(b.dataset.vence).getTime() > Date.now()); });
+  }
+  function buscarPrev() {
+    if (!window.fetch) return;
+    fetch(raiz + "assets/emergencia-previsoes.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (p) { if (!p) return; window.EM_PREV = p; if (window.EMMapa && window.EMMapa.prev) window.EMMapa.prev(p); vencerPrev(); })
+      .catch(function () { /* sem rede: fica o que está na tela, e o bloco vencido some pelo relógio */ });
+  }
+  vencerPrev(); setInterval(vencerPrev, 60000); setInterval(buscarPrev, 30 * 60000);
 })();

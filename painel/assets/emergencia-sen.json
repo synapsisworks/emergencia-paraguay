@@ -1,0 +1,42 @@
+{
+ "coletado_em": "2026-12-17T08:31:24-03:00",
+ "fonte": "Secretaría de Emergencia Nacional",
+ "url": "https://sen.gov.py/familias-asistidas-enos/",
+ "rotulo_cheia": "Familias asistidas por la crecida del río",
+ "rotulo_geral": "Familias asistidas por inundación, tormenta y sequía",
+ "cheia": {
+  "Asunción": 8830,
+  "Central": 253,
+  "Presidente Hayes": 1584
+ },
+ "geral": {
+  "Asunción": 9092,
+  "Concepción": 4066,
+  "Presidente Hayes": 3716,
+  "Boquerón": 1793,
+  "Alto Paraguay": 1566,
+  "San Pedro": 1493,
+  "Misiones": 1200,
+  "Canindeyú": 898,
+  "Central": 631,
+  "Alto Paraná": 296,
+  "Cordillera": 260,
+  "Paraguarí": 243,
+  "Itapúa": 134,
+  "Caaguazú": 112,
+  "Amambay": 89,
+  "Guairá": 41,
+  "Ñeembucú": 32
+ },
+ "total_geral": 25662,
+ "periodo": [
+  "2026-11-03",
+  "2026-12-16"
+ ],
+ "sem_dado": [
+  "Caazapá"
+ ],
+ "ok": false,
+ "dado_de": "2026-12-16T14:54:41-03:00",
+ "erro": "URLError: <urlopen error [WinError 10060] Uma tentativa de conexão falhou porque o componente conectado não respondeu\r\ncorretamente após um período de tempo ou a conexão estabelecida falhou\r\nporque o host conectado não respondeu>"
+}

@@ -695,7 +695,42 @@ def ic3(n):
     return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC3[n]}</svg>'
 
 
-def aba_ahora(D):
+def ler_previsoes():
+    """Fontes novas (17/12/2026): chuva prevista (ECMWF + GFS), rio previsto (INA), famílias da SEN e população do INE,
+    juntas por juntar_previsoes.py em assets/emergencia-previsoes.json. Sem o arquivo, o painel segue como antes."""
+    p = AQUI / "assets" / "emergencia-previsoes.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except ValueError:
+        return {}
+
+
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+            "noviembre", "diciembre"]
+AVISO_PREV = "Es un pronóstico. Las alertas oficiales son de Meteorología y de la Secretaría de Emergencia Nacional."
+IC_INFO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+
+
+def bloco_rio_previsto(P, agora):
+    """R1 (Davy, 17/12/2026, rodada _opcoes/rodada-chuva-prevista-2026-12-16/): a previsão do INA fica logo no começo
+    da aba Ahora, em branco e fora do vermelho (o vermelho é só do alerta oficial), no formato P1: a SUBIDA prevista,
+    nunca a altura (os zeros das réguas de Pilcomayo e de Asunción diferem). Só aparece com a calibração das réguas em
+    dia e antes de "valido_ate"; o v6-emergencia.js esconde quando vence sem recarregar."""
+    r = (P or {}).get("rio")
+    if not r or not r.get("subida") or not r.get("calibrado") or not vigente(r.get("valido_ate", ""), agora):
+        return ""
+    sb = r["subida"]
+    ate = f'{int(sb["ate"][8:10])} de {MESES_ES[int(sb["ate"][5:7]) - 1]}'
+    verbo = "subir" if sb["central"] >= 0 else "bajar"
+    corr = r.get("corrida") or ""
+    return (f'<section class="em-prev-rio" id="em-prev-rio" data-vence="{e(r["valido_ate"])}" aria-label="Pronóstico del río">'
+            f'<h3 class="em-h3">El río frente a Asunción puede {verbo} {br(abs(sb["central"]), 1)} m en {sb["dias"]} días</h3>'
+            f'<p class="em-prev-faixa">Puede {verbo} entre {br(sb["min"], 1)} y {br(sb["max"], 1)} m hasta el {ate}.</p>'
+            f'<p class="em-prev-avi">{IC_INFO}<span>{AVISO_PREV}</span></p>'
+            f'<p class="em-prev-fte">{e(r.get("fonte", ""))} · corrida del {corr[8:10]}/{corr[5:7]}</p></section>')
+
+
+def aba_ahora(D, P=None, agora=None):
     """R1 · Ahora: o trio e a idade moram na faixa de estado (alto da folha). Aqui: uma frase com a comparação e a
     previsão datada, o gráfico de 60 dias com título que conclui, a cifra de famílias (D1: só as 6.935 deslocadas) e a
     fonte num toque, com as ressalvas dentro."""
@@ -709,6 +744,7 @@ def aba_ahora(D):
 <h2 class="sr">El río ahora</h2>
 <p class="em-aviso-fonte" id="em-aviso-fonte"{"" if D.get("aviso_fonte") else " hidden"}>{e(D.get("aviso_fonte") or "")}</p>
 <p class="em-frase">{acima}Meteorología prevé 8 m antes de fin de año (pronóstico del 15/12/2026).</p>
+{bloco_rio_previsto(P, agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))))}
 <div class="em-graf"><h3 class="em-h3">{tit}</h3><p class="em-graf-sub" id="em-g1-per">Nivel diario en Asunción, últimos 60 días. Arrastrá el dedo para ver cada día.</p><div class="em-g" id="em-g1"></div></div>
 <ul class="em-linhas"><li class="em-linha"><span class="t">Familias desplazadas<small>Asunción, {data_curta(c["data"])}</small></span><b class="v">{mil(c["familias"])}</b></li></ul>
 <p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es la franja entre los percentiles 10 y 90 de la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {e(c["fonte"])}, {data_br(c["data"])}: {e(c["zonas"])}.</p>
@@ -735,7 +771,7 @@ def aba_hacer(D, agora):
 <p class="em-graf-sub">Los 3 más cerca de donde estás.</p>
 <div class="em-perto" id="em-perto"><button type="button" class="em-perto-bt" id="em-perto-bt" data-sem-rolar>{ic3("pin")}<span>Ver los 3 refugios más cerca</span></button>
 <p class="em-perto-st" id="em-perto-st" aria-live="polite" hidden></p>
-<div class="em-perto-alt" id="em-perto-alt" hidden><label class="sr" for="em-perto-sel">Tu barrio</label><select id="em-perto-sel" class="em-perto-sel"></select><button type="button" class="em-perto-mapa" id="em-perto-mapa">{ic3("pin")}<span>Ver todos en el mapa</span></button></div>
+<div class="em-perto-alt" id="em-perto-alt" hidden><label class="sr" for="em-perto-sel">Tu barrio</label><select id="em-perto-sel" class="em-perto-sel"></select><button type="button" class="em-perto-mapa" id="em-perto-mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC_CAMADA["refugios"]}</svg><span>Ver todos en el mapa</span></button></div>
 <ol class="em-perto-l" id="em-perto-l" hidden></ol></div>
 <div class="em-faixas" id="em-faixas">{faixa_rio(D, agora)}{faixa_aviso(D, agora)}</div>
 <h3 class="em-h3">Otros números</h3>
@@ -828,7 +864,7 @@ def aba_mas(D, CH, R, fonte_ref):
         mais_item("tarjeta", "Seguir y compartir el río", "Aviso al pasar 8 m · tarjeta para WhatsApp", seguir + sem_cabeca(bloco_tarjeta(D))),
     ]
     fontes = ('<p>Revisamos las fuentes cada 30 minutos. El nivel del río lo publica la Dirección de Meteorología e Hidrología (DMH) una vez al día; la lluvia de las estaciones automáticas, varias veces por hora.</p>'
-              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) y las familias por departamento (SEN, según la prensa). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
+              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) las familias asistidas por departamento (Secretaría de Emergencia Nacional: en naranja, por la crecida del río; en gris, por inundación, tormenta y sequía juntas) y el pronóstico de lluvia (Centro Europeo de Previsiones Meteorológicas, con el modelo estadounidense de respaldo; no es una alerta). La población es del Censo 2022 (Instituto Nacional de Estadística). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
               '<p>Mapa: © OpenStreetMap (ODbL) · Protomaps. Redacción El Nacional.</p>'
               + f'<ul class="em-mais-l em-aninhado">{mais_item("cifras", "Cómo contamos a las familias", "Desplazadas en Asunción y otros informes", sem_cabeca(bloco_cifra(D)))}</ul>')
     return (f'<section class="em-aba" data-a="mas" id="em-a-mas" role="tabpanel" aria-labelledby="em-t-mas" hidden><h2 class="sr">Más datos</h2>'
@@ -837,7 +873,28 @@ def aba_mas(D, CH, R, fonte_ref):
 
 
 
-def mapa_py(D, R):
+def deptos_sen(B, P):
+    """S1 (Davy, 17/12/2026): o mapa dos departamentos usa só a Secretaría de Emergencia Nacional, com os dois números
+    separados: "cheia" (só a crecida do rio, Asunción, Central e Presidente Hayes) e "geral" (inundação, tempestade e
+    seca, os outros). A imprensa saiu do mapa. Sem o dado da SEN, fica o mapa base de antes (com "según la prensa")."""
+    sen, pop = (P or {}).get("sen"), ((P or {}).get("populacao") or {}).get("departamentos", {})
+    if not sen or not sen.get("cheia"):
+        return B["deptos"], B["deptos_pt"], None
+    def com(f):
+        n = f["properties"]["nome"]
+        ch, ge = sen["cheia"].get(n, 0), sen["geral"].get(n, 0)
+        pr = {"nome": n, "fam": ch, "geral": 0 if ch else ge, "pop": pop.get(n, 0)}
+        pr["rot"] = (f"{n}\n{mil(ch)} familias\npor la crecida" if ch else
+                     f"{n}\n{mil(ge)} familias" if ge else f"{n}\nsin datos")
+        return {"type": "Feature", "geometry": f["geometry"], "properties": pr}
+    per = sen.get("periodo") or ["", ""]
+    meta = {"dado_de": sen.get("dado_de"), "ok": sen.get("ok"), "periodo": per, "rot_cheia": sen.get("rotulo_cheia"),
+            "rot_geral": sen.get("rotulo_geral"), "fonte_pop": (P.get("populacao") or {}).get("fonte")}
+    return ({"type": "FeatureCollection", "features": [com(f) for f in B["deptos"]["features"]]},
+            {"type": "FeatureCollection", "features": [com(f) for f in B["deptos_pt"]["features"]]}, meta)
+
+
+def mapa_py(D, R, P=None):
     """Dado do mapa de crise M3 (MapLibre): portos com a altura do dia, departamentos com famílias (SEN, «según la prensa»),
     área do alerta CAP enquanto vigente, zonas municipais de Asunción com a mancha de calor (pontos com peso para a camada
     heatmap nativa) e refúgios com coordenada. Gravado em assets/emergencia-mapa-py.json, lido pelo v6-emergencia-mapa3.js."""
@@ -884,7 +941,8 @@ def mapa_py(D, R):
     refs = [pt(r["lon"], r["lat"], {"id": r["id"], "nome": r["nome"], "familias": r.get("familias") or 0, "zona": r.get("zona", ""),
                                     "ver": 1 if r.get("georref") == "VERIFICAR" else 0}) for r in R if r.get("lat")]
     cap = D.get("cap") or {}
-    o = {"coleta": D["coletado_em"], "portos": fc(portos), "deptos": B["deptos"], "deptos_pt": B["deptos_pt"],
+    dep, dep_pt, sen = deptos_sen(B, P)
+    o = {"coleta": D["coletado_em"], "portos": fc(portos), "deptos": dep, "deptos_pt": dep_pt, "sen": sen,
          "cap": (cap.get("areas") if (cap.get("areas") or {}).get("features") else B["cap"]), "cap_vence": cap.get("vigente_hasta") or "", "cap_rot": f'{cap.get("titulo", "Aviso")} · DMH, hasta el {data_hora(cap.get("vigente_hasta", ""))}',
          "zonas": fc(zonas), "calor": fc(calor), "refugios": fc(refs),
          "asu": {"familias": CIFRA["familias"], "data": data_br(CIFRA["data"])}, "pmtiles": PMTILES_URL}
@@ -895,7 +953,8 @@ def mapa_py(D, R):
 def corpo(D, CH, agora=None):
     agora = agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
     R, fonte_ref = ler_refugios()
-    mapa_py(D, R)
+    P = ler_previsoes()
+    mapa_py(D, R, P)
     a = D.get("alerta_rio")
     # alertas em vigor no alto do mapa (15/12/2026): o do rio (Municipalidad) e o da DMH (CAP). O da DMH cobre quase o
     # país e, sem estar escrito, o mapa de Itapúa parecia dizer "nada acontece". Cada linha some sozinha ao vencer (JS).
@@ -925,11 +984,19 @@ def corpo(D, CH, agora=None):
     # C1/H1 (Davy, 15/12/2026): chuva por estação da DMH, 24 h com botão para 72 h
     ch = ('<div class="em-chuva" role="group" aria-label="Lluvia acumulada en las estaciones de la DMH" hidden>'
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg>'
-          '<button type="button" data-ch="24" aria-pressed="true">24 h</button><button type="button" data-ch="72" aria-pressed="false">72 h</button></div>')
+          '<button type="button" data-ch="24" aria-pressed="true">24 h</button><button type="button" data-ch="72" aria-pressed="false">72 h</button>'
+          # L1 (Davy, 17/12/2026): pronóstico na mesma camada; o JS esconde o botão quando a corrida vence
+          '<button type="button" data-ch="prev" aria-pressed="false" hidden>Pronóstico</button></div>')
+    # S1 (Davy, 17/12/2026): com o dado da SEN, a legenda separa a crecida do número geral
+    sen = (P or {}).get("sen") or {}
+    leg_fam = ('<span data-cam="familias"><i class="k-zon"></i>familias por la crecida</span>'
+               '<span data-cam="familias"><i class="k-ger"></i>inundación, tormenta y sequía</span>'
+               '<span data-cam="familias"><i class="k-sd"></i>sin datos</span>') if sen.get("cheia") else \
+              '<span data-cam="familias"><i class="k-zon"></i>familias afectadas</span><span data-cam="familias"><i class="k-sd"></i>sin datos</span>'
     return enxugar(f'''<main id="conteudo" class="em em3" data-coleta="{e(D["coletado_em"])}" data-modo-capas="varios" data-capas="rios,familias">
 <div class="em-palco">
 <div class="em-mapa-caixa"><div id="em-mapa" class="em-mapa" role="region" aria-label="Mapa del Paraguay con puertos, zonas afectadas, refugios y el aviso de tormenta"></div><div class="em-topo">{pil}{cam}</div>
-<div class="em-pe-mapa"><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Ver todo Paraguay</span></button><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa"><span data-cam="familias"><i class="k-zon"></i>familias afectadas</span><span data-cam="familias"><i class="k-sd"></i>sin datos</span><span data-cam="refugios"><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i>puerto sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i>puerto sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b>{ch}</span><span data-cam="alerta"><i class="k-cap"></i>alerta de tormentas</span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa arriba para ver datos en el mapa</span></div></div>
+<div class="em-pe-mapa"><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/></svg><span>Ver todo Paraguay</span></button><div class="em-prev-dias" role="group" aria-label="Día del pronóstico" hidden></div><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa">{leg_fam}<span data-cam="refugios"><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i>puerto sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i>puerto sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b>{ch}</span><span id="em-leg-prev" class="em-leg-prev" hidden>mm previstos en el día: <i style="background:#cfe2f3"></i>1 a 10 <i style="background:#9ec5e8"></i>10 a 50 <i style="background:#5b8fd1"></i>50 a 100 <i style="background:#2b5fb0"></i>100 a 200</span><span data-cam="alerta"><i class="k-cap"></i>alerta de tormentas</span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa arriba para ver datos en el mapa</span></div></div>
 <p class="em-mapa-off" id="em-mapa-off" hidden>El mapa no cargó. La lista de refugios y de puertos está en «Más».</p></div>
 <div class="em-folha" id="em-folha">
 <div class="em-alca"><button type="button" id="em-alca" aria-label="Subir o bajar el panel"></button></div>
@@ -937,12 +1004,12 @@ def corpo(D, CH, agora=None):
 {bloco_estado(D, agora)}
 <section class="em-detalhe" id="em-detalhe" hidden aria-live="polite" aria-label="Punto del mapa"></section>
 <div class="em-abas" role="tablist" aria-label="Secciones del panel">{abas}</div>
-{aba_ahora(D)}
+{aba_ahora(D, P, agora)}
 {aba_hacer(D, agora)}
 {aba_barrio()}
 {aba_mas(D, CH, R, fonte_ref)}
 </div></div>
-<script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};</script>
+<script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};</script>
 </main>''')
 
 
