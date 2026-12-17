@@ -47,6 +47,7 @@ FONTES_CSS = "fontes/fontes-052df71fbf.css"
 ARQUIVOS = (["v6-emergencia.css", "v6-emergencia.js", "v6-emergencia-graf.js", "v6-emergencia-mapa3.js",
              "emergencia.json", "emergencia-mapa-py.json", "emergencia-barrios-linhas.json",
              "emergencia-previsoes.json",  # chuva e rio previstos, SEN e INE (fontes F1/F2, 17/12/2026)
+             "emergencia-mancha.json",  # água vista pelo satélite (F3); a página só baixa ao ligar a camada
              "emergencia-regua.webp", "emergencia-kit.webp",
              "mapa-lib/pmtiles-3.2.1.js", "mapa-lib/protomaps-basemaps-5.1.0.js"])
 PASTAS = ["fontes", "mapa-lib/maplibre-6.22.0", "mapa-lib/glifos"]

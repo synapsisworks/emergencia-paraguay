@@ -688,6 +688,7 @@ IC_CAMADA = {  # traço de 24 px, o mesmo desenho dos ícones do painel
     "refugios": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     "familias": '<circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.4 2 5 5.4"/>',
     "alerta": '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+    "satelite": '<path d="M4 14c2-1.6 4-1.6 6 0s4 1.6 6 0 3-1.2 4 0"/><path d="M4 19c2-1.6 4-1.6 6 0s4 1.6 6 0 3-1.2 4 0"/><path d="M13 3l3 3-3 3-3-3z"/><path d="M8 4l2 2M16 9l2 2"/>',
 }
 
 
@@ -864,7 +865,7 @@ def aba_mas(D, CH, R, fonte_ref):
         mais_item("tarjeta", "Seguir y compartir el río", "Aviso al pasar 8 m · tarjeta para WhatsApp", seguir + sem_cabeca(bloco_tarjeta(D))),
     ]
     fontes = ('<p>Revisamos las fuentes cada 30 minutos. El nivel del río lo publica la Dirección de Meteorología e Hidrología (DMH) una vez al día; la lluvia de las estaciones automáticas, varias veces por hora.</p>'
-              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) las familias asistidas por departamento (Secretaría de Emergencia Nacional: en naranja, por la crecida del río; en gris, por inundación, tormenta y sequía juntas) y el pronóstico de lluvia (Centro Europeo de Previsiones Meteorológicas, con el modelo estadounidense de respaldo; no es una alerta). La población es del Censo 2022 (Instituto Nacional de Estadística). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
+              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) las familias asistidas por departamento (Secretaría de Emergencia Nacional: en naranja, por la crecida del río; en gris, por inundación, tormenta y sequía juntas) y el pronóstico de lluvia (Centro Europeo de Previsiones Meteorológicas, con el modelo estadounidense de respaldo; no es una alerta). El agua vista por satélite viene de las imágenes de radar del Sentinel-1 procesadas por el servicio de emergencias Copernicus de la Unión Europea; entre casas el radar casi no ve el agua (Contains modified Copernicus Emergency Management Service information 2026; solo informativo, no es una alerta temprana). La población es del Censo 2022 (Instituto Nacional de Estadística). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
               '<p>Mapa: © OpenStreetMap (ODbL) · Protomaps. Redacción El Nacional.</p>'
               + f'<ul class="em-mais-l em-aninhado">{mais_item("cifras", "Cómo contamos a las familias", "Desplazadas en Asunción y otros informes", sem_cabeca(bloco_cifra(D)))}</ul>')
     return (f'<section class="em-aba" data-a="mas" id="em-a-mas" role="tabpanel" aria-labelledby="em-t-mas" hidden><h2 class="sr">Más datos</h2>'
@@ -977,7 +978,9 @@ def corpo(D, CH, agora=None):
     # C1 (Davy, 15/12/2026): sem atalhos de região; o enquadramento vem da camada ligada
     # camadas do mapa (Davy, 15/12/2026: "fica muita informação misturada… filtros para a pessoa ir ativando")
     CAMADAS = [("lluvia", "Lluvia", "k-chu"), ("rios", "Ríos y puertos", "k-por"), ("refugios", "Refugios", "k-ref"),
-               ("familias", "Familias afectadas", "k-zon"), ("alerta", "Alerta de tormentas", "k-cap")]
+               ("familias", "Familias afectadas", "k-zon"), ("alerta", "Alerta de tormentas", "k-cap"),
+               # A1 (Davy, 17/12/2026): água vista pelo satélite, no fim do seletor e desligada ao abrir
+               ("satelite", "Satélite", "k-sat")]
     cam = ('<div class="em-capas" role="group" aria-label="Capas del mapa">'
            + "".join(f'<button type="button" data-cam="{k}" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC_CAMADA[k]}</svg>{t}</button>' for k, t, c in CAMADAS)
            + '</div>')
@@ -996,7 +999,7 @@ def corpo(D, CH, agora=None):
     return enxugar(f'''<main id="conteudo" class="em em3" data-coleta="{e(D["coletado_em"])}" data-modo-capas="varios" data-capas="rios,familias">
 <div class="em-palco">
 <div class="em-mapa-caixa"><div id="em-mapa" class="em-mapa" role="region" aria-label="Mapa del Paraguay con puertos, zonas afectadas, refugios y el aviso de tormenta"></div><div class="em-topo">{pil}{cam}</div>
-<div class="em-pe-mapa"><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/></svg><span>Ver todo Paraguay</span></button><div class="em-prev-dias" role="group" aria-label="Día del pronóstico" hidden></div><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa">{leg_fam}<span data-cam="refugios"><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i>puerto sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i>puerto sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b>{ch}</span><span id="em-leg-prev" class="em-leg-prev" hidden>mm previstos en el día: <i style="background:#cfe2f3"></i>1 a 10 <i style="background:#9ec5e8"></i>10 a 50 <i style="background:#5b8fd1"></i>50 a 100 <i style="background:#2b5fb0"></i>100 a 200</span><span data-cam="alerta"><i class="k-cap"></i>alerta de tormentas</span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa arriba para ver datos en el mapa</span></div></div>
+<div class="em-pe-mapa"><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/></svg><span>Ver todo Paraguay</span></button><div class="em-prev-dias" role="group" aria-label="Día del pronóstico" hidden></div><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa">{leg_fam}<span data-cam="refugios"><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i>puerto sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i>puerto sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b>{ch}</span><span id="em-leg-prev" class="em-leg-prev" hidden>mm previstos en el día: <i style="background:#cfe2f3"></i>1 a 10 <i style="background:#9ec5e8"></i>10 a 50 <i style="background:#5b8fd1"></i>50 a 100 <i style="background:#2b5fb0"></i>100 a 200</span><span data-cam="alerta"><i class="k-cap"></i>alerta de tormentas</span><span data-cam="satelite" id="em-leg-sat"><i class="k-sat"></i><b>agua vista por satélite</b></span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa arriba para ver datos en el mapa</span></div></div>
 <p class="em-mapa-off" id="em-mapa-off" hidden>El mapa no cargó. La lista de refugios y de puertos está en «Más».</p></div>
 <div class="em-folha" id="em-folha">
 <div class="em-alca"><button type="button" id="em-alca" aria-label="Subir o bajar el panel"></button></div>

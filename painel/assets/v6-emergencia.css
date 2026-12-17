@@ -145,6 +145,7 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 .em-prev-dias button[aria-pressed="true"] { background: var(--em-acao); border-color: var(--em-acao); color: var(--em-sobre); }
 .em-leg-prev i { width: 12px; height: 10px; border-radius: 2px; margin-left: var(--em-e1); }
 .em i.k-ger { width: 12px; height: 10px; border-radius: 2px; background: #b9bdc7; }
+.em i.k-sat { width: 12px; height: 10px; border-radius: 2px; background: rgba(11, 110, 153, .55); border: 1px solid #0b6e99; } /* C1 (Davy, 17/12/2026) */
 
 /* ================= 4. folha ================= */
 .em-folha { position: relative; z-index: 2; margin-top: calc(-1 * var(--em-espia)); padding: 0 var(--em-e4) var(--em-e6); background: var(--em-fundo);
