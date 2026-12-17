@@ -2,6 +2,7 @@
 // a arquivo estático são grátis e sem limite). Publicado por publicar_painel.py a cada rodada.
 {
   "name": "emergencia-paraguay",
+  "account_id": "7bec8446dc65016cee555a03f4f35bc8",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist", "not_found_handling": "none" },
   "workers_dev": false,

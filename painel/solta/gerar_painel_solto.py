@@ -46,11 +46,15 @@ FONTES_CSS = "fontes/fontes-052df71fbf.css"
 # os 8 CSS do portal (206 KB, 1% usado) viraram solta/base-portal.css (1,6 KB, regras copiadas sem mudança)
 ARQUIVOS = (["v6-emergencia.css", "v6-emergencia.js", "v6-emergencia-graf.js", "v6-emergencia-mapa3.js",
              "emergencia.json", "emergencia-mapa-py.json", "emergencia-barrios-linhas.json",
+             "emergencia-previsoes.json",  # chuva e rio previstos, SEN e INE (fontes F1/F2, 17/12/2026)
              "emergencia-regua.webp", "emergencia-kit.webp",
              "mapa-lib/pmtiles-3.2.1.js", "mapa-lib/protomaps-basemaps-5.1.0.js"])
 PASTAS = ["fontes", "mapa-lib/maplibre-6.22.0", "mapa-lib/glifos"]
 PMTILES_LOCAL = "assets/mapa-lib/paraguai-20261012-z14.pmtiles"
 LOGO = SOLTA / "marca" if (SOLTA / "marca").exists() else V6.parents[2] / "site" / "img" / "marca"  # repositório da página: cópia em solta/marca
+
+
+LOGO_CLIENTE = next(p for p in (SOLTA / "marca" / "logo-elnacional-claro.png", V6 / "marca" / "logo-elnacional-claro.png") if p.exists())
 
 
 class TrocaNaoAchada(RuntimeError):
@@ -80,10 +84,11 @@ def adaptar_corpo(c, D):
     # 3. crédito
     c = trocar(c, "Redacción El Nacional.", CREDITO + ".")
     # 4. dado inicial: de script embutido para arquivo (CSP sem 'unsafe-inline' e sem hash que muda a cada coleta)
-    m = re.search(r"<script>(window\.EM_DADOS=.*?)</script>", c, re.S)
+    # desde 17/12 vem antes, em script próprio, o das previsões (window.EM_PREV): vai junto para o mesmo arquivo
+    m = re.search(r"(?:<script>(window\.EM_PREV=.*?)</script>)?<script>(window\.EM_DADOS=.*?)</script>", c, re.S)
     if not m:
         raise TrocaNaoAchada("script do dado inicial")
-    dados_js = m.group(1)
+    dados_js = ";".join(x for x in m.groups() if x)
     c = c.replace(m.group(0), f'<script src="assets/emergencia-dados.js?v={quote(D["coletado_em"][:16])}"></script>')
     # 5. caminhos: a página fica na raiz do domínio
     c = c.replace('"../assets/', '"assets/')
@@ -105,6 +110,7 @@ def casca(corpo, D):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{e(TITULO)}</title>
 <meta name="description" content="{e(DESCRICAO)}">
 <link rel="canonical" href="{URL}">
@@ -119,8 +125,8 @@ def casca(corpo, D):
 </head>
 <body data-raiz="./" class="em-pagina em-solta">
 <a class="pular" href="#conteudo">Saltar al contenido</a>
-<header class="so-cab"><a class="so-marca" href="{SITE_SYNAPSIS}" aria-label="Synapsis Works"><img src="assets/solta/logo-claro.svg" alt="Synapsis" width="98" height="26"></a>
-<span class="so-of">Ofrecido a El Nacional</span></header>
+<header class="so-cab"><span class="so-cliente"><img src="assets/solta/logo-elnacional-claro.png" alt="El Nacional" width="1072" height="213"></span>
+<a class="so-marca" href="{SITE_SYNAPSIS}" aria-label="Ofrecido por Synapsis Works"><span class="so-of">Ofrecido por</span><img src="assets/solta/logo-claro.svg" alt="" width="98" height="26"></a></header>
 {corpo}
 <footer class="so-pe"><p>{CREDITO}. Datos públicos de la DMH-DINAC, la Municipalidad de Asunción y otras fuentes oficiales, con la fecha y la hora de cada lectura. En una emergencia, llamá al 911.</p>
 <p><a href="{SITE_SYNAPSIS}">synapsisworks.com</a></p></footer>
@@ -144,6 +150,7 @@ def headers():
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: {csp}
   Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex, nofollow
 
 /
   Cache-Control: public, max-age=0, must-revalidate
@@ -153,6 +160,9 @@ def headers():
   Access-Control-Allow-Origin: *
 
 /assets/emergencia-dados.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/emergencia-previsoes.json
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/fontes/*
@@ -179,9 +189,13 @@ body.em-solta .em-aba, body.em-solta .em-mais-i { scroll-margin-top: calc(var(--
 @media (max-width: 999px) { body.em-solta .em-legenda { flex-wrap: wrap; } }
 .so-cab { position: relative; z-index: 5; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 16px; background: #1F2C66; color: #fff; font: 400 15px/1.3 "Open Sans", Arial, sans-serif; }
-.so-marca { display: inline-flex; align-items: center; min-height: 44px; }
-.so-marca img { height: 26px; width: auto; aspect-ratio: auto; display: block; background: none; }
-.so-of { color: #fff; text-align: right; }
+/* cabeçalho (Davy, 17/12/2026): logo do El Nacional à esquerda, "Ofrecido por" + Synapsis à direita */
+.so-cliente { display: inline-flex; align-items: center; min-width: 0; }
+.so-cliente img { height: 26px; width: auto; aspect-ratio: auto; display: block; background: none; }
+.so-marca { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; text-decoration: none; flex: none; }
+.so-marca img { height: 20px; width: auto; aspect-ratio: auto; display: block; background: none; }
+.so-of { color: rgba(255,255,255,.8); font-size: 13px; white-space: nowrap; }
+@media (min-width: 1000px) { .so-cliente img { height: 30px; } .so-marca img { height: 22px; } .so-of { font-size: 14px; } }
 .so-pe { padding: 24px 16px 32px; border-top: 1px solid #d9d9d9; color: #595959; font: 400 15px/1.5 "Open Sans", Arial, sans-serif; }
 .so-pe p { margin: 0 0 8px; max-width: 70ch; }
 .so-pe a { color: #1F2C66; }
@@ -217,6 +231,7 @@ def copiar(saida, local):
     (saida / "assets" / "solta").mkdir(parents=True, exist_ok=True)
     shutil.copy2(LOGO / "logo-escuro.svg", saida / "assets" / "solta" / "logo-claro.svg")
     shutil.copy2(LOGO / "icone.svg", saida / "assets" / "solta" / "icone.svg")
+    shutil.copy2(LOGO_CLIENTE, saida / "assets" / "solta" / "logo-elnacional-claro.png")
     (saida / "assets" / "solta" / "solta.css").write_text(SOLTA_CSS, encoding="utf-8")
     shutil.copy2(SOLTA / "base-portal.css", saida / "assets" / "solta" / "base-portal.css")
     (saida / "assets" / "solta" / "solta.js").write_text(SOLTA_JS, encoding="utf-8")
@@ -272,7 +287,8 @@ def gerar(dados=None, saida=None, local=False, com_tarjeta=True):
     (saida / "assets" / "emergencia-dados.js").write_text(dados_js + "\n", encoding="utf-8")
     (saida / "index.html").write_text(casca(c, D), encoding="utf-8")
     (saida / "_headers").write_text(headers(), encoding="utf-8")
-    (saida / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /estado/\n", encoding="utf-8")
+    # link privado, só para o El Nacional (Davy, 17/12/2026): fora do Google até eles decidirem usar
+    (saida / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     if com_tarjeta:
         try:
             tarjeta(D, saida)

@@ -69,7 +69,7 @@ async function iniciar() {
   /* ---- camadas (Davy, 15/12/2026): a pessoa liga o que quer ver; legenda, seletor de chuva e enquadramento seguem.
      Estado na URL (?capas=lluvia,rios): compartilha e sobrevive ao F5. MODO "uno" = uma camada por vez; "varios" = combinar. */
   const GRUPOS = { lluvia: ["chu-t"], rios: ["porto", "porto-asu"], refugios: ["ref-c", "ref-p", "hosp"],
-    familias: ["dep-f", "dep-sd", "dep-sd-t", "dep-t", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"] };
+    familias: ["dep-f", "dep-g", "dep-sd", "dep-sd-t", "dep-t", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"] };
   const NOMES = Object.keys(GRUPOS), qs = new URLSearchParams(location.search), mainEl = document.querySelector("main.em");
   const MODO = qs.get("modo") || (mainEl && mainEl.dataset.modoCapas) || "varios"; // A1 (Davy, 15/12/2026): chips que se combinam
   const PADRAO = ((mainEl && mainEl.dataset.capas) || "rios,familias").split(","); // B1 (Davy, 15/12/2026): abre no rio e nas famílias de Asunción
@@ -78,6 +78,19 @@ async function iniciar() {
      legenda; volta sozinho quando o coletor trouxer um alerta novo e a página for regenerada. */
   if (!vigente) { ATIVAS.delete("alerta"); document.querySelectorAll('.em-capas [data-cam="alerta"], #em-legenda [data-cam="alerta"]').forEach(n => n.remove()); }
   let CHUVA = (window.EMPainel && window.EMPainel.dado && window.EMPainel.dado().chuva) || (window.EM_DADOS || {}).chuva || null, JAN = "24";
+  /* L1 (Davy, 17/12/2026): pronóstico de lluvia por departamento como terceira posição do seletor da chuva, dia por dia
+     (D1), na mesma escala de azul das estações. ECMWF com GFS de reserva, faixa única dos dois modelos (M1). Nunca parece
+     alerta: a ficha leva o aviso de que as alertas oficiais são da DMH e da SEN. Some sozinho quando a corrida vence. */
+  let PREV = (window.EM_PREV || {}).chuva || null, DIA = 0;
+  const prevVale = () => !!(PREV && PREV.deptos && PREV.valido_ate && new Date(PREV.valido_ate).getTime() > Date.now());
+  const SEM = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  const diaCurto = iso => SEM[new Date(iso + "T12:00:00-03:00").getDay()] + " " + +iso.slice(8, 10);
+  function prevFC(fonte) {
+    return { type: "FeatureCollection", features: ((M[fonte] || {}).features || []).map(f => {
+      const d = PREV && PREV.deptos && PREV.deptos[f.properties.nome], a = d ? d.dias[DIA] : null;
+      return { type: "Feature", geometry: f.geometry, properties: { nome: f.properties.nome, lo: a ? a[0] : -1, hi: a ? a[1] : -1, mx: a ? a[2] : -1,
+        rot: a ? a[1] + " mm" : "" } }; }) };
+  }
   const MES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."];
   const dm = iso => +iso.slice(8, 10) + " " + MES[+iso.slice(5, 7) - 1]; // um formato de data no painel (15/12/2026)
   const mmRot = v => (v >= 10 ? Math.round(v) : Number(v).toFixed(1).replace(".", ",")) + " mm";
@@ -97,7 +110,13 @@ async function iniciar() {
   function legenda() { // período e hora do dado; velho (plano B ou mais de 2 h) fica em laranja com "dato de las HH:MM"
     const l = document.getElementById("em-leg-chuva"), g = document.querySelector(".em-chuva");
     if (!l || !g) return;
-    const tem = !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length) && ATIVAS.has("lluvia"); l.hidden = g.hidden = !tem; if (!tem) return;
+    const ePrev = JAN === "prev" && prevVale();
+    const tem = (ePrev || !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length)) && ATIVAS.has("lluvia"); l.hidden = g.hidden = !tem;
+    const dz = document.querySelector(".em-prev-dias"), lp = document.getElementById("em-leg-prev");
+    if (dz) dz.hidden = !(tem && ePrev); if (lp) lp.hidden = !(tem && ePrev);
+    const bp = document.querySelector('.em-chuva [data-ch="prev"]'); if (bp) bp.hidden = !prevVale();
+    if (!tem) return;
+    if (ePrev) { l.classList.remove("velho"); l.querySelector("b").textContent = "pronóstico, no es una alerta"; return; }
     const idadeMin = (Date.now() - new Date(CHUVA.dado_de).getTime()) / 60000, velho = CHUVA.ok === false || idadeMin > 120;
     const hh = CHUVA.dado_de.slice(11, 16);
     l.classList.toggle("velho", velho);
@@ -106,6 +125,7 @@ async function iniciar() {
   function quadroDe(k) { // onde a camada tem dado: é para lá que o mapa vai quando ela é ligada
     const pts = [];
     const junta = c => { if (typeof c[0] === "number") pts.push(c); else c.forEach(junta); };
+    if (k === "lluvia" && JAN === "prev" && prevVale()) return QUADROS.py;
     if (k === "lluvia" && CHUVA) { const est = CHUVA.estacoes, mx = Math.max(...est.map(e => JAN === "72" ? e.mm72 : e.mm24));
       est.filter(e => (JAN === "72" ? e.mm72 : e.mm24) >= Math.max(10, mx * 0.25)).forEach(e => pts.push([e.lon, e.lat])); }
     if (k === "rios") M.portos.features.forEach(f => pts.push(f.geometry.coordinates));
@@ -121,6 +141,10 @@ async function iniciar() {
   function camadas(enquadrar) {
     NOMES.forEach(k => GRUPOS[k].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ATIVAS.has(k) ? "visible" : "none"); }));
     if (mapa.getLayer("asu-t")) mapa.setLayoutProperty("asu-t", "visibility", ATIVAS.has("rios") || ATIVAS.has("familias") ? "visible" : "none");
+    // pronóstico ligado: um departamento nunca tem duas cores (a das famílias sai enquanto ele estiver ligado)
+    const ePrev = ATIVAS.has("lluvia") && JAN === "prev" && prevVale();
+    ["prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ePrev ? "visible" : "none"); });
+    if (ePrev) ["chu-t", "dep-f", "dep-g", "dep-sd", "dep-t", "dep-sd-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
     document.querySelectorAll(".em-capas button").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
     document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva") sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); });
     legenda();
@@ -144,8 +168,18 @@ async function iniciar() {
     JAN = b.dataset.ch;
     document.querySelectorAll(".em-chuva button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     if (mapa.getSource("chuva")) mapa.getSource("chuva").setData(chuvaFC());
-    legenda();
+    camadas(JAN === "prev" ? true : null);
   }));
+  function montarDias() { // chips jue 17 · vie 18 · sáb 19 · dom 20, da corrida em vigor
+    const dz = document.querySelector(".em-prev-dias"); if (!dz || !PREV || !PREV.dias) return;
+    if (DIA >= PREV.dias.length) DIA = 0;
+    dz.replaceChildren(...PREV.dias.map((d, i) => { const b = document.createElement("button"); b.type = "button";
+      b.textContent = diaCurto(d); b.setAttribute("aria-pressed", String(i === DIA));
+      b.addEventListener("click", () => { DIA = i; dz.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
+        ["prev", "prev_pt"].forEach(k => mapa.getSource(k) && mapa.getSource(k).setData(prevFC(k === "prev" ? "deptos" : "deptos_pt"))); legenda(); });
+      return b; }));
+  }
+  montarDias();
 
   mapa.on("load", () => {
     mapa.addImage("porto", circulo(COR.noite, 6, 2), { pixelRatio: 2 });
@@ -165,9 +199,14 @@ async function iniciar() {
     mapa.addSource("refugios", { type: "geojson", data: M.refugios, cluster: true, clusterRadius: 32, clusterMaxZoom: 15 });
     const antes = mapa.getLayer("roads_labels_minor") ? "roads_labels_minor" : undefined; // dado por baixo dos nomes de rua
     // fora de Asunción: departamentos com famílias (SEN, 14/12/2026, via imprensa)
+    // S1 (Davy, 17/12/2026): com o dado da SEN, laranja = famílias pela crecida do rio; cinza = o número geral
+    // (inundação, tempestade e seca juntas); hachura = sem dado. Sem a SEN, volta o mapa da imprensa.
+    const GER = ["coalesce", ["get", "geral"], 0];
     mapa.addLayer({ id: "dep-f", type: "fill", source: "deptos", filter: [">", ["get", "fam"], 0], maxzoom: 9.5,
-      paint: { "fill-color": COR.zona, "fill-opacity": ["interpolate", ["linear"], ["get", "fam"], 2500, 0.12, 3500, 0.22] } }, antes);
-    mapa.addLayer({ id: "dep-sd", type: "fill", source: "deptos", filter: ["==", ["get", "fam"], 0], maxzoom: 9.5,
+      paint: { "fill-color": COR.zona, "fill-opacity": M.sen ? 0.3 : ["interpolate", ["linear"], ["get", "fam"], 2500, 0.12, 3500, 0.22] } }, antes);
+    mapa.addLayer({ id: "dep-g", type: "fill", source: "deptos", filter: ["all", ["==", ["get", "fam"], 0], [">", GER, 0]], maxzoom: 9.5,
+      paint: { "fill-color": "#b9bdc7", "fill-opacity": 0.45 } }, antes);
+    mapa.addLayer({ id: "dep-sd", type: "fill", source: "deptos", filter: ["all", ["==", ["get", "fam"], 0], ["==", GER, 0]], maxzoom: 9.5,
       paint: { "fill-pattern": "sem-dado", "fill-opacity": 0.6 } }, antes);
     mapa.addLayer({ id: "dep-l", type: "line", source: "deptos", maxzoom: 9.5, paint: { "line-color": "#8a8f9f", "line-width": 0.7, "line-dasharray": [2, 2] } }, antes);
     // limites dos 68 barrios de Asunción (L1, escolha do Davy, 16/12/2026): só ao aproximar, em cinza fino, para a
@@ -199,10 +238,12 @@ async function iniciar() {
         "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(249,227,180,0)", 0.3, "rgba(243,178,95,.5)", 0.6, "rgba(226,112,42,.7)", 1, "rgba(200,16,46,.8)"],
         "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.15] } }, antes);
     // rótulos (todos symbol, na mesma colisão)
-    mapa.addLayer({ id: "dep-t", type: "symbol", source: "deptos_pt", filter: [">", ["get", "fam"], 0], maxzoom: 8.5,
-      layout: { ...ROT, "text-field": ["coalesce", ["get", "txt"], ["concat", ["get", "nome"], "\n", ["number-format", ["get", "fam"], { locale: "es-PY" }], " familias\nsegún la prensa"]], "text-size": 11 },
-      paint: { ...HALO, "text-color": COR.prensa } });
-    mapa.addLayer({ id: "dep-sd-t", type: "symbol", source: "deptos_pt", filter: ["==", ["get", "fam"], 0], minzoom: 5.5, maxzoom: 8.5,
+    mapa.addLayer({ id: "dep-t", type: "symbol", source: "deptos_pt", maxzoom: 8.5,
+      filter: ["all", ["!=", ["get", "nome"], "Asunción"], ["any", [">", ["get", "fam"], 0], [">", GER, 0]]],
+      layout: { ...ROT, "text-field": ["coalesce", ["get", "rot"], ["get", "txt"], ["concat", ["get", "nome"], "\n", ["number-format", ["get", "fam"], { locale: "es-PY" }], " familias\nsegún la prensa"]], "text-size": 11,
+        "symbol-sort-key": ["-", 0, ["+", ["*", 10, ["get", "fam"]], GER]] },
+      paint: { ...HALO, "text-color": ["case", [">", ["get", "fam"], 0], COR.prensa, "#4a4f5a"] } });
+    mapa.addLayer({ id: "dep-sd-t", type: "symbol", source: "deptos_pt", filter: ["all", ["==", ["get", "fam"], 0], ["==", GER, 0]], minzoom: 5.5, maxzoom: 8.5,
       layout: { ...ROT, "text-field": ["concat", ["get", "nome"], "\nsin datos de familias"], "text-size": 10.5 },
       paint: { ...HALO, "text-color": "#6b6b6b" } });
     if (vigente) mapa.addLayer({ id: "cap-t", type: "symbol", source: "cap", minzoom: 5, maxzoom: 11,
@@ -231,6 +272,16 @@ async function iniciar() {
         "text-anchor": "left", "text-offset": [0.8, 0], "symbol-sort-key": ["-", 0, ["get", "nivel"]] },
       paint: { ...HALO, "text-color": ["match", ["get", "est"], "acima", COR.noite, "normal", COR.noite, "#4a4a4a"] } };
     const ehAsu = ["==", ["slice", ["get", "nome"], 0, 4], "Asun"];
+    // pronóstico por departamento (L1): por baixo dos portos e da chuva medida, na escala AZ das estações
+    mapa.addSource("prev", { type: "geojson", data: prevFC("deptos") });
+    mapa.addSource("prev_pt", { type: "geojson", data: prevFC("deptos_pt") });
+    const HI = ["get", "hi"];
+    mapa.addLayer({ id: "prev-f", type: "fill", source: "prev", filter: [">=", HI, 0], layout: { visibility: "none" },
+      paint: { "fill-color": ["step", HI, "#f1f2f4", 1, "#cfe2f3", 10, "#9ec5e8", 50, "#5b8fd1", 100, "#2b5fb0", 200, "#173f86"], "fill-opacity": 0.85 } }, antes);
+    mapa.addLayer({ id: "prev-l", type: "line", source: "prev", layout: { visibility: "none" }, paint: { "line-color": "#ffffff", "line-width": 1 } }, antes);
+    // número só onde a chuva prevista chega a 100 mm (crítica da rodada: com todos, os rótulos se encostavam)
+    mapa.addLayer({ id: "prev-t", type: "symbol", source: "prev_pt", filter: [">=", HI, 100], layout: { ...ROT, visibility: "none", "text-field": ["get", "rot"], "text-size": 12 },
+      paint: { "text-color": "#ffffff", "text-halo-color": "#173f86", "text-halo-width": 1.2 } });
     mapa.addLayer({ ...PORTO, id: "porto", filter: ["!", ehAsu] });
     mapa.addLayer({ ...PORTO, id: "porto-asu", filter: ehAsu, minzoom: 8.5 });
     // chuva por estação da DMH (C1/H1 do Davy, 15/12/2026): círculo maior e mais escuro quanto mais chuva, os mm ao
@@ -277,12 +328,19 @@ async function iniciar() {
     ["porto", "porto-asu"].forEach(l => mapa.on("click", l, e => { const p = e.features[0].properties; abrir({ tipo: "por", p: { nome: p.nome, nivel: p.nivel, variacao_cm: p.var, data: p.data } }); }));
     mapa.on("click", "hosp", e => { const p = e.features[0].properties, c = e.features[0].geometry.coordinates;
       abrir({ tipo: "saude", h: { nome: p["name:es"] || p.name || "Centro de salud", tipo: p.kind === "hospital" ? "hospital" : "saude", lat: c[1], lon: c[0] } }); });
+    const PONTOS = ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "chu-t"];
+    const porCima = e => mapa.queryRenderedFeatures(e.point, { layers: PONTOS.filter(l => mapa.getLayer(l)) }).length > 0;
+    mapa.on("click", "prev-f", e => { if (porCima(e)) return; const n = e.features[0].properties.nome;
+      abrir({ tipo: "prev", nome: n, dia: DIA, P: PREV }); });
+    ["dep-f", "dep-g"].forEach(l => mapa.on("click", l, e => {
+      if (porCima(e) || mapa.queryRenderedFeatures(e.point, { layers: ["zon-f"] }).length) return;
+      const p = e.features[0].properties; abrir({ tipo: "dep", d: { nome: p.nome, fam: p.fam, geral: p.geral || 0, pop: p.pop || 0 }, S: M.sen }); }));
     mapa.on("click", "zon-f", e => {
-      if (mapa.queryRenderedFeatures(e.point, { layers: ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "chu-t"] }).length) return; // o ponto por cima ganha
+      if (porCima(e)) return; // o ponto por cima ganha
       const p = e.features[0].properties;
       abrir({ tipo: "zonam", z: { id: p.id, nome: p.nome, familias: p.familias, barrios: typeof p.barrios === "string" ? JSON.parse(p.barrios) : p.barrios } });
     });
-    ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "zon-f", "chu-t"].forEach(l => {
+    ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "zon-f", "chu-t", "prev-f", "dep-f", "dep-g"].forEach(l => {
       mapa.on("mouseenter", l, () => { mapa.getCanvas().style.cursor = "pointer"; });
       mapa.on("mouseleave", l, () => { mapa.getCanvas().style.cursor = ""; });
     });
@@ -295,8 +353,9 @@ async function iniciar() {
       const py = vpy.getAttribute("aria-pressed") !== "true";
       vpy.setAttribute("aria-pressed", String(py));
       vpy.lastChild.textContent = py ? "Volver a Asunción" : "Ver todo Paraguay";
-      // cada estado com o seu ícone (Davy, 16/12/2026: "os ícones dos dois botões estão iguais"): globo para o país, alfinete para voltar à cidade
-      const ic = vpy.querySelector("svg"); if (ic) ic.innerHTML = py ? '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>' : '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>';
+      // cada estado com o seu ícone (Davy, 16/12/2026): o contorno do Paraguai (tirado dos departamentos do mapa) para ver o
+      // país; a seta de voltar para Asunción (o globo lia como "idioma" e o alfinete repetia o do «Adónde ir»)
+      const ic = vpy.querySelector("svg"); if (ic) ic.innerHTML = py ? '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>' : '<path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/>';
       mapa.fitBounds(py ? QUADROS.py : QUADROS.asu, { padding: MARGEM(), duration: reduz.matches ? 0 : 900, easing: mola });
     });
     window.MAPA_PRONTO = true;
@@ -331,6 +390,10 @@ async function iniciar() {
     refugios() { return (M.refugios && M.refugios.features) || []; },
     camadas() { return [...ATIVAS]; },
     ligar(lista) { ATIVAS = new Set(lista.filter(k => GRUPOS[k])); camadas(true); },
+    prev(p) { if (!p || !p.chuva) return; PREV = p.chuva; montarDias();
+      ["prev", "prev_pt"].forEach(k => mapa.getSource(k) && mapa.getSource(k).setData(prevFC(k === "prev" ? "deptos" : "deptos_pt")));
+      if (JAN === "prev" && !prevVale()) { JAN = "24"; document.querySelectorAll(".em-chuva button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.ch === "24"))); }
+      camadas(null); },
     chuva(c) { if (!c) return; CHUVA = c; if (mapa.getSource("chuva")) mapa.getSource("chuva").setData(chuvaFC()); legenda(); },
     irPara(id) { // a lista de refúgios em «Más» leva ao ponto no mapa e abre o detalhe
       const f = M.refugios.features.find(x => x.properties.id === id); if (!f) return;

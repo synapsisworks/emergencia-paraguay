@@ -1,2 +1,4 @@
 playwright==1.65.2
 defusedxml==0.7.1
+numpy==2.5.5
+eccodes==2.50.1

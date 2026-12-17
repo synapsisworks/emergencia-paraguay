@@ -8,6 +8,10 @@ página). Também roda à mão neste PC (--sem-publicar para só gerar). Cada pa
      não guarda nada entre rodadas: o estado mora na página publicada. Sem site (primeira vez), usa o do repositório.
   2. coleta: atualizar_emergencia.py, sem alteração, com --saida numa pasta de trabalho (fora do protótipo).
      Sem leitura do rio, nem anterior: para aqui, nada é publicado, e o site continua com a última página boa.
+  2b. previsões (fontes F1/F2, 17/12/2026): atualizar_chuva_prevista.py, atualizar_rio_previsto.py e atualizar_sen.py,
+     sem alteração. Cada um guarda o último dado bom quando a fonte cai e chama juntar_previsoes.py, que monta
+     assets/emergencia-previsoes.json. O estado deles também mora no site (estado/<arquivo>). Falha aqui não para a
+     rodada: a página mostra a previsão anterior com a data, ou esconde depois de valido_ate.
   3. página: gerar_painel_solto.py (confere cada troca de marca; se falhar, nada é publicado).
   4. publicação: wrangler deploy (Worker só com arquivos estáticos, a Pages nova), conta da Synapsis, emergencia-paraguay.
   5. prova: lê de novo o emergencia.json no ar e confere que a hora da coleta é a desta rodada.
@@ -83,6 +87,38 @@ def estado(url, dados):
         shutil.copy2(V6 / "assets" / "emergencia.json", dados)  # primeira vez: o do repositório
         print("estado: emergencia.json do repositório (site sem arquivo)")
     baixar(url + "estado/chuva-leituras.json", CHUVA)  # sem ele, a chuva vale "desde ayer 00:00" e a página diz isso
+    for nome in PREVISOES:  # o do site só entra se for mais novo que o local (no PC, não pisa no que a sessão do painel gerou)
+        no_ar, local = TRABALHO / ("no-ar-" + nome), V6 / "assets" / nome
+        if baixar(url + "estado/" + nome, no_ar) and _coletado(no_ar) > _coletado(local):
+            shutil.copy2(no_ar, local)
+
+
+PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json"]
+
+
+def _coletado(p):
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("coletado_em") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+def previsoes(dados):
+    """Os três coletores das previsões, sem chaves no ambiente. O do rio previsto confere a régua com a série desta
+    rodada (dados), não com a cópia do repositório."""
+    rio = ("import sys, pathlib; sys.path.insert(0, sys.argv[1]); import atualizar_rio_previsto as m; "
+           "m.EMERG = pathlib.Path(sys.argv[2]); sys.argv = sys.argv[:1]; sys.exit(m.main())")
+    for cmd in ([sys.executable, str(V6 / "atualizar_chuva_prevista.py")],
+                [sys.executable, "-c", rio, str(V6), str(dados)],
+                [sys.executable, str(V6 / "atualizar_sen.py")]):
+        try:
+            r = subprocess.run(cmd, cwd=V6, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=4 * 60, env=SEM_CHAVES)
+            print((r.stdout.strip() or f"saída {r.returncode}")[-600:])
+            if r.returncode not in (0, 1):  # 1 = fonte fora, fica o último dado bom; outro código é erro do script
+                print(r.stderr.strip()[-1500:], file=sys.stderr)
+        except subprocess.TimeoutExpired:
+            print(f"previsão: {cmd[-1] if len(cmd) == 2 else 'rio previsto'} passou de 4 min, fica o último dado bom", file=sys.stderr)
 
 
 # o coletor lê páginas de fora: roda sem a chave da Cloudflare e sem o canal do ntfy (auditoria de segurança, 16/12/2026)
@@ -90,7 +126,7 @@ SEM_CHAVES = {k: v for k, v in os.environ.items() if not k.startswith(("CLOUDFLA
 
 
 def coletar(dados, extra=()):
-    r = subprocess.run([sys.executable, str(V6 / "atualizar_emergencia.py"), "--saida", str(dados), *extra],
+    r = subprocess.run([sys.executable, str(V6 / "atualizar_emergencia.py"), "--saida", str(dados), *extra], stdin=subprocess.DEVNULL,
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=8 * 60,
                        env=SEM_CHAVES)
     print(r.stdout.strip()[-2000:])
@@ -99,11 +135,26 @@ def coletar(dados, extra=()):
     return r.returncode
 
 
+def chave_da_ponte():
+    """No PC (ponte até o GitHub), a chave vem do arquivo que o Davy preenche; nunca é impressa."""
+    if os.environ.get("CLOUDFLARE_API_TOKEN"):
+        return {}
+    arq = Path.home() / ".segredos" / "synapsis" / "cloudflare-deploy-emergencia.txt"
+    t = arq.read_text(encoding="utf-8").strip() if arq.exists() else ""
+    return {"CLOUDFLARE_API_TOKEN": t, "CLOUDFLARE_ACCOUNT_ID": os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")} if t else {}
+
+
 def publicar(pasta):
     # a Pages nova é um Worker só com arquivos estáticos (16/12/2026): wrangler deploy com solta/wrangler.jsonc
     cmd = ["npx", "--yes", "wrangler@4.175.0", "deploy", "--config", str(SOLTA / "wrangler.jsonc"), "--message", "coleta automatica"]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10 * 60, shell=os.name == "nt")
+    # sem console (tarefa agendada, pythonw): stdin fechado. Sem CI=1 de propósito: com ele o wrangler recusa o login
+    # salvo deste PC (a ponte); no GitHub o CI já vem ligado e a chave vem em CLOUDFLARE_API_TOKEN
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10 * 60, shell=os.name == "nt",
+                       stdin=subprocess.DEVNULL, env={**os.environ, **{k: v for k, v in chave_da_ponte().items() if v}, "WRANGLER_SEND_METRICS": "false"})
     saida = (r.stdout + r.stderr)
+    if r.returncode != 0:  # sem console (tarefa agendada) o erro só fica neste arquivo (fora do git)
+        (V6 / "logs").mkdir(exist_ok=True)
+        (V6 / "logs" / "publicar-erro.log").write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} saída {r.returncode}\n{saida[-6000:]}", encoding="utf-8")
     print("\n".join(l for l in saida.splitlines() if "Deployment complete" in l or "Uploaded" in l or "ERROR" in l or "✘" in l)[-1500:])
     return r.returncode == 0
 
@@ -145,11 +196,13 @@ def main():
     if D.get("falhas_seguidas_max") == 2:  # uma vez, na segunda falha seguida da mesma fonte
         avisar("Painel de emergência sem fonte", "Uma fonte falhou 2 vezes seguidas. A página mostra o último dado bom.",
                detalhe="Fontes: " + ", ".join(D.get("falhas") or []))
+    previsoes(dados)
     shutil.rmtree(DIST, ignore_errors=True)
     GS.gerar(dados=dados, saida=DIST, local=a.local)
-    if CHUVA.exists():
-        (DIST / "estado").mkdir(exist_ok=True)
-        shutil.copy2(CHUVA, DIST / "estado" / "chuva-leituras.json")
+    (DIST / "estado").mkdir(exist_ok=True)
+    for p in [CHUVA] + [V6 / "assets" / n for n in PREVISOES]:
+        if p.exists():
+            shutil.copy2(p, DIST / "estado" / p.name)
     if a.sem_publicar:
         print(f"gerado em {DIST} (sem publicar)")
         return
