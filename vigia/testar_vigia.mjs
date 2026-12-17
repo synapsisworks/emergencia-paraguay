@@ -4,7 +4,9 @@ import { decidir } from "./vigia.js";
 
 const h = (hora, min) => new Date(Date.UTC(2026, 11, 16, hora, min));
 assert.deepEqual(decidir({ fora: false, min: 20 }, h(12, 10)), { disparar: false, aviso: null });
-assert.equal(decidir({ fora: false, min: 74 }, h(12, 10)).disparar, false);
+assert.equal(decidir({ fora: false, min: 27 }, h(12, 10)).disparar, false);
+assert.equal(decidir({ fora: false, min: 33 }, h(12, 10)).disparar, true, "agendador principal: dispara com 28 min ou mais");
+assert.equal(decidir({ fora: false, min: 33 }, h(12, 10)).aviso, null, "sem aviso antes de 75 min");
 let d = decidir({ fora: false, min: 80 }, h(12, 10));
 assert.equal(d.disparar, true); assert.match(d.aviso[0], /atrasado/);
 d = decidir({ fora: false, min: 110 }, h(12, 40));

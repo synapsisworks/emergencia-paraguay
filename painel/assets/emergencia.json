@@ -1,38 +1,38 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-17T10:02:16-03:00",
+ "coletado_em": "2026-12-17T12:32:16-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "altura_municipal": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "refugios_ocupacao": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-17T10:02:16-03:00"
+   "em": "2026-12-17T12:32:16-03:00"
   }
  },
  "cotas": [
@@ -61,7 +61,7 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-17T10:02:44-03:00",
+  "dado_de": "2026-12-17T12:32:44-03:00",
   "dias": [
    "2026-12-15",
    "2026-12-16",
@@ -80,11 +80,11 @@
     "dias": [
      157.3,
      0.1,
-     0.9
+     1.5
     ],
-    "mm24": 0.9,
-    "mm72": 158.3,
-    "ultima": "2026-12-17 12:40:00",
+    "mm24": 1.5,
+    "mm72": 158.9,
+    "ultima": "2026-12-17 15:10:00",
     "transmissao": "actualizado"
    },
    {
@@ -101,7 +101,7 @@
     ],
     "mm24": 0,
     "mm72": 101.2,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -152,7 +152,7 @@
     ],
     "mm24": 0,
     "mm72": 29.0,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -169,7 +169,7 @@
     ],
     "mm24": 0,
     "mm72": 25.5,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -186,7 +186,7 @@
     ],
     "mm24": 0,
     "mm72": 24.8,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -203,7 +203,7 @@
     ],
     "mm24": 0,
     "mm72": 20.8,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -220,7 +220,7 @@
     ],
     "mm24": 0,
     "mm72": 16.0,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -237,7 +237,7 @@
     ],
     "mm24": 0,
     "mm72": 15.5,
-    "ultima": "2026-12-17 12:30:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -254,7 +254,7 @@
     ],
     "mm24": 0,
     "mm72": 6.3,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -271,7 +271,7 @@
     ],
     "mm24": 0,
     "mm72": 5.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -284,11 +284,11 @@
     "dias": [
      1.9,
      1.2,
-     0.1
+     0.2
     ],
-    "mm24": 1.1,
-    "mm72": 3.2,
-    "ultima": "2026-12-17 11:40:00",
+    "mm24": 1.2,
+    "mm72": 3.3,
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -301,11 +301,11 @@
     "dias": [
      0.4,
      0.9,
-     0.4
+     0.7
     ],
-    "mm24": 1.0,
-    "mm72": 1.7,
-    "ultima": "2026-12-17 12:50:00",
+    "mm24": 1.1,
+    "mm72": 2.0,
+    "ultima": "2026-12-17 15:10:00",
     "transmissao": "actualizado"
    },
    {
@@ -318,11 +318,11 @@
     "dias": [
      0.6,
      0.7,
-     0.2
+     0.3
     ],
     "mm24": 0.7,
-    "mm72": 1.5,
-    "ultima": "2026-12-17 12:50:00",
+    "mm72": 1.6,
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -339,7 +339,7 @@
     ],
     "mm24": 0,
     "mm72": 1.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 14:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -356,7 +356,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -373,24 +373,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 12:50:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086210",
-    "nome": "Aeropuerto Cap. Bernardino Caballero",
-    "depto": "Canindeyú",
-    "cidade": "Salto del Guairá",
-    "lat": -24.03238,
-    "lon": -54.35352,
-    "dias": [
-     0.3,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.3,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -407,41 +390,24 @@
     ],
     "mm24": 0,
     "mm72": 0.3,
-    "ultima": "2026-12-17 12:40:00",
+    "ultima": "2026-12-17 15:10:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "4000086248",
-    "nome": "Cooperativa Unión Curupayty Ltda",
-    "depto": "Alto Paraná",
-    "cidade": "Santa Rosa del Monday",
-    "lat": -25.8425,
-    "lon": -54.9712,
+    "cod": "0000086210",
+    "nome": "Aeropuerto Cap. Bernardino Caballero",
+    "depto": "Canindeyú",
+    "cidade": "Salto del Guairá",
+    "lat": -24.03238,
+    "lon": -54.35352,
     "dias": [
-     0,
-     0.2,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 12:50:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086299",
-    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
-    "depto": "Itapúa",
-    "cidade": "Hohenau",
-    "lat": -27.06164,
-    "lon": -55.64233,
-    "dias": [
-     0.2,
+     0.3,
      0,
      0
     ],
     "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 12:50:00",
+    "mm72": 0.3,
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -458,7 +424,7 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -475,7 +441,41 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "4000086248",
+    "nome": "Cooperativa Unión Curupayty Ltda",
+    "depto": "Alto Paraná",
+    "cidade": "Santa Rosa del Monday",
+    "lat": -25.8425,
+    "lon": -54.9712,
+    "dias": [
+     0,
+     0.2,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.2,
+    "ultima": "2026-12-17 15:10:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086299",
+    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
+    "depto": "Itapúa",
+    "cidade": "Hohenau",
+    "lat": -27.06164,
+    "lon": -55.64233,
+    "dias": [
+     0.2,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.2,
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -492,41 +492,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086267",
-    "nome": "Santa Inés (Itaipú) - Yuty",
-    "depto": "Caazapá",
-    "cidade": "Yuty",
-    "lat": -26.61814,
-    "lon": -56.24936,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086216",
-    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
-    "depto": "Central",
-    "cidade": "San Lorenzo",
-    "lat": -25.33619,
-    "lon": -57.51761,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -543,7 +509,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -560,7 +526,24 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086267",
+    "nome": "Santa Inés (Itaipú) - Yuty",
+    "depto": "Caazapá",
+    "cidade": "Yuty",
+    "lat": -26.61814,
+    "lon": -56.24936,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 14:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -577,7 +560,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 12:40:00",
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -594,7 +577,24 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 12:50:00",
+    "ultima": "2026-12-17 15:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086216",
+    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
+    "depto": "Central",
+    "cidade": "San Lorenzo",
+    "lat": -25.33619,
+    "lon": -57.51761,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-17 15:20:00",
     "transmissao": "actualizado"
    }
   ],
@@ -631,9 +631,1104 @@
   ],
   "parcial": null,
   "refugios": 103,
-  "capacidade": 8993,
+  "capacidade": 9479,
+  "atual": {
+   "familias": 9389,
+   "pessoas": 46945,
+   "refugios": 103,
+   "sem_conteo": 6,
+   "desde": "2026-12-11",
+   "ate": "2026-12-16",
+   "muni_familias": 9497
+  },
+  "por_refugio": [
+   {
+    "id": "REF-002",
+    "nome": "Cañadon Chaqueño",
+    "familias": null,
+    "data": null,
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Ana Martinez",
+      "tel": "0983724479"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Luis Benitez",
+      "tel": "0981553678"
+     }
+    ]
+   },
+   {
+    "id": "REF-005",
+    "nome": "EX COPACO",
+    "familias": 1100,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Walter Julio",
+      "tel": "0992493248"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "William Sánchez",
+      "tel": "0987341166"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Hermano Juan",
+      "tel": "0994276802"
+     }
+    ]
+   },
+   {
+    "id": "REF-006",
+    "nome": "Autocine",
+    "familias": 200,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Adriana Ávila",
+      "tel": "0981270695"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Gustavo Fleitas",
+      "tel": "0982404007"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Eunice Benitez",
+      "tel": "0961247791"
+     }
+    ]
+   },
+   {
+    "id": "REF-007",
+    "nome": "Benito Roggio",
+    "familias": 279,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Ana Martinez",
+      "tel": "0983724479"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Luis Benitez",
+      "tel": "0981553678"
+     }
+    ]
+   },
+   {
+    "id": "REF-009",
+    "nome": "Cancha Siembra",
+    "familias": 242,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Joel Pereira",
+      "tel": "0994742249"
+     }
+    ]
+   },
+   {
+    "id": "REF-010",
+    "nome": "Albergue Primero de Marzo",
+    "familias": 13,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Teresa Cardenas",
+      "tel": "0982459482"
+     }
+    ]
+   },
+   {
+    "id": "REF-011",
+    "nome": "Albergue San Jerónimo",
+    "familias": 65,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Fabio Rosa",
+      "tel": "0972438793"
+     }
+    ]
+   },
+   {
+    "id": "REF-012",
+    "nome": "RC4 - Zeballos Cue",
+    "familias": 262,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Marcos Rossi",
+      "tel": "0981698709"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Hipolito Caballero Jimmy",
+      "tel": "0986491285"
+     }
+    ]
+   },
+   {
+    "id": "REF-013",
+    "nome": "ECEME - Campo Grande",
+    "familias": null,
+    "data": null,
+    "contatos": []
+   },
+   {
+    "id": "REF-014",
+    "nome": "RI 2 de mayo (RI14)",
+    "familias": 1000,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Pompeya Cazal",
+      "tel": "0981568460"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Sofía Rojas",
+      "tel": "0994345467"
+     }
+    ]
+   },
+   {
+    "id": "REF-016",
+    "nome": "Plaza 37",
+    "familias": 2,
+    "data": "2026-12-12",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Cancha Maracana i",
+    "familias": null,
+    "data": null,
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Maracana detras de la FOPE",
+    "familias": 50,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Raquel Irala",
+      "tel": "0984539160"
+     }
+    ]
+   },
+   {
+    "id": "REF-018",
+    "nome": "Valois Rivarola",
+    "familias": 55,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Luz Marina Lezcano",
+      "tel": "0991508780"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Teresa Parquier",
+      "tel": "0981070399"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Jenny Olivia Ramirez Monges",
+      "tel": "0976987602"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Valois Rivarola VEREDA",
+    "familias": 8,
+    "data": "2026-12-11",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Jenny Olivia Ramirez Monges",
+      "tel": "0976987602"
+     }
+    ]
+   },
+   {
+    "id": "REF-020",
+    "nome": "Parroquia Cristo Solidario",
+    "familias": 11,
+    "data": "2026-12-12",
+    "contatos": []
+   },
+   {
+    "id": "REF-023",
+    "nome": "Vy'a Renda",
+    "familias": 55,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-024",
+    "nome": "Refugio Cnel Escurra",
+    "familias": 160,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-025",
+    "nome": "Parque Lineal",
+    "familias": 350,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Paloma Guachire",
+      "tel": "0971300068"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Walter Julio",
+      "tel": "0992493248"
+     }
+    ]
+   },
+   {
+    "id": "REF-026",
+    "nome": "CEBINFA - Urbana",
+    "familias": 15,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Pablo Baungarten",
+      "tel": "0986910567"
+     }
+    ]
+   },
+   {
+    "id": "REF-027",
+    "nome": "Refugio Charlotte",
+    "familias": 80,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Adriana Cardozo",
+      "tel": "0981665996"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Diana Ibañez",
+      "tel": "0981096261"
+     }
+    ]
+   },
+   {
+    "id": "REF-028",
+    "nome": "La Paz casi Ka'avove'i",
+    "familias": 23,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Cinthia Coronel",
+      "tel": "0981223748"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Lidia Chavez",
+      "tel": "0985152721"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Placita Cerro Guy",
+    "familias": 27,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Cinthia Coronel",
+      "tel": "0981223748"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Lidia Chavez",
+      "tel": "0985152721"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Cancha Cerro Guy",
+    "familias": 50,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Cinthia Coronel",
+      "tel": "0981223748"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Lidia Chavez",
+      "tel": "0985152721"
+     }
+    ]
+   },
+   {
+    "id": "REF-029",
+    "nome": "Albergue MAPA - propiedad ANDE",
+    "familias": 68,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Eugenia Recalde",
+      "tel": "0991987648"
+     }
+    ]
+   },
+   {
+    "id": "REF-030",
+    "nome": "Refugio San Isidro",
+    "familias": 161,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-031",
+    "nome": "Centro Concepcionero",
+    "familias": 96,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-032",
+    "nome": "Mercado N°9/ Cemupe",
+    "familias": 33,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Francisco Javier Romero",
+      "tel": "0981263538"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Anali Anzoátegui",
+      "tel": "0994531438"
+     }
+    ]
+   },
+   {
+    "id": "REF-034",
+    "nome": "Plaza Japon",
+    "familias": 140,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Liz Paola Fleitas",
+      "tel": "0983455051"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Juan Carlos Torres",
+      "tel": "0983773348"
+     }
+    ]
+   },
+   {
+    "id": "REF-035",
+    "nome": "Plaza Expopar",
+    "familias": 144,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Liz Paola Fleitas",
+      "tel": "0983455051"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Juan Carlos Torres",
+      "tel": "0983773348"
+     }
+    ]
+   },
+   {
+    "id": "REF-037",
+    "nome": "21 proyectadas - José Marti",
+    "familias": 6,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-038",
+    "nome": "21 proyectadas",
+    "familias": 550,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-039",
+    "nome": "Albergue Lombardo 290 (cerrito)",
+    "familias": 45,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-040",
+    "nome": "Casita de colores",
+    "familias": 450,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-041",
+    "nome": "Club Pablo Rojas",
+    "familias": 380,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Leonarda Clementina Rolón de Sosa",
+      "tel": "0981676658"
+     }
+    ]
+   },
+   {
+    "id": "REF-042",
+    "nome": "Club Silvio Petirossi",
+    "familias": 192,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Leonarda Clementina Rolón de Sosa",
+      "tel": "0981676658"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Mirta Liliana Saldivar Duarte",
+      "tel": "0987225723"
+     }
+    ]
+   },
+   {
+    "id": "REF-043",
+    "nome": "Calle Iglesia San Pedro y San Pablo (costado plaza san isidro)",
+    "familias": 55,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-044",
+    "nome": "Calle Sargento Benitez",
+    "familias": 21,
+    "data": "2026-12-14",
+    "contatos": []
+   },
+   {
+    "id": "REF-045",
+    "nome": "Cañadon Sargento Benitez",
+    "familias": 18,
+    "data": "2026-12-14",
+    "contatos": []
+   },
+   {
+    "id": "REF-046",
+    "nome": "GAS Corona 1",
+    "familias": 86,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Luis Benitez",
+      "tel": "0981553678"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Daniel Irala",
+      "tel": "0972466278"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "GAS Corona 2",
+    "familias": 32,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Luis Benitez",
+      "tel": "0981553678"
+     },
+     {
+      "rot": "Mun.",
+      "nome": "Daniel Irala",
+      "tel": "0972466278"
+     }
+    ]
+   },
+   {
+    "id": "REF-047",
+    "nome": "Costado de ESSAP (SAN FRANCISCO VIEJO)",
+    "familias": 25,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Jenny Olivia Ramirez Monges",
+      "tel": "0976987602"
+     }
+    ]
+   },
+   {
+    "id": "REF-048",
+    "nome": "Capilla Virgen de la Merced",
+    "familias": 47,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Teresa Cardenas",
+      "tel": "0982459482"
+     }
+    ]
+   },
+   {
+    "id": "REF-049",
+    "nome": "CERVEPAR Aso",
+    "familias": 78,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Teresa Cardenas",
+      "tel": "0982459482"
+     }
+    ]
+   },
+   {
+    "id": "REF-052",
+    "nome": "Seccional 45",
+    "familias": 12,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-053",
+    "nome": "Artigas y Perú",
+    "familias": 50,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-055",
+    "nome": "Club Oriental",
+    "familias": 40,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-056",
+    "nome": "Sport Paraguay (cancha y vereda)",
+    "familias": 300,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-057",
+    "nome": "Costado del Centro Municipal 10",
+    "familias": 48,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Lidia Chavez",
+      "tel": "0985152721"
+     }
+    ]
+   },
+   {
+    "id": "REF-058",
+    "nome": "Zona detrás del cerro Lambaré",
+    "familias": 200,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-059",
+    "nome": "Cancha Areco Comunidad Índigena 1",
+    "familias": 26,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-065",
+    "nome": "Gondra",
+    "familias": 50,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-066",
+    "nome": "Costado del Cabildo",
+    "familias": 120,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-068",
+    "nome": "Caacupemi ASU MRA",
+    "familias": null,
+    "data": null,
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Marcos Rossi",
+      "tel": "0981698709"
+     }
+    ]
+   },
+   {
+    "id": "REF-069",
+    "nome": "Via Ferrea y Peru",
+    "familias": 30,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-070",
+    "nome": "Vereda Seccional 13",
+    "familias": 5,
+    "data": "2026-12-11",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Ana Teresa Cardenas",
+      "tel": "0982459482"
+     }
+    ]
+   },
+   {
+    "id": "REF-073",
+    "nome": "Paseo Central Nuestra Señora de la Asunción",
+    "familias": 75,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "REF-074",
+    "nome": "36 proyectadas (Ex parada Linea 12)",
+    "familias": 12,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Joel Pereira",
+      "tel": "0994742249"
+     }
+    ]
+   },
+   {
+    "id": "REF-075",
+    "nome": "Vereda UCA",
+    "familias": 102,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Joel Pereira",
+      "tel": "0994742249"
+     }
+    ]
+   },
+   {
+    "id": "REF-076",
+    "nome": "Plaza Sol Naciente",
+    "familias": 25,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Joel Pereira",
+      "tel": "0994742249"
+     }
+    ]
+   },
+   {
+    "id": "REF-079",
+    "nome": "Agapito Morel y Sargento Pereira",
+    "familias": 10,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Jenny Olivia Ramirez Monges",
+      "tel": "0976987602"
+     }
+    ]
+   },
+   {
+    "id": "REF-080",
+    "nome": "Seccional 23",
+    "familias": 24,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Ariel Bedoya",
+      "tel": "0971102244"
+     }
+    ]
+   },
+   {
+    "id": "REF-081",
+    "nome": "Ex Fabrica de Vidrio",
+    "familias": 7,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Ariel Bedoya",
+      "tel": "0971102244"
+     }
+    ]
+   },
+   {
+    "id": "REF-082",
+    "nome": "Varadero",
+    "familias": 25,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Liza Acosta",
+      "tel": "0981738467"
+     }
+    ]
+   },
+   {
+    "id": "REF-083",
+    "nome": "Molinos Harineros del Paraguay",
+    "familias": 25,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Liza Acosta",
+      "tel": "0981738467"
+     }
+    ]
+   },
+   {
+    "id": "REF-084",
+    "nome": "Cañadon Chaqueño y Soldado Román (San Jorge)",
+    "familias": 53,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-085",
+    "nome": "Milenium",
+    "familias": 103,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-086",
+    "nome": "Capecha 2",
+    "familias": 46,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-087",
+    "nome": "Don Nery (Arroyense)",
+    "familias": 65,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-088",
+    "nome": "EEUU de 7ma  a 29",
+    "familias": 105,
+    "data": "2026-12-14",
+    "contatos": []
+   },
+   {
+    "id": "REF-089",
+    "nome": "Cementerio del Sur",
+    "familias": 50,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "REF-090",
+    "nome": "ANDE'I",
+    "familias": 19,
+    "data": "2026-12-12",
+    "contatos": []
+   },
+   {
+    "id": "REF-091",
+    "nome": "Sub estatica",
+    "familias": 12,
+    "data": "2026-12-12",
+    "contatos": []
+   },
+   {
+    "id": "REF-093",
+    "nome": "Delfin Chamorro",
+    "familias": 14,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Parque Mburicao",
+    "familias": 400,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Refugio Caracol",
+    "familias": 21,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Juana Chavez",
+      "tel": "0984876980"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Calle Molinas atrás de la UCA",
+    "familias": 30,
+    "data": "2026-12-13",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Santa Rosa Baja",
+    "familias": 30,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Santa Rosa Alta  - calle Gral. Roa",
+    "familias": 30,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Colegio Presidente Franco",
+    "familias": 2,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Colegio Vicepresidente Sanchez",
+    "familias": 5,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Patricio Escobar",
+    "familias": 22,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Albergue el Triangulo",
+    "familias": 33,
+    "data": "2026-12-15",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Diana Ibañez",
+      "tel": "0981096261"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Plaza La ANDE",
+    "familias": 18,
+    "data": "2026-12-16",
+    "contatos": [
+     {
+      "rot": "Mun.",
+      "nome": "Liza Acosta",
+      "tel": "0981738467"
+     }
+    ]
+   },
+   {
+    "id": "",
+    "nome": "Paseo Yegros",
+    "familias": null,
+    "data": null,
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Avda. Novena",
+    "familias": 50,
+    "data": "2026-12-14",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Stella Marys",
+    "familias": 16,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "4 de mayo",
+    "familias": 9,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Albergue casa Familiar",
+    "familias": 166,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "San Justo",
+    "familias": 20,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Capecha 1",
+    "familias": 45,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Tablada zona frigoríficos",
+    "familias": null,
+    "data": null,
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Colegio Dalquist",
+    "familias": 15,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Chivato",
+    "familias": 8,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Japon'i",
+    "familias": 16,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Expopar 2",
+    "familias": 16,
+    "data": "2026-12-15",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Musicos del Paraguay",
+    "familias": 25,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Tomas Romero Pereira",
+    "familias": 4,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Villa Cateura",
+    "familias": 60,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Predio Centro 10",
+    "familias": 2,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Catalina Dominguez",
+    "familias": 7,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Agapito Morel y Sargento Florentin",
+    "familias": 5,
+    "data": "2026-12-16",
+    "contatos": []
+   },
+   {
+    "id": "",
+    "nome": "Agapito Morel y Eulogio Florentin",
+    "familias": 7,
+    "data": "2026-12-16",
+    "contatos": []
+   }
+  ],
   "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano",
-  "dado_de": "2026-12-17T10:02:16-03:00",
+  "dado_de": "2026-12-17T12:32:16-03:00",
   "ok": true
  },
  "serie": [
@@ -882,7 +1977,7 @@
    7.5
   ]
  ],
- "serie_dado_de": "2026-12-17T10:02:16-03:00",
+ "serie_dado_de": "2026-12-17T12:32:16-03:00",
  "conferencia": {
   "municipal": 7.5,
   "data": "2026-12-17",
@@ -904,7 +1999,7 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-17T10:02:16-03:00",
+  "dado_de": "2026-12-17T12:32:16-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
@@ -915,7 +2010,7 @@
   "media": 2.81,
   "dia": "17/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-17T10:02:16-03:00"
+  "dado_de": "2026-12-17T12:32:16-03:00"
  },
  "portos": [
   {
@@ -1408,7 +2503,7 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-17T10:02:16-03:00",
+ "portos_dado_de": "2026-12-17T12:32:16-03:00",
  "normais_portos": {
   "Asunción": {
    "p10": 1.15,

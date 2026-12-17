@@ -219,8 +219,8 @@ BARRIOS = {
     "geral": {
         "rio": "No figura entre las zonas con familias desplazadas que informa la Municipalidad (Bañado Sur, Bañado Norte y Chacarita). Si vivís cerca del río, seguí los avisos oficiales.",
         "fonte_rio": "Municipalidad de Asunción, 14/12/2026",
-        "refugio": "Asunción tiene 95 refugios habilitados; lista y mapa en emergencia.asuncion.gov.py. Para pedir traslado, 911.",
-        "fonte_ref": "Portal municipal de emergencia, 15/12/2026, 10:56 · capacidad prevista, no ocupación",
+        "refugio": "Los refugios de Asunción están en el mapa (capa Refugios), con las familias de cada uno y el contacto municipal. Para pedir traslado, 911.",
+        "fonte_ref": "Portal municipal de emergencia, planilla de refugios del COE",
         "luz": "No figura en las listas públicas de barrios con cortes largos. La ANDE no publica datos por barrio: reclamá al 160 o al WhatsApp 0962 160 160.",
         "fonte_luz": "ANDE, 14/12/2026; diario Hoy, 11/12/2026",
         "agua": "La ESSAP no publica un estado oficial por barrio más nuevo que el del 13/12/2026, 04:25. Reclamos al 162.",
@@ -309,7 +309,7 @@ def mil(n):
 def bloco_cifra(D):
     # D1 (Davy, 16/12/2026): a ocupação dos refúgios (7.302 no dia 15, contra 6.935 deslocadas) sai da tela até a
     # Municipalidad confirmar a planilha do COE; o coletor continua lendo o número, a página não o mostra
-    c, o = CIFRA, None
+    c, o, a = CIFRA, None, ocup_atual(D)
     ref = ""
     if o:
         velho = "" if o.get("ok") else f' <span class="em-velho">dato del {data_hora(o["dado_de"])}</span>'
@@ -320,8 +320,13 @@ def bloco_cifra(D):
         fonte_ref = (f' <b>Refugios:</b> {e(o["fonte"])}, en emergencia.asuncion.gov.py, consultada el {data_hora(o["dado_de"])}.{parc_txt}')
     else:
         fonte_ref = ""
-    return f'''<section class="em-cifra" aria-labelledby="em-h-cifra"><h2 id="em-h-cifra">Familias desplazadas en Asunción</h2>
-<p class="em-cifra-n"><b>{mil(c["familias"])}</b><span>familias · {mil(c["pessoas"])} personas · dato del {data_br(c["data"])}</span></p>
+    if a:
+        ref = (f'La DGGRRD informó {mil(c["familias"])} familias desplazadas el {data_br(c["data"])} ({e(c["zonas"])}), contando también las que no '
+               f'fueron a un refugio. ')
+        fonte_ref = f' <b>Refugios:</b> {fonte_familias(D)}'
+    cab = (f'<h2 id="em-h-cifra">Familias en refugios de Asunción</h2>\n<p class="em-cifra-n"><b>{mil(a["familias"])}</b><span>familias · unas {mil(a["pessoas"])} personas · conteo hasta el {data_br(a["ate"])}</span></p>'
+           if a else f'<h2 id="em-h-cifra">Familias desplazadas en Asunción</h2>\n<p class="em-cifra-n"><b>{mil(c["familias"])}</b><span>familias · {mil(c["pessoas"])} personas · dato del {data_br(c["data"])}</span></p>')
+    return f'''<section class="em-cifra" aria-labelledby="em-h-cifra">{cab}
 <p class="em-nota">{ref}El mapa usa otro informe municipal, sin fecha publicada, con {mil(INFORME_ZONAS)} familias afectadas por Centro Municipal: cuenta otra cosa y no se suma a estas.</p>
 <p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción (DGGRRD) y SEN, 14/12/2026"><b>Fuente:</b> {e(c["fonte"])}, {data_br(c["data"])}: {e(c["zonas"])}.{fonte_ref} <b>Mapa:</b> informe «Fenómeno El Niño» por Centro Municipal, publicado en el código del portal municipal sin fecha ni definición de qué cuenta; no se pudo conciliar con la cifra de la DGGRRD. La cifra de 7.175 familias que circuló el 15/12 es la capacidad prevista de los refugios, no las familias que están en ellos.</p></section>'''
 
@@ -350,8 +355,9 @@ def bloco_estado(D, agora):
               f'<span class="em-er-al-q">Aviso de la Municipalidad de Asunción</span></span>')
     else:
         al = ""
+    # P7 (Davy, 17/12/2026): o 911 colado ao alerta, no primeiro quadro do celular (antes eram 2 toques: aba e botão)
     return f'''<section class="em-estado-rio{"" if on else " vencido"}" id="em-estado" data-vence="{e(a["vigente_hasta"]) if a else ""}" aria-label="Alerta y río ahora">
-<p class="em-er-t">{al}<span class="em-er-rio"><span class="em-er-sem">Sin alerta vigente · </span><span id="em-er-est">{est}</span> · Río Paraguay en Asunción</span></p>
+<div class="em-er-topo"><p class="em-er-t">{al}<span class="em-er-rio"><span class="em-er-sem">Sin alerta vigente · </span><span id="em-er-est">{est}</span> · Río Paraguay en Asunción</span></p><a class="em-er-911" href="tel:911" aria-label="Llamá al 911">{ic3("tel")}911</a></div>
 <div class="em-num"><p class="val" id="em-nivel" aria-live="polite">{br(r["nivel"])}<small> m</small></p><span class="em-var-h"><span id="em-var-h">{"Sube" if vc >= 0 else "Baja"} {abs(vc)} cm por día</span><span class="em-er-lin"> · <span id="em-er-est-l">{est[0].lower() + est[1:]}</span></span></span></div>
 <div class="em-meta" id="em-meta"><span id="em-leitura">Medición oficial del {data_curta(r["data"])}{velho}</span><span class="em-hace-w" hidden>actualizado <span id="em-hace">hace instantes</span> (<span id="em-hora">{D["coletado_em"][11:16]}</span>)</span><span class="em-prox" id="em-prox" hidden aria-live="off"><span class="em-prox-tx" id="em-prox-tx"></span><i class="em-prox-barra" aria-hidden="true"><i id="em-prox-b"></i></i></span></div>
 </section>'''
@@ -433,15 +439,15 @@ def bloco_kit():
 
 
 def bloco_refugios(R, fonte):
-    com = sorted([r for r in R if r.get("lat")], key=lambda r: -(r.get("familias") or 0))
+    com = sorted([r for r in R if r.get("lat")], key=lambda r: -(r.get("ocup") or 0))
     lis = "".join(f'<li><button type="button" class="em-ref" data-id="{e(r["id"])}"><span class="t">{e(r["nome"])}</span>'
-                  f'<span class="q">{e(r["zona"])}{" · ubicación por verificar" if "VERIFICAR" == r.get("georref") else ""}</span>'
-                  f'<span class="n">{r["familias"] or "s/d"}<small>familias</small></span></button></li>' for r in com[:8])
+                  f'<span class="q">{e(" · ".join(x for x in (r.get("zona"), "conteo del " + data_curta(r["ocup_data"]) if r.get("ocup_data") else "sin conteo", "ubicación por verificar" if "VERIFICAR" == r.get("georref") else "") if x))}</span>'
+                  f'<span class="n">{mil(r["ocup"]) if r.get("ocup") is not None else "s/d"}<small>familias</small></span></button></li>' for r in com[:8])
     return f'''<section class="em-bloco" aria-labelledby="em-h-ref" id="em-refugios"><h2 id="em-h-ref">Refugios con ubicación</h2>
 <p class="em-lead em-leve">{len(com)} de los {len(R)} refugios de la matriz municipal tienen coordenadas. Tocá uno para verlo en el mapa.</p>
 <p class="em-graf-sub">{len(com)} de los {len(R)} refugios de la matriz municipal tienen coordenadas. Tocá uno para verlo en el mapa.</p>
 <ul class="em-refs">{lis}</ul>
-<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción, matriz de refugios"><b>Fuente:</b> {e(fonte)}. Capacidad prevista en familias, no ocupación.</p></section>'''
+<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción, planilla de refugios"><b>Fuente:</b> {e(fonte)}. Familias: último conteo de cada refugio en la planilla del COE, que la Municipalidad actualiza a mano; revisamos cada 30 minutos. Contactos: los que publica el portal municipal de emergencia.</p></section>'''
 
 
 PRIORIDADE = ["Concepción", "Pilar", "Alberdi", "Villeta", "Vallemi", "Humaitá"]
@@ -598,6 +604,31 @@ def ler_refugios():
     return R["refugios"], R["fonte"]
 
 
+def juntar_ocupacao(R, D):
+    """P7 (Davy, 17/12/2026): cada refúgio do mapa ganha o último conteo de famílias da planilha do COE e o contato que
+    o portal municipal publica (lidos pelo coletor a cada 30 min). Casa pelo ID e, sem ID, pelo nome."""
+    O = D.get("refugios_ocupacao") or {}
+    por = O.get("por_refugio") or []
+    ids = {x["id"]: x for x in por if x.get("id")}
+    nomes = {_norm(x["nome"]): x for x in por}
+    out = []
+    for r in R:
+        x = ids.get(r.get("id")) or nomes.get(_norm(r["nome"]))
+        out.append(dict(r, ocup=x["familias"] if x else None, ocup_data=x["data"] if x else None,
+                        contatos=x["contatos"] if x else [], ocup_ok=bool(x)))
+    return out
+
+
+def ocup_atual(D):
+    O = D.get("refugios_ocupacao") or {}
+    a = O.get("atual")
+    return dict(a, dado_de=O.get("dado_de"), ok=O.get("ok", True)) if a and a.get("familias") else None
+
+
+def tel_br(t):
+    return f"{t[:4]} {t[4:7]} {t[7:]}" if len(t) == 10 else t
+
+
 def dados_mapa(D, R):
     portos = [{"nome": x["nome"], "lat": PORTO_COORD[x["nome"]][0], "lon": PORTO_COORD[x["nome"]][1], "nivel": x["nivel"],
                "variacao_cm": x["variacao_cm"], "data": x["data"]} for x in D.get("portos", []) if x["nome"] in PORTO_COORD]
@@ -747,9 +778,30 @@ def aba_ahora(D, P=None, agora=None):
 <p class="em-frase">{acima}Meteorología prevé 8 m antes de fin de año (pronóstico del 15/12/2026).</p>
 {bloco_rio_previsto(P, agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))))}
 <div class="em-graf"><h3 class="em-h3">{tit}</h3><p class="em-graf-sub" id="em-g1-per">Nivel diario en Asunción, últimos 60 días. Arrastrá el dedo para ver cada día.</p><div class="em-g" id="em-g1"></div></div>
-<ul class="em-linhas"><li class="em-linha"><span class="t">Familias desplazadas<small>Asunción, {data_curta(c["data"])}</small></span><b class="v">{mil(c["familias"])}</b></li></ul>
-<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es la franja entre los percentiles 10 y 90 de la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {e(c["fonte"])}, {data_br(c["data"])}: {e(c["zonas"])}.</p>
+{linha_familias(D)}
+<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es la franja entre los percentiles 10 y 90 de la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {fonte_familias(D)}</p>
 </section>'''
+
+
+def fonte_familias(D):
+    a, c = ocup_atual(D), CIFRA
+    if not a:
+        return f'{e(c["fonte"])}, {data_br(c["data"])}: {e(c["zonas"])}.'
+    sem = f' {a["sem_conteo"]} refugios no tienen conteo; el portal municipal muestra {mil(a["muni_familias"])} porque para ellos suma la capacidad prevista.' if a["sem_conteo"] else ""
+    return (f'planilla de refugios del COE (Municipalidad de Asunción), último conteo de cada uno de los {a["refugios"]} refugios, '
+            f'del {data_curta(a["desde"])} al {data_curta(a["ate"])}; personas estimadas con 5 por familia, como la Municipalidad.{sem} '
+            f'La DGGRRD informó {mil(c["familias"])} familias desplazadas el {data_br(c["data"])}, contando también las que no fueron a un refugio.')
+
+
+def linha_familias(D):
+    """P7 (Davy, 17/12/2026): o número ao vivo da Municipalidad (famílias nos refúgios, último conteo de cada um) no lugar
+    das 6.935 deslocadas de 14/12, que ficam no «Cómo contamos». Sem o dado ao vivo, volta a linha antiga."""
+    a, c = ocup_atual(D), CIFRA
+    if not a:
+        return f'<ul class="em-linhas"><li class="em-linha"><span class="t">Familias desplazadas<small>Asunción, {data_curta(c["data"])}</small></span><b class="v">{mil(c["familias"])}</b></li></ul>'
+    velho = "" if a.get("ok") else f' · dato del {data_hora(a["dado_de"])}'
+    return (f'<ul class="em-linhas"><li class="em-linha"><span class="t">Familias en refugios de Asunción<small>Unas {mil(a["pessoas"])} personas · '
+            f'conteo hasta el {data_curta(a["ate"])}{velho}</small></span><b class="v">{mil(a["familias"])}</b></li></ul>')
 
 
 def aba_hacer(D, agora):
@@ -779,7 +831,7 @@ def aba_hacer(D, agora):
 <ul class="em-tels" aria-label="Teléfonos de emergencia">{tels}</ul>
 <details class="em-mais-i em-todos" id="em-m-numeros"><summary><span>Más números de la ANDE<small>WhatsApp y denuncias de cobro</small></span><span aria-hidden="true"></span>{ic3("chev")}</summary>
 <div class="dentro"><ul class="em-tels">{todos}</ul></div></details>
-<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción y Sistema 911">Refugios: matriz municipal de refugios, con la capacidad prevista en familias, no la ocupación. Tu ubicación no sale del teléfono. Números conferidos el 15/12/2026 en fuentes oficiales y en la prensa (ANDE, ESSAP, Sistema 911, CBVP). Lista de la redacción para el piloto, a partir de las recomendaciones habituales de protección civil.</p>
+<p class="em-fonte" data-curta="Fuente: Municipalidad de Asunción y Sistema 911">Refugios: planilla municipal de refugios, con el último conteo de familias de cada uno y el contacto que publica la Municipalidad. Tu ubicación no sale del teléfono. Números conferidos el 15/12/2026 en fuentes oficiales y en la prensa (ANDE, ESSAP, Sistema 911, CBVP). Lista de la redacción para el piloto, a partir de las recomendaciones habituales de protección civil.</p>
 </section>'''
 
 
@@ -860,7 +912,8 @@ def aba_mas(D, CH, R, fonte_ref):
                   sem_cabeca(bloco_portos(D)), valor=f'{br(conc["nivel"])} m' if conc else ""),
         mais_item("luz", "Luz y agua", "Usuarios sin luz · ANDE, 14/12/2026", sem_cabeca(luz), valor="60.000"),
         mais_item("minuto", "Minuto a minuto", f"Hechos verificados, del 08/12 al {data_br(ult[0])[:5]}", sem_cabeca(bloco_minuto(D))),
-        mais_item("refugios", "Todos los refugios", "Con ubicación y capacidad prevista", sem_cabeca(bloco_refugios(R, fonte_ref))),
+        mais_item("refugios", "Todos los refugios", "Familias en cada uno y contacto municipal", sem_cabeca(bloco_refugios(R, fonte_ref)),
+                  valor=mil(len([r for r in R if r.get("lat")]))),
         mais_item("kit", "Kit y cómo ayudar", "Qué llevar y dónde donar", sem_cabeca(bloco_kit()) + f'<ul class="em-mais-l em-aninhado">{ajuda}</ul>'),
         mais_item("tarjeta", "Seguir y compartir el río", "Aviso al pasar 8 m · tarjeta para WhatsApp", seguir + sem_cabeca(bloco_tarjeta(D))),
     ]
@@ -940,7 +993,8 @@ def mapa_py(D, R, P=None):
         for lo, la in pts:
             calor.append(pt(round(lo, 4), round(la, 4), {"w": round(z["familias"] / max(1, len(pts)), 3)}))
     refs = [pt(r["lon"], r["lat"], {"id": r["id"], "nome": r["nome"], "familias": r.get("familias") or 0, "zona": r.get("zona", ""),
-                                    "ver": 1 if r.get("georref") == "VERIFICAR" else 0}) for r in R if r.get("lat")]
+                                    "ver": 1 if r.get("georref") == "VERIFICAR" else 0, "ocup": r.get("ocup"), "od": r.get("ocup_data") or "",
+                                    "cont": [[c["rot"], c["nome"], c["tel"]] for c in r.get("contatos") or []]}) for r in R if r.get("lat")]
     cap = D.get("cap") or {}
     dep, dep_pt, sen = deptos_sen(B, P)
     o = {"coleta": D["coletado_em"], "portos": fc(portos), "deptos": dep, "deptos_pt": dep_pt, "sen": sen,
@@ -954,6 +1008,7 @@ def mapa_py(D, R, P=None):
 def corpo(D, CH, agora=None):
     agora = agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
     R, fonte_ref = ler_refugios()
+    R = juntar_ocupacao(R, D)
     P = ler_previsoes()
     mapa_py(D, R, P)
     a = D.get("alerta_rio")

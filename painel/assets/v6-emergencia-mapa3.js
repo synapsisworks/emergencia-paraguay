@@ -23,7 +23,7 @@ const QUADROS = { asu: [[-57.665, -25.33], [-57.575, -25.24]], py: [[-62.65, -27
 const MARGEM = () => { const cel = !matchMedia("(min-width: 1000px)").matches, f = document.getElementById("em-folha");
   const cobre = cel && f ? Math.max(0, innerHeight - f.getBoundingClientRect().top) : 0;
   const topo = document.querySelector(".em-topo");
-  return { top: topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104, bottom: Math.min(cobre + 16, caixa.clientHeight - 180), left: 16, right: cel ? 16 : 56 }; };
+  return { top: topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104, bottom: Math.max(16, Math.min(cobre + 16, caixa.clientHeight - (topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104) - 140)), left: 16, right: cel ? 16 : 56 }; };
 const COR = { dado: "#c0392b", noite: "#1f2c66", zona: "#d35400", prensa: "#7a2e12" };
 const CORES_ZONA = ["#f9e3b4", "#f3b25f", "#e2702a", "#c8102e", "#7d0a1d"]; // C2, as mesmas do mapa anterior
 
@@ -178,6 +178,18 @@ async function iniciar() {
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     return [[Math.min(...xs) - 0.3, Math.min(...ys) - 0.3], [Math.max(...xs) + 0.3, Math.max(...ys) + 0.3]];
   }
+  // a camada se vê quando a caixa dela ocupa ao menos 4% da parte livre do mapa (acima da folha, abaixo do topo)
+  function seVe(b) {
+    const m = MARGEM(), W = caixa.clientWidth, H = caixa.clientHeight;
+    const r = { x0: m.left, x1: W - m.right, y0: m.top, y1: H - m.bottom };
+    const p0 = mapa.project(b[0]), p1 = mapa.project(b[1]);
+    const x0 = Math.max(r.x0, Math.min(p0.x, p1.x)), x1 = Math.min(r.x1, Math.max(p0.x, p1.x));
+    const y0 = Math.max(r.y0, Math.min(p0.y, p1.y)), y1 = Math.min(r.y1, Math.max(p0.y, p1.y));
+    if (x1 <= x0 || y1 <= y0) return false;
+    return (x1 - x0) * (y1 - y0) >= 0.04 * (r.x1 - r.x0) * (r.y1 - r.y0);
+  }
+  const recortaPY = q => [[Math.max(q[0][0], QUADROS.py[0][0]), Math.max(q[0][1], QUADROS.py[0][1])],
+    [Math.min(q[1][0], QUADROS.py[1][0]), Math.min(q[1][1], QUADROS.py[1][1])]];
   // mola criticamente amortecida (sem repique), a mesma régua do resto do painel
   const mola = t => 1 - (1 + 9 * t) * Math.exp(-9 * t);
   function camadas(enquadrar) {
@@ -193,8 +205,13 @@ async function iniciar() {
     legenda();
     const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna"); history.replaceState(history.state, "", u);
     if (!enquadrar || !ATIVAS.size) return;
-    const qs_ = [...ATIVAS].map(quadroDe).filter(Boolean); if (!qs_.length) return;
+    // P7 (Davy, 17/12/2026): ligar uma camada não muda o enquadramento. O mapa só anda quando a camada ligada agora não
+    // aparece na parte livre acima da folha (fora dela ou pequena demais para ver), e então enquadra só ela, nessa parte.
+    // Antes juntava todas as ligadas, e a chuva (estações até no Brasil) levava o celular a São Paulo.
+    const so = typeof enquadrar === "string" && GRUPOS[enquadrar] ? enquadrar : null;
+    const qs_ = (so ? [so] : [...ATIVAS]).map(quadroDe).filter(Boolean).map(recortaPY); if (!qs_.length) return;
     const b = [[Math.min(...qs_.map(q => q[0][0])), Math.min(...qs_.map(q => q[0][1]))], [Math.max(...qs_.map(q => q[1][0])), Math.max(...qs_.map(q => q[1][1]))]];
+    if (so && seVe(b)) return;
     // o nome do porto sai à direita do ponto ("Encarnación 10,35 m"): sem essa folga, o do canto leste ficava cortado
     const pad = Object.assign({}, MARGEM()); if (ATIVAS.has("rios") && typeof pad.right === "number") pad.right += 130;
     if ((ATIVAS.has("rios") || ATIVAS.has("familias")) && typeof pad.left === "number") pad.left += 100; // "Asunción · río 7,10 m" sai à esquerda do ponto
@@ -206,7 +223,7 @@ async function iniciar() {
     else if (ATIVAS.has(k)) ATIVAS.delete(k); else ATIVAS.add(k);
     // os dois azuis não convivem: ligar o Satélite desliga a Lluvia, e o contrário
     if (ATIVAS.has(k) && k === "satelite") ATIVAS.delete("lluvia"); if (ATIVAS.has(k) && k === "lluvia") ATIVAS.delete("satelite");
-    camadas(ATIVAS.has(k));
+    camadas(ATIVAS.has(k) ? k : false);
   }));
   legenda();
   document.querySelectorAll(".em-chuva button").forEach(b => b.addEventListener("click", () => {
@@ -365,7 +382,7 @@ async function iniciar() {
       mapa.easeTo({ center: f.geometry.coordinates, zoom: z + 0.2, duration: reduz.matches ? 0 : 600 });
     });
     mapa.on("click", "ref-p", e => { const p = e.features[0].properties, c = e.features[0].geometry.coordinates;
-      abrir({ tipo: "ref", r: { nome: p.nome, familias: p.familias, zona: p.zona, georref: p.ver ? "VERIFICAR" : "", lat: c[1], lon: c[0] } }); });
+      abrir({ tipo: "ref", r: { nome: p.nome, familias: p.familias, zona: p.zona, georref: p.ver ? "VERIFICAR" : "", lat: c[1], lon: c[0], ocup: p.ocup, od: p.od, cont: p.cont } }); });
     ["chu-t"].forEach(l => mapa.on("click", l, e => {
       const p = e.features[0].properties, c = e.features[0].geometry.coordinates;
       abrir({ tipo: "chuva", e: Object.assign({}, p, { dias: JSON.parse(p.dias), lat: c[1], lon: c[0] }), janela: JAN, C: CHUVA });
@@ -445,7 +462,7 @@ async function iniciar() {
       const f = M.refugios.features.find(x => x.properties.id === id); if (!f) return;
       mapa.easeTo({ center: f.geometry.coordinates, zoom: 15.5, duration: reduz.matches ? 0 : 700 });
       const p = f.properties, c = f.geometry.coordinates;
-      if (window.EMDetalhe) window.EMDetalhe({ tipo: "ref", r: { nome: p.nome, familias: p.familias, zona: p.zona, georref: p.ver ? "VERIFICAR" : "", lat: c[1], lon: c[0] } });
+      if (window.EMDetalhe) window.EMDetalhe({ tipo: "ref", r: { nome: p.nome, familias: p.familias, zona: p.zona, georref: p.ver ? "VERIFICAR" : "", lat: c[1], lon: c[0], ocup: p.ocup, od: p.od, cont: p.cont } });
     },
   };
 }

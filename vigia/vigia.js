@@ -29,7 +29,9 @@ export function decidir(estado, agora = new Date()) {
     return { disparar: true, aviso: avisa ? ["Painel de emergência fora do ar", "A página não respondeu. Estou tentando publicar de novo."] : null };
   }
   const m = estado.min;
-  const disparar = m >= 75;
+  // 17/12/2026: o agendador do GitHub não disparou nenhuma rodada no primeiro dia; o vigia passa a ser o agendador
+  // principal (a cada 30 min, se a coleta tem 28 min ou mais) e o cron do GitHub fica de reserva
+  const disparar = m >= 28;
   let aviso = null;
   if (m >= 75 && m < 105) aviso = ["Painel de emergência atrasado", `Sem coleta nova há ${m} min. Disparei a rodada de novo; a página mostra a hora do dado.`];
   else if (m >= 360 && m < 390) aviso = ["Painel de emergência parado há 6 h", "As rodadas não estão publicando. A página mostra o último dado com a hora."];

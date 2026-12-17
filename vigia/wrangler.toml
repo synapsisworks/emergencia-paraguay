@@ -10,3 +10,6 @@ crons = ["10,40 * * * *"]   # 3 min depois das rodadas do GitHub (7 e 37), com f
 PAINEL_URL = "https://emergencia.synapsisworks.com/"
 GITHUB_REPO = "synapsisworks/emergencia-paraguay"
 GITHUB_WORKFLOW = "painel-emergencia.yml"
+
+[observability]
+enabled = true   # guarda o console.log de cada execução (o que viu, se disparou, se avisou)
