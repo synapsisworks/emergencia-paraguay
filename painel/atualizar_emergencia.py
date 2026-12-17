@@ -271,7 +271,7 @@ def ler_nivel_asu(base):
 
 def ler_ocupacao_refugios(base):
     """Famílias nos refúgios de Asunción, por dia, somadas da planilha do COE (/api/refugios, CSV).
-    Só os totais saem daqui: nomes e telefones de servidores da planilha nunca entram no arquivo (15/12/2026)."""
+    Desde 17/12/2026 (P7) sai também cada refúgio, com o último conteo e o contato que o portal municipal publica."""
     import csv
     import io
     linhas = list(csv.reader(io.StringIO(baixar(f"{base}/api/refugios"))))
@@ -302,8 +302,60 @@ def ler_ocupacao_refugios(base):
     completos = [x for x in serie if x[1] >= teto / 2]
     ult = completos[-1]
     parcial = serie[-1] if serie[-1][0] > ult[0] else None
+    por, atual = refugios_um_a_um(linhas, cab_i, cols, ano)
     return {"data": ult[0], "familias": ult[1], "serie": serie, "parcial": parcial, "refugios": n_ref, "capacidade": cap,
+            "atual": atual, "por_refugio": por,
             "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano"}
+
+
+# Contato publicado pela Municipalidad na lista de refúgios (P7, Davy, 17/12/2026: "mostrar o que a própria
+# Municipalidad publica"). Só as colunas CONTACTO MUN ASU e CONTACTO SEN, que o portal mostra a qualquer visitante, e
+# delas só os pares nome + telefone; nome sem telefone e qualquer outra coluna da planilha não entram.
+RE_CONTATO = re.compile(r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .]*?)\s*:?\s*\(?(0\d{2,3})\)?[\s.-]*(\d{3})[\s.-]*(\d{3,4})(?!\d)")
+
+
+def ler_contatos(txt, rot):
+    out = []
+    for m in RE_CONTATO.finditer(txt or ""):
+        nome = re.sub(r"\s+", " ", m.group(1)).strip(" .-")
+        nome = re.sub(r"^(Mun|SEN)\.?\s+", "", nome)
+        tel = m.group(2) + m.group(3) + m.group(4)
+        if len(tel) != 10 or not nome or any(c["tel"] == tel for c in out):
+            continue
+        out.append({"rot": rot, "nome": nome, "tel": tel})
+    return out
+
+
+def refugios_um_a_um(linhas, cab_i, cols, ano):
+    """Cada refúgio com o último conteo do dia (a coluna do dia mais recente que tem número) e a data dele. A coluna
+    «Cantidad de Familias» é a capacidade prevista (a planilha diz «Capacidad prevista (no ocupación)»): não vira
+    ocupação. O portal municipal usa a capacidade quando o refúgio não tem conteo; a soma dele sai à parte, para a nota."""
+    cab = [c.strip().lower() for c in linhas[cab_i]]
+    i_mun = next((i for i, c in enumerate(cab) if c.startswith("contacto mun")), None)
+    i_sen = next((i for i, c in enumerate(cab) if c == "contacto sen"), None)
+    i_cap = next(i for i, c in enumerate(cab) if c.startswith("cantidad de familias"))
+    por, soma, soma_muni, sem, datas = [], 0, 0, 0, []
+    for l in linhas[cab_i + 1:]:
+        if len(l) <= i_cap or not l[2].strip():
+            continue
+        fam = data = None
+        for i, c in reversed(cols):
+            if i < len(l) and l[i].strip().isdigit():
+                fam, data = int(l[i]), f"{ano}-{c[3:5]}-{c[0:2]}"
+                break
+        cap = int(l[i_cap]) if l[i_cap].strip().isdigit() else None
+        if fam is None:
+            sem += 1
+        else:
+            soma += fam
+            datas.append(data)
+        soma_muni += fam if fam is not None else (cap or 0)
+        cont = (ler_contatos(l[i_mun], "Mun.") if i_mun is not None and i_mun < len(l) else []) + \
+               (ler_contatos(l[i_sen], "SEN") if i_sen is not None and i_sen < len(l) else [])
+        por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data, "contatos": cont[:4]})
+    atual = {"familias": soma, "pessoas": soma * 5, "refugios": len(por), "sem_conteo": sem,
+             "desde": min(datas) if datas else None, "ate": max(datas) if datas else None, "muni_familias": soma_muni}
+    return por, atual
 
 
 CHUVA_HIST = AQUI / "logs" / "chuva-leituras.json"  # leituras do acumulado do dia, a cada rodada (fora do git)

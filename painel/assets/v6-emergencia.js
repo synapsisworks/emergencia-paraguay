@@ -503,7 +503,8 @@
     info: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "M12 11v5", "M12 8h.01"],
     rota: ["M3 11 21 3l-8 18-2-8z"],
     chuva: ["M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"],
-    tel: ["M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"]
+    tel: ["M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"],
+    wa: ["M4 20l1.3-4A8 8 0 1 1 8 18.7z", "M9.5 9c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1 0-2-1-2-2l1-1-1-2z"]
   };
   window.EMDetalhe = function (p) {
     if (!det || !p) return;
@@ -511,10 +512,15 @@
     var rota = function (o) { return { t: "Cómo llegar", ic: "rota", pri: true, href: "https://www.google.com/maps/dir/?api=1&destination=" + Number(o.lat) + "," + Number(o.lon) }; };
     var tel = function (n, t) { return { t: t, ic: "tel", href: "tel:" + n }; };
     if (p.tipo === "ref" && p.r) {
-      c = { tipo: "Refugio", ic: "ref", nome: p.r.nome,
-        num: p.r.familias ? mil(p.r.familias) : "", numRot: p.r.familias ? "familias · capacidad prevista, no ocupación" : "",
-        fatos: (p.r.zona ? [["pin", "Zona " + p.r.zona]] : []).concat([p.r.georref === "VERIFICAR" ? ["alerta", "Ubicación por verificar (Municipalidad)"] : ["ok", "Ubicación verificada por la Municipalidad"]]),
-        acoes: [rota(p.r), tel("911", "Traslado · 911")], fonte: "Municipalidad de Asunción, matriz de refugios, 15/12/2026" };
+      // P7 (Davy, 17/12/2026): o último conteo de famílias do refúgio e o contato que a Municipalidad publica
+      var R = p.r, temO = R.ocup !== null && R.ocup !== undefined && R.ocup !== "";
+      var cont = (typeof R.cont === "string" ? JSON.parse(R.cont || "[]") : (R.cont || []));
+      c = { tipo: "Refugio", ic: "ref", nome: R.nome,
+        num: temO ? mil(R.ocup) : "", numRot: temO ? "familias en el refugio · conteo del " + dataBR(R.od) : "",
+        fatos: (temO ? [] : [["info", "Sin conteo de familias en la planilla municipal" + (R.familias ? " · capacidad prevista: " + mil(R.familias) : "")]])
+          .concat(R.zona ? [["pin", "Zona " + R.zona]] : []).concat([(R.ver === 1 || R.georref === "VERIFICAR") ? ["alerta", "Ubicación por verificar (Municipalidad)"] : ["ok", "Ubicación verificada por la Municipalidad"]]),
+        cont: cont, acoes: [rota(R), tel("911", "Traslado · 911")],
+        fonte: "Municipalidad de Asunción, planilla de refugios del COE" + (cont.length ? "; contacto publicado en el portal municipal de emergencia" : "") };
     } else if (p.tipo === "por" && p.p) {
       c = { tipo: "Puerto del río", ic: "por", nome: p.p.nome, num: br(p.p.nivel) + " m",
         numRot: (p.p.variacao_cm >= 0 ? "+" : "−") + Math.abs(p.p.variacao_cm) + " cm en 24 h",
@@ -588,6 +594,11 @@
       h("div", { "class": "em-det-tit" }, [h("p", { "class": "tp" }, [c.tipo]), h("h3", {}, [c.nome])]), fechar])];
     if (c.num) filhos.push(h("p", { "class": "em-det-num" }, [h("b", {}, [c.num]), h("span", {}, [c.numRot])]));
     filhos.push(h("ul", { "class": "em-det-fatos" }, c.fatos.map(function (f) { return h("li", {}, [svgIc(IC[f[0]]), h("span", {}, [f[1]])]); })));
+    if (c.cont && c.cont.length) filhos.push(h("div", { "class": "em-det-cont" }, [h("p", { "class": "tp" }, ["Contacto municipal"])].concat(c.cont.map(function (k) {
+      var d = String(k[2]), fmt = d.slice(0, 4) + " " + d.slice(4, 7) + " " + d.slice(7), cel = /^09/.test(d);
+      return h("a", { "class": "em-det-k", href: cel ? "https://wa.me/595" + d.slice(1) : "tel:" + d, rel: "noopener", target: cel ? "_blank" : null,
+        "aria-label": (cel ? "WhatsApp de " : "Llamar a ") + k[1] + ", " + fmt }, [svgIc(IC[cel ? "wa" : "tel"]), h("span", {}, [h("b", {}, [k[1]]), h("small", {}, [(k[0] === "SEN" ? "SEN · " : "Municipalidad · ") + fmt])])]);
+    }))));
     if (c.acoes.length) filhos.push(h("div", { "class": "em-det-acoes" }, c.acoes.map(function (a) {
       return h("a", { "class": "em-det-bt" + (a.pri ? " pri" : ""), href: a.href, rel: a.pri ? "noopener" : null, target: a.pri ? "_blank" : null }, [svgIc(IC[a.ic]), a.t]);
     })));
@@ -595,6 +606,8 @@
     det.replaceChildren.apply(det, filhos);
     det.dataset.tipo = p.tipo; det.hidden = false;
     fechar.addEventListener("click", function () { det.hidden = true; });
+    // Esc fecha a ficha (17/12/2026: com o contato municipal ela cresceu e, no celular, cobre o item seguinte da lista)
+    if (!det.dataset.esc) { det.dataset.esc = "1"; document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !det.hidden) det.hidden = true; }); }
     // celular (auditoria de 16/12/2026, crítico 2): a ficha é uma folha própria presa ao pé, por cima da folha das abas,
     // com nome, número e ações à vista sem rolar; no computador segue dentro do painel
     if (!celular()) det.scrollIntoView({ block: "nearest", behavior: reduzMov ? "auto" : "smooth" });
@@ -623,7 +636,7 @@
       var m50 = Math.round(t.d * 1000 / 50) * 50, km = m50 < 1000 ? m50 + " m" : br(Math.max(t.d, 1), 1) + " km";
       var ver = h("button", { type: "button", "class": "em-perto-ver" }, ["Ver en el mapa"]);
       ver.addEventListener("click", function () { if (window.EMMapa) { window.EMMapa.ligar(["refugios"]); window.EMMapa.irPara(p.id); } window.scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" }); });
-      return h("li", {}, [h("div", { "class": "em-perto-tx" }, [h("b", {}, [p.nome]), h("span", {}, [km + " en línea recta" + (p.zona ? " · zona " + p.zona : "")])]),
+      return h("li", {}, [h("div", { "class": "em-perto-tx" }, [h("b", {}, [p.nome]), h("span", {}, [km + " en línea recta" + (p.zona ? " · zona " + p.zona : "") + (p.ocup !== null && p.ocup !== undefined && p.ocup !== "" ? " · " + Number(p.ocup).toLocaleString("es-PY") + " familias" : "")])]),
         h("div", { "class": "em-perto-acoes" }, [h("a", { "class": "em-det-bt pri", href: "https://www.google.com/maps/dir/?api=1&destination=" + Number(c[1]) + "," + Number(c[0]), target: "_blank", rel: "noopener" }, [svgIc(IC.rota), "Cómo llegar"]), ver])]);
     }));
     pL.hidden = false; mostrarResp(pL);

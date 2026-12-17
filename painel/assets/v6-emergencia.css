@@ -160,6 +160,15 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 /* faixa de estado (R1): vermelha enquanto o alerta do rio vale; vencido, uma linha cinza com o mesmo trio */
 .em-estado-rio { margin: 0 calc(-1 * var(--em-e4)); padding: var(--em-e3) var(--em-e4) var(--em-e4); background: var(--em-perigo); color: var(--em-sobre); }
 .em-er-t { font: var(--em-p2) var(--em-f2)/var(--em-lh-tit) var(--em-letra); }
+/* P7 (Davy, 17/12/2026): o 911 colado ao alerta, à direita, no primeiro quadro do celular */
+.em-er-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--em-e3); }
+.em-er-topo .em-er-t { flex: 1 1 auto; min-width: 0; }
+.em .em-er-911 { flex: none; display: inline-flex; align-items: center; gap: var(--em-e2); min-height: var(--em-toque); padding: 0 var(--em-e4); border-radius: var(--em-pilula);
+  background: var(--em-sobre); color: var(--em-perigo); font: var(--em-p3) var(--em-f2)/1 var(--em-letra); font-variant-numeric: tabular-nums; text-decoration: none;
+  touch-action: manipulation; transition: transform var(--em-curto); }
+.em-er-911 svg.ic, .em-er-911 svg { width: 16px; height: 16px; }
+.em-er-911:active { transform: scale(.96); transition-duration: 80ms; }
+.em .em-estado-rio.vencido .em-er-911 { color: var(--em-tinta); border: 1px solid var(--em-fio); }
 .em-er-sem { display: none; }
 /* A1 (Davy, 16/12/2026): com o alerta em vigor, o bloco abre com o alerta (nível e ação; onde, até quando e quem avisa),
    um fio, e o rio embaixo; o estado do rio vai para a linha da tendência. Vencido, fica a linha cinza do rio. */
@@ -167,10 +176,10 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 .em-er-al-t { font: var(--em-p2) var(--em-f3)/var(--em-lh-tit) var(--em-letra); }
 .em-er-al-q { font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); }
 .em-er-rio { display: none; }
-.em-estado-rio:not(.vencido) .em-er-t:has(.em-er-al) + .em-num { margin-top: var(--em-e3); padding-top: var(--em-e3); border-top: 1px solid rgba(255, 255, 255, .35); }
+.em-estado-rio:not(.vencido) .em-er-topo:has(.em-er-al) + .em-num { margin-top: var(--em-e3); padding-top: var(--em-e3); border-top: 1px solid rgba(255, 255, 255, .35); }
 .em-estado-rio.vencido .em-er-al, .em-estado-rio.vencido .em-er-lin { display: none; }
 .em-estado-rio.vencido .em-er-rio, .em-er-t:not(:has(.em-er-al)) .em-er-rio { display: inline; }
-.em-er-t:not(:has(.em-er-al)) ~ .em-num .em-er-lin { display: none; }
+.em-er-topo:not(:has(.em-er-al)) ~ .em-num .em-er-lin { display: none; }
 .em-num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--em-e3); margin-top: var(--em-e1); }
 .em-num .val { font: var(--em-p3) var(--em-f5)/var(--em-lh-num) var(--em-letra); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .em-num .val small { font-size: inherit; font-weight: inherit; }
@@ -491,6 +500,14 @@ button.em-linha .ic { color: var(--em-sec); transform: rotate(-90deg); }
 .em-det-fatos li { display: flex; align-items: flex-start; gap: var(--em-e2); font: var(--em-p1) var(--em-f2)/var(--em-lh) var(--em-letra); }
 .em-det-fatos li svg.ic { width: 16px; height: 16px; margin-top: var(--em-e1); color: var(--em-sec); }
 .em-det-acoes { display: flex; gap: var(--em-e2); margin-top: var(--em-e3); }
+/* P7 (17/12/2026): contato do responsável do refúgio, como a Municipalidad publica; uma linha por pessoa, o toque abre o WhatsApp */
+.em-det-cont { display: grid; margin-top: var(--em-e3); padding-top: var(--em-e2); border-top: 1px solid var(--em-fio); }
+.em-det-k { display: flex; align-items: center; gap: var(--em-e3); min-height: var(--em-toque); color: var(--em-tinta); text-decoration: none; touch-action: manipulation; }
+.em-det-k svg.ic { width: 20px; height: 20px; flex: none; color: var(--em-ok); }
+.em-det-k span { display: grid; }
+.em-det-k b { font: var(--em-p2) var(--em-f2)/var(--em-lh-tit) var(--em-letra); }
+.em-det-k small { font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); font-variant-numeric: tabular-nums; }
+.em-det-k:active { transform: scale(.98); transition: transform 80ms; }
 .em-detalhe .em-det-bt { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: var(--em-e2); min-height: var(--em-toque); padding: 0 var(--em-e3);
   border: 1px solid var(--em-acao); border-radius: var(--em-pilula); background: var(--em-fundo); color: var(--em-tinta); font: var(--em-p2) var(--em-f2) var(--em-letra); text-decoration: none; white-space: nowrap; }
 .em-detalhe .em-det-bt.pri { background: var(--em-acao); color: var(--em-sobre); }
