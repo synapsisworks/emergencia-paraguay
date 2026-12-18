@@ -1,38 +1,40 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-17T13:32:17-03:00",
+ "coletado_em": "2026-12-17T22:32:15-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "altura_municipal": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   },
   "refugios_ocupacao": {
-   "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "ok": false,
+   "erro": "ValueError: soma de 11/12 (3033) não bate com o total da planilha (3025)",
+   "ultimo_bom": "2026-12-17T18:02:16-03:00",
+   "falhas_seguidas": 9
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-17T13:32:17-03:00"
+   "em": "2026-12-17T22:32:15-03:00"
   }
  },
  "cotas": [
@@ -61,13 +63,13 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-17T13:32:51-03:00",
+  "dado_de": "2026-12-17T22:35:10-03:00",
   "dias": [
    "2026-12-15",
    "2026-12-16",
    "2026-12-17"
   ],
-  "janela24": "24h",
+  "janela24": "desde_ayer",
   "fonte": "DMH-DINAC, precipitación de las estaciones automáticas (acumulado por día)",
   "estacoes": [
    {
@@ -82,9 +84,9 @@
      0.1,
      1.5
     ],
-    "mm24": 1.5,
+    "mm24": 1.6,
     "mm72": 158.9,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -101,7 +103,7 @@
     ],
     "mm24": 0.1,
     "mm72": 101.3,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -150,9 +152,9 @@
      0.1,
      0
     ],
-    "mm24": 0,
+    "mm24": 0.1,
     "mm72": 29.0,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -165,11 +167,11 @@
     "dias": [
      25.5,
      0,
-     0
+     0.2
     ],
-    "mm24": 0,
-    "mm72": 25.5,
-    "ultima": "2026-12-17 16:20:00",
+    "mm24": 0.2,
+    "mm72": 25.7,
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -186,7 +188,7 @@
     ],
     "mm24": 0,
     "mm72": 24.8,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:10:00",
     "transmissao": "actualizado"
    },
    {
@@ -203,7 +205,7 @@
     ],
     "mm24": 0,
     "mm72": 20.8,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -218,9 +220,9 @@
      0.1,
      0
     ],
-    "mm24": 0,
+    "mm24": 0.1,
     "mm72": 16.0,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -237,7 +239,7 @@
     ],
     "mm24": 0,
     "mm72": 15.5,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:10:00",
     "transmissao": "actualizado"
    },
    {
@@ -254,7 +256,7 @@
     ],
     "mm24": 0,
     "mm72": 6.3,
-    "ultima": "2026-12-17 16:00:00",
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -269,9 +271,9 @@
      0.1,
      0
     ],
-    "mm24": 0,
+    "mm24": 0.1,
     "mm72": 5.1,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -284,11 +286,11 @@
     "dias": [
      1.9,
      1.2,
-     0.4
+     0.8
     ],
-    "mm24": 1.1,
-    "mm72": 3.5,
-    "ultima": "2026-12-17 16:20:00",
+    "mm24": 2.0,
+    "mm72": 3.9,
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -301,11 +303,11 @@
     "dias": [
      0.4,
      0.9,
-     0.8
+     1
     ],
-    "mm24": 1.1,
-    "mm72": 2.1,
-    "ultima": "2026-12-17 16:10:00",
+    "mm24": 1.9,
+    "mm72": 2.3,
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -318,11 +320,11 @@
     "dias": [
      0.6,
      0.7,
-     0.3
+     0.6
     ],
-    "mm24": 0.6,
-    "mm72": 1.6,
-    "ultima": "2026-12-17 16:20:00",
+    "mm24": 1.3,
+    "mm72": 1.9,
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -339,7 +341,7 @@
     ],
     "mm24": 0,
     "mm72": 1.1,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -356,7 +358,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 16:00:00",
+    "ultima": "2026-12-18 00:40:00",
     "transmissao": "actualizado"
    },
    {
@@ -373,7 +375,7 @@
     ],
     "mm24": 0,
     "mm72": 1,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -390,7 +392,7 @@
     ],
     "mm24": 0,
     "mm72": 0.3,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -407,41 +409,7 @@
     ],
     "mm24": 0,
     "mm72": 0.3,
-    "ultima": "2026-12-17 16:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086299",
-    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
-    "depto": "Itapúa",
-    "cidade": "Hohenau",
-    "lat": -27.06164,
-    "lon": -55.64233,
-    "dias": [
-     0.2,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 16:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086268",
-    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
-    "depto": "Caazapá",
-    "cidade": "Caazapá",
-    "lat": -26.16986,
-    "lon": -56.35988,
-    "dias": [
-     0.2,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -456,9 +424,9 @@
      0.2,
      0
     ],
-    "mm24": 0,
+    "mm24": 0.2,
     "mm72": 0.2,
-    "ultima": "2026-12-17 15:50:00",
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -475,92 +443,41 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:10:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086285",
-    "nome": "Base Aérea Cnel. DEM José María Argaña",
+    "cod": "0000086299",
+    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
     "depto": "Itapúa",
-    "cidade": "Capitán Meza",
-    "lat": -26.83408,
-    "lon": -55.33176,
+    "cidade": "Hohenau",
+    "lat": -27.06164,
+    "lon": -55.64233,
     "dias": [
-     0.1,
+     0.2,
      0,
      0
     ],
     "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
+    "mm72": 0.2,
+    "ultima": "2026-12-18 01:10:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086216",
-    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
-    "depto": "Central",
-    "cidade": "San Lorenzo",
-    "lat": -25.33619,
-    "lon": -57.51761,
+    "cod": "0000086268",
+    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
+    "depto": "Caazapá",
+    "cidade": "Caazapá",
+    "lat": -26.16986,
+    "lon": -56.35988,
     "dias": [
-     0.1,
+     0.2,
      0,
      0
     ],
     "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086297",
-    "nome": "Costanera Encarnación",
-    "depto": "Itapúa",
-    "cidade": "Encarnación",
-    "lat": -27.34065,
-    "lon": -55.86971,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086234",
-    "nome": "Aeropuerto Cap. Walter Gwynn",
-    "depto": "Caaguazú",
-    "cidade": "Coronel Oviedo",
-    "lat": -25.51539,
-    "lon": -56.40836,
-    "dias": [
-     0,
-     0.1,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086247",
-    "nome": "Facultad de Ingeniería Agronómica - UNE",
-    "depto": "Alto Paraná",
-    "cidade": "Minga Guazú",
-    "lat": -25.49537,
-    "lon": -54.7727,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
+    "mm72": 0.2,
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -577,7 +494,58 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 16:10:00",
+    "ultima": "2026-12-18 01:20:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086285",
+    "nome": "Base Aérea Cnel. DEM José María Argaña",
+    "depto": "Itapúa",
+    "cidade": "Capitán Meza",
+    "lat": -26.83408,
+    "lon": -55.33176,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 01:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086216",
+    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
+    "depto": "Central",
+    "cidade": "San Lorenzo",
+    "lat": -25.33619,
+    "lon": -57.51761,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 01:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086297",
+    "nome": "Costanera Encarnación",
+    "depto": "Itapúa",
+    "cidade": "Encarnación",
+    "lat": -27.34065,
+    "lon": -55.86971,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 01:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -594,7 +562,41 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-17 16:20:00",
+    "ultima": "2026-12-18 01:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086234",
+    "nome": "Aeropuerto Cap. Walter Gwynn",
+    "depto": "Caaguazú",
+    "cidade": "Coronel Oviedo",
+    "lat": -25.51539,
+    "lon": -56.40836,
+    "dias": [
+     0,
+     0.1,
+     0
+    ],
+    "mm24": 0.1,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 01:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086247",
+    "nome": "Facultad de Ingeniería Agronómica - UNE",
+    "depto": "Alto Paraná",
+    "cidade": "Minga Guazú",
+    "lat": -25.49537,
+    "lon": -54.7727,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 01:20:00",
     "transmissao": "actualizado"
    }
   ],
@@ -627,19 +629,26 @@
    [
     "2026-12-16",
     4496
+   ],
+   [
+    "2026-12-17",
+    2126
    ]
   ],
-  "parcial": null,
-  "refugios": 103,
+  "parcial": [
+   "2026-12-17",
+   2126
+  ],
+  "refugios": 152,
   "capacidade": 9479,
   "atual": {
-   "familias": 9389,
-   "pessoas": 46945,
-   "refugios": 103,
+   "familias": 10398,
+   "pessoas": 51990,
+   "refugios": 152,
    "sem_conteo": 6,
    "desde": "2026-12-11",
-   "ate": "2026-12-16",
-   "muni_familias": 9497
+   "ate": "2026-12-17",
+   "muni_familias": 10506
   },
   "por_refugio": [
    {
@@ -699,7 +708,7 @@
     "id": "REF-006",
     "nome": "Autocine",
     "familias": 200,
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -790,7 +799,7 @@
     "id": "REF-011",
     "nome": "Albergue San Jerónimo",
     "familias": 65,
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -869,8 +878,8 @@
    {
     "id": "REF-016",
     "nome": "Plaza 37",
-    "familias": 2,
-    "data": "2026-12-12",
+    "familias": 12,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 2,
     "zona": "SUR - Santa Ana",
@@ -974,9 +983,9 @@
    },
    {
     "id": "REF-023",
-    "nome": "Vy'a Renda",
-    "familias": 55,
-    "data": "2026-12-15",
+    "nome": "Vy'a Renda (24 y Caballero)",
+    "familias": 56,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 55,
     "zona": "SUR - San Cayetano",
@@ -1025,8 +1034,8 @@
    {
     "id": "REF-026",
     "nome": "CEBINFA - Urbana",
-    "familias": 15,
-    "data": "2026-12-15",
+    "familias": 45,
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -1045,7 +1054,7 @@
     "id": "REF-027",
     "nome": "Refugio Charlotte",
     "familias": 80,
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -1140,8 +1149,8 @@
    {
     "id": "REF-029",
     "nome": "Albergue MAPA - propiedad ANDE",
-    "familias": 68,
-    "data": "2026-12-16",
+    "familias": 69,
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -1535,8 +1544,8 @@
    {
     "id": "REF-056",
     "nome": "Sport Paraguay (cancha y vereda)",
-    "familias": 300,
-    "data": "2026-12-15",
+    "familias": 199,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 300,
     "zona": "",
@@ -1594,7 +1603,7 @@
     "id": "REF-065",
     "nome": "Gondra",
     "familias": 50,
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 50,
     "zona": "",
@@ -1607,7 +1616,7 @@
     "id": "REF-066",
     "nome": "Costado del Cabildo",
     "familias": 120,
-    "data": "2026-12-15",
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 120,
     "zona": "",
@@ -1759,8 +1768,8 @@
    {
     "id": "REF-080",
     "nome": "Seccional 23",
-    "familias": 24,
-    "data": "2026-12-16",
+    "familias": 26,
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -1778,8 +1787,8 @@
    {
     "id": "REF-081",
     "nome": "Ex Fabrica de Vidrio",
-    "familias": 7,
-    "data": "2026-12-16",
+    "familias": 11,
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -1874,8 +1883,8 @@
    {
     "id": "REF-087",
     "nome": "Don Nery (Arroyense)",
-    "familias": 65,
-    "data": "2026-12-15",
+    "familias": 25,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 65,
     "zona": "",
@@ -1926,8 +1935,8 @@
    {
     "id": "REF-091",
     "nome": "Sub estatica",
-    "familias": 12,
-    "data": "2026-12-12",
+    "familias": 38,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 12,
     "zona": "",
@@ -1938,16 +1947,16 @@
    },
    {
     "id": "REF-093",
-    "nome": "Delfin Chamorro",
-    "familias": 14,
-    "data": "2026-12-15",
+    "nome": "Costado de delfin Chamorro",
+    "familias": 22,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 14,
     "zona": "",
     "georref": "VERIFICADO O.M.",
-    "lat": -25.3167146,
-    "lon": -57.6424099,
-    "coord": "portal"
+    "lat": null,
+    "lon": null,
+    "coord": ""
    },
    {
     "id": "",
@@ -2049,8 +2058,8 @@
    {
     "id": "",
     "nome": "Patricio Escobar",
-    "familias": 22,
-    "data": "2026-12-15",
+    "familias": 27,
+    "data": "2026-12-17",
     "contatos": [],
     "capacidade": 22,
     "zona": "",
@@ -2082,7 +2091,7 @@
     "id": "",
     "nome": "Plaza La ANDE",
     "familias": 18,
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "contatos": [
      {
       "rot": "Mun.",
@@ -2343,11 +2352,648 @@
     "lat": null,
     "lon": null,
     "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectas entre Mexico y Caballero",
+    "familias": 40,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Coronel Escurra (Villa Belén)",
+    "familias": 55,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y Tacuari",
+    "familias": 65,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "18 Proyectadas entre Mexico y Yegros",
+    "familias": 49,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Albergue 27 - 29 EEUU - Maracaná",
+    "familias": 33,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Villa Bartolo",
+    "familias": 34,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "28 y 29 EEUU",
+    "familias": 24,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Peru y Morelos",
+    "familias": 26,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Paraguari y Antequera",
+    "familias": 24,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "23 Proyectadas entre Marieta y Guillermo Ocampos",
+    "familias": 28,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Brasil y Rojas Silva",
+    "familias": 21,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "José Marti (20 y Miranda)",
+    "familias": 37,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "7 proyectada y Nuestra Señora de la Asunción",
+    "familias": 25,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "club independiente",
+    "familias": 13,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 27 y 28 Proyectadas",
+    "familias": 23,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Pa'i Perez y Rojas Silva",
+    "familias": 34,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y Caballero",
+    "familias": 22,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y Yegros",
+    "familias": 30,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas e Independiencia Nacional",
+    "familias": 31,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 23 y 24 Proyectadas",
+    "familias": 20,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 19 y 18 Proyectadas",
+    "familias": 17,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 24 y 25 Proyectadas",
+    "familias": 17,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre Miranda y Mayor Fleitas",
+    "familias": 20,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 12 y 13 Proyectadas",
+    "familias": 28,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Chile y Antequera",
+    "familias": 15,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 9 y 10 Proyectadas",
+    "familias": 22,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU y Parapiti",
+    "familias": 10,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 17 y 18 Proyectadas",
+    "familias": 18,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU y 16 Proyectadas",
+    "familias": 16,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 22 y 23 Proyectadas",
+    "familias": 13,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "9 Proyectadas entre Tacuari y Antequera",
+    "familias": 22,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU y 24 Proyectadas / Brasil y 21 Proyectadas",
+    "familias": 14,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas entre Marieta y Mayor Fleitas",
+    "familias": 17,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y EEUU",
+    "familias": 15,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 10 y 11 Proyectadas",
+    "familias": 8,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y Brasil",
+    "familias": 18,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 14 y 15 Proyectadas",
+    "familias": 7,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 15 y 16 Proyectadas",
+    "familias": 11,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Felix Bogado y Marieta Carnevale",
+    "familias": 11,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Santa Rosa - Albergue 11",
+    "familias": 6,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 11 y 12 Proyectadas",
+    "familias": 16,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Entre Paraguay y Mexico",
+    "familias": 5,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "21 Proyectadas y Chile",
+    "familias": 12,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 21 y 22 Proyectadas",
+    "familias": 16,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU de 21 a 26 Proyectadas",
+    "familias": 5,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "EEUU entre 16 y 17 Proyectadas",
+    "familias": 10,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Morelos y 19 Proyectadas",
+    "familias": 5,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Morelos y 22 Proyectadas",
+    "familias": 5,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
+   },
+   {
+    "id": "",
+    "nome": "Ita Pyta Punta",
+    "familias": 50,
+    "data": "2026-12-17",
+    "contatos": [],
+    "capacidade": null,
+    "zona": "",
+    "georref": "",
+    "lat": null,
+    "lon": null,
+    "coord": ""
    }
   ],
   "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano",
-  "dado_de": "2026-12-17T13:32:17-03:00",
-  "ok": true
+  "dado_de": "2026-12-17T18:02:16-03:00",
+  "ok": false
  },
  "serie": [
   [
@@ -2595,7 +3241,7 @@
    7.5
   ]
  ],
- "serie_dado_de": "2026-12-17T13:32:17-03:00",
+ "serie_dado_de": "2026-12-17T22:32:15-03:00",
  "conferencia": {
   "municipal": 7.5,
   "data": "2026-12-17",
@@ -2617,18 +3263,18 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-17T13:32:17-03:00",
+  "dado_de": "2026-12-17T22:32:15-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
  },
  "normal": {
-  "p10": 1.15,
+  "p10": 1.1,
   "p90": 5.28,
   "media": 2.81,
-  "dia": "17/12",
+  "dia": "18/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-17T13:32:17-03:00"
+  "dado_de": "2026-12-17T22:32:15-03:00"
  },
  "portos": [
   {
@@ -2723,8 +3369,8 @@
    "normal": {
     "p10": 0.63,
     "p90": 2.92,
-    "media": 1.75,
-    "dia": "17/12"
+    "media": 1.76,
+    "dia": "18/12"
    }
   },
   {
@@ -2757,10 +3403,10 @@
    },
    "rio": "Río Paraguay",
    "normal": {
-    "p10": 1.43,
+    "p10": 1.42,
     "p90": 5.28,
-    "media": 2.97,
-    "dia": "17/12"
+    "media": 2.96,
+    "dia": "18/12"
    }
   },
   {
@@ -2823,10 +3469,10 @@
    },
    "rio": "Río Paraguay",
    "normal": {
-    "p10": 1.15,
+    "p10": 1.1,
     "p90": 5.28,
     "media": 2.81,
-    "dia": "17/12"
+    "dia": "18/12"
    }
   },
   {
@@ -2874,10 +3520,10 @@
    },
    "rio": "Río Paraguay",
    "normal": {
-    "p10": 1.95,
-    "p90": 7.19,
-    "media": 3.87,
-    "dia": "17/12"
+    "p10": 1.91,
+    "p90": 7.16,
+    "media": 3.88,
+    "dia": "18/12"
    }
   },
   {
@@ -3121,31 +3767,31 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-17T13:32:17-03:00",
+ "portos_dado_de": "2026-12-17T22:32:15-03:00",
  "normais_portos": {
   "Asunción": {
-   "p10": 1.15,
+   "p10": 1.1,
    "p90": 5.28,
    "media": 2.81,
-   "dia": "17/12"
+   "dia": "18/12"
   },
   "Alberdi": {
-   "p10": 1.95,
-   "p90": 7.19,
-   "media": 3.87,
-   "dia": "17/12"
+   "p10": 1.91,
+   "p90": 7.16,
+   "media": 3.88,
+   "dia": "18/12"
   },
   "Bahía Negra": {
    "p10": 0.63,
    "p90": 2.92,
-   "media": 1.75,
-   "dia": "17/12"
+   "media": 1.76,
+   "dia": "18/12"
   },
   "Concepción": {
-   "p10": 1.43,
+   "p10": 1.42,
    "p90": 5.28,
-   "media": 2.97,
-   "dia": "17/12"
+   "media": 2.96,
+   "dia": "18/12"
   }
  },
  "fonte_portos": "DMH-DINAC, tabla diaria de estaciones convencionales (datos de la Armada, la ANNP, el MADES, el MOPC y la DMH)",
@@ -3163,1298 +3809,102 @@
   "via": "alerta CAP de la DMH",
   "numero": "",
   "titulo": "Sistemas de tormentas",
-  "evento": "Lluvia, granizo y tormentas electricas",
-  "detalhe": "Lluvias: Acumulados de entre 60 y 100 mm y puntualmente superiores. Vientos: rafagas en torno a los 90 km/h y puntualmente superiores. Tormentas electricas: con alta frecuencia sobre el area. Granizos: Ocasional caida en forma puntual.",
-  "severidade": "Severa",
+  "evento": "Lluvia, granizo y tormentas electricas tormenta eléctrica",
+  "detalhe": "Lluvias: Acumulados de entre 80 y 150 mm y puntualmente superiores. Vientos: ráfagas en torno a los 100 km/h y puntualmente superiores. Tormentas electricas: con alta frecuencia sobre el area. Granizos: Ocasional caida en forma puntual.",
+  "severidade": "Extrema",
   "zona": "",
   "departamentos": "",
-  "emitido": "2026-12-13T09:42:08-03:00",
-  "vigente_hasta": "2026-12-16T03:00:00-03:00",
+  "emitido": "2026-12-17T17:09:38-03:00",
+  "vigente_hasta": "2026-12-19T22:00:00-03:00",
   "validade_regra": "Fin indicado por la DMH en la alerta CAP",
-  "link": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-13-12-42-08.xml",
+  "link": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-17-20-09-38.xml",
   "areas": {
    "type": "FeatureCollection",
    "features": [
     {
      "type": "Feature",
      "properties": {
-      "area": "Mapa 1 - Naranja"
+      "area": "Mapa 1 - Rojo"
      },
      "geometry": {
       "type": "Polygon",
       "coordinates": [
        [
         [
-         -54.2597,
-         -24.3463
+         -54.6208,
+         -25.9378
         ],
         [
-         -54.2788,
-         -24.2937
+         -54.613,
+         -25.8937
         ],
         [
-         -54.328,
-         -24.2373
+         -54.7206,
+         -25.713
         ],
         [
-         -54.3461,
-         -24.1525
+         -55.0965,
+         -25.2
         ],
         [
-         -54.3352,
-         -24.1144
+         -55.3641,
+         -24.9112
         ],
         [
-         -54.2802,
-         -24.0673
+         -55.701,
+         -24.6111
         ],
         [
-         -54.2906,
-         -24.0263
+         -56.0277,
+         -24.3683
         ],
         [
-         -54.316,
-         -24.0041
+         -56.5533,
+         -24.0373
         ],
         [
-         -54.3516,
-         -24.0078
+         -57.1479,
+         -23.7187
         ],
         [
-         -54.3836,
-         -23.9868
+         -57.4596,
+         -23.591
         ],
         [
-         -54.4399,
-         -23.9044
+         -57.8391,
+         -23.494
         ],
         [
-         -54.4872,
-         -23.9037
+         -58.3884,
+         -23.3957
         ],
         [
-         -54.493,
-         -23.8852
+         -58.7339,
+         -23.3568
         ],
         [
-         -54.5389,
-         -23.8692
+         -59.0346,
+         -23.3602
         ],
         [
-         -54.5686,
-         -23.8745
+         -59.57,
+         -23.4598
         ],
         [
-         -54.5645,
-         -23.8543
+         -59.9468,
+         -23.5636
         ],
         [
-         -54.5842,
-         -23.8371
+         -60.4407,
+         -23.7515
         ],
         [
-         -54.6097,
-         -23.8514
+         -60.6928,
+         -23.903
         ],
         [
-         -54.6695,
-         -23.8126
-        ],
-        [
-         -54.7052,
-         -23.8647
-        ],
-        [
-         -54.7592,
-         -23.8568
-        ],
-        [
-         -54.8144,
-         -23.8905
-        ],
-        [
-         -54.8364,
-         -23.884
-        ],
-        [
-         -54.85,
-         -23.9083
-        ],
-        [
-         -54.891,
-         -23.9003
-        ],
-        [
-         -54.927,
-         -23.9249
-        ],
-        [
-         -54.9254,
-         -23.9603
-        ],
-        [
-         -54.9412,
-         -23.9686
-        ],
-        [
-         -54.9987,
-         -23.9576
-        ],
-        [
-         -55.0624,
-         -23.9933
-        ],
-        [
-         -55.1072,
-         -23.9619
-        ],
-        [
-         -55.1382,
-         -23.987
-        ],
-        [
-         -55.1984,
-         -23.9867
-        ],
-        [
-         -55.229,
-         -24.014
-        ],
-        [
-         -55.3042,
-         -23.965
-        ],
-        [
-         -55.3455,
-         -23.9946
-        ],
-        [
-         -55.3784,
-         -23.9706
-        ],
-        [
-         -55.4029,
-         -23.9742
-        ],
-        [
-         -55.4328,
-         -23.9407
-        ],
-        [
-         -55.4279,
-         -23.9263
-        ],
-        [
-         -55.4464,
-         -23.9168
-        ],
-        [
-         -55.4416,
-         -23.8292
-        ],
-        [
-         -55.4539,
-         -23.8192
-        ],
-        [
-         -55.4302,
-         -23.7901
-        ],
-        [
-         -55.4472,
-         -23.7602
-        ],
-        [
-         -55.4363,
-         -23.7168
-        ],
-        [
-         -55.4635,
-         -23.712
-        ],
-        [
-         -55.4841,
-         -23.6402
-        ],
-        [
-         -55.54,
-         -23.6251
-        ],
-        [
-         -55.5266,
-         -23.5673
-        ],
-        [
-         -55.5622,
-         -23.4762
-        ],
-        [
-         -55.5451,
-         -23.4772
-        ],
-        [
-         -55.5448,
-         -23.4493
-        ],
-        [
-         -55.5045,
-         -23.3785
-        ],
-        [
-         -55.556,
-         -23.3163
-        ],
-        [
-         -55.5532,
-         -23.2795
-        ],
-        [
-         -55.5227,
-         -23.2597
-        ],
-        [
-         -55.5462,
-         -23.2201
-        ],
-        [
-         -55.5233,
-         -23.1978
-        ],
-        [
-         -55.5431,
-         -23.1808
-        ],
-        [
-         -55.5419,
-         -23.1561
-        ],
-        [
-         -55.5735,
-         -23.1433
-        ],
-        [
-         -55.5968,
-         -23.1526
-        ],
-        [
-         -55.5998,
-         -23.1042
-        ],
-        [
-         -55.617,
-         -23.0817
-        ],
-        [
-         -55.6112,
-         -23.0477
-        ],
-        [
-         -55.6394,
-         -23.0259
-        ],
-        [
-         -55.622,
-         -22.9845
-        ],
-        [
-         -55.6476,
-         -22.9499
-        ],
-        [
-         -55.6659,
-         -22.8525
-        ],
-        [
-         -55.6523,
-         -22.7923
-        ],
-        [
-         -55.6181,
-         -22.7675
-        ],
-        [
-         -55.6144,
-         -22.6551
-        ],
-        [
-         -55.6313,
-         -22.6206
-        ],
-        [
-         -55.7236,
-         -22.5518
-        ],
-        [
-         -55.7529,
-         -22.4748
-        ],
-        [
-         -55.7339,
-         -22.4415
-        ],
-        [
-         -55.7467,
-         -22.3841
-        ],
-        [
-         -55.7911,
-         -22.3885
-        ],
-        [
-         -55.8533,
-         -22.2803
-        ],
-        [
-         -55.9285,
-         -22.2784
-        ],
-        [
-         -55.9495,
-         -22.2931
-        ],
-        [
-         -55.9834,
-         -22.2787
-        ],
-        [
-         -56.0101,
-         -22.2946
-        ],
-        [
-         -56.1177,
-         -22.2704
-        ],
-        [
-         -56.1657,
-         -22.2884
-        ],
-        [
-         -56.1936,
-         -22.2712
-        ],
-        [
-         -56.21,
-         -22.278
-        ],
-        [
-         -56.2382,
-         -22.2365
-        ],
-        [
-         -56.3169,
-         -22.2182
-        ],
-        [
-         -56.3647,
-         -22.1696
-        ],
-        [
-         -56.3939,
-         -22.0745
-        ],
-        [
-         -56.5076,
-         -22.0962
-        ],
-        [
-         -56.5254,
-         -22.1209
-        ],
-        [
-         -56.5196,
-         -22.1408
-        ],
-        [
-         -56.5571,
-         -22.1691
-        ],
-        [
-         -56.5567,
-         -22.1965
-        ],
-        [
-         -56.6424,
-         -22.2444
-        ],
-        [
-         -56.6368,
-         -22.2633
-        ],
-        [
-         -56.6795,
-         -22.2463
-        ],
-        [
-         -56.6829,
-         -22.2215
-        ],
-        [
-         -56.7035,
-         -22.217
-        ],
-        [
-         -56.6953,
-         -22.2309
-        ],
-        [
-         -56.7205,
-         -22.2649
-        ],
-        [
-         -56.7471,
-         -22.2358
-        ],
-        [
-         -56.7767,
-         -22.2605
-        ],
-        [
-         -56.7933,
-         -22.2424
-        ],
-        [
-         -56.8028,
-         -22.2835
-        ],
-        [
-         -56.8412,
-         -22.3014
-        ],
-        [
-         -56.8802,
-         -22.2775
-        ],
-        [
-         -56.8833,
-         -22.2475
-        ],
-        [
-         -56.9056,
-         -22.2664
-        ],
-        [
-         -56.9265,
-         -22.2498
-        ],
-        [
-         -56.9475,
-         -22.2558
-        ],
-        [
-         -56.9588,
-         -22.2379
-        ],
-        [
-         -56.9869,
-         -22.2425
-        ],
-        [
-         -56.9964,
-         -22.2224
-        ],
-        [
-         -57.044,
-         -22.2427
-        ],
-        [
-         -57.0597,
-         -22.2295
-        ],
-        [
-         -57.0826,
-         -22.2511
-        ],
-        [
-         -57.1123,
-         -22.2412
-        ],
-        [
-         -57.1101,
-         -22.2254
-        ],
-        [
-         -57.1839,
-         -22.2364
-        ],
-        [
-         -57.2014,
-         -22.2109
-        ],
-        [
-         -57.2378,
-         -22.2513
-        ],
-        [
-         -57.2914,
-         -22.2186
-        ],
-        [
-         -57.3203,
-         -22.2459
-        ],
-        [
-         -57.3352,
-         -22.2291
-        ],
-        [
-         -57.3743,
-         -22.2322
-        ],
-        [
-         -57.3776,
-         -22.2127
-        ],
-        [
-         -57.407,
-         -22.1977
-        ],
-        [
-         -57.4887,
-         -22.1913
-        ],
-        [
-         -57.5216,
-         -22.1683
-        ],
-        [
-         -57.5403,
-         -22.1811
-        ],
-        [
-         -57.5802,
-         -22.1753
-        ],
-        [
-         -57.5843,
-         -22.1405
-        ],
-        [
-         -57.6123,
-         -22.1245
-        ],
-        [
-         -57.6115,
-         -22.0945
-        ],
-        [
-         -57.6527,
-         -22.1071
-        ],
-        [
-         -57.7073,
-         -22.0908
-        ],
-        [
-         -57.7172,
-         -22.1135
-        ],
-        [
-         -57.7382,
-         -22.1028
-        ],
-        [
-         -57.7394,
-         -22.1345
-        ],
-        [
-         -57.7792,
-         -22.125
-        ],
-        [
-         -57.804,
-         -22.1511
-        ],
-        [
-         -57.8281,
-         -22.1202
-        ],
-        [
-         -57.8633,
-         -22.1374
-        ],
-        [
-         -57.93,
-         -22.1205
-        ],
-        [
-         -57.922,
-         -22.1078
-        ],
-        [
-         -57.9416,
-         -22.0831
-        ],
-        [
-         -57.993,
-         -22.0869
-        ],
-        [
-         -57.984,
-         -22.0653
-        ],
-        [
-         -58.009,
-         -22.0378
-        ],
-        [
-         -57.9661,
-         -22.0051
-        ],
-        [
-         -57.9366,
-         -21.9248
-        ],
-        [
-         -57.9492,
-         -21.902
-        ],
-        [
-         -57.9136,
-         -21.884
-        ],
-        [
-         -57.9657,
-         -21.8517
-        ],
-        [
-         -57.9333,
-         -21.8271
-        ],
-        [
-         -57.9089,
-         -21.7735
-        ],
-        [
-         -57.9469,
-         -21.7425
-        ],
-        [
-         -57.8836,
-         -21.6893
-        ],
-        [
-         -57.9333,
-         -21.6535
-        ],
-        [
-         -57.9416,
-         -21.6196
-        ],
-        [
-         -57.915,
-         -21.5887
-        ],
-        [
-         -57.9596,
-         -21.562
-        ],
-        [
-         -57.968,
-         -21.5255
-        ],
-        [
-         -57.9265,
-         -21.4695
-        ],
-        [
-         -57.909,
-         -21.4044
-        ],
-        [
-         -57.8543,
-         -21.3352
-        ],
-        [
-         -57.8553,
-         -21.3163
-        ],
-        [
-         -57.8979,
-         -21.3055
-        ],
-        [
-         -57.9216,
-         -21.2806
-        ],
-        [
-         -57.8535,
-         -21.2272
-        ],
-        [
-         -57.8642,
-         -21.1378
-        ],
-        [
-         -57.8463,
-         -21.0963
-        ],
-        [
-         -57.8686,
-         -21.0467
-        ],
-        [
-         -57.8175,
-         -20.9809
-        ],
-        [
-         -57.8189,
-         -20.9418
-        ],
-        [
-         -57.8648,
-         -20.948
-        ],
-        [
-         -57.8882,
-         -20.9073
-        ],
-        [
-         -57.9274,
-         -20.9016
-        ],
-        [
-         -57.8547,
-         -20.8351
-        ],
-        [
-         -57.8971,
-         -20.7893
-        ],
-        [
-         -57.9617,
-         -20.7929
-        ],
-        [
-         -57.9358,
-         -20.7472
-        ],
-        [
-         -57.8671,
-         -20.7492
-        ],
-        [
-         -57.87,
-         -20.726
-        ],
-        [
-         -57.9217,
-         -20.6646
-        ],
-        [
-         -57.9556,
-         -20.7041
-        ],
-        [
-         -57.9867,
-         -20.7021
-        ],
-        [
-         -57.9701,
-         -20.6447
-        ],
-        [
-         -58.0122,
-         -20.6144
-        ],
-        [
-         -57.9952,
-         -20.5635
-        ],
-        [
-         -58.0194,
-         -20.5154
-        ],
-        [
-         -57.999,
-         -20.4358
-        ],
-        [
-         -58.0217,
-         -20.4024
-        ],
-        [
-         -58.0711,
-         -20.3891
-        ],
-        [
-         -58.0869,
-         -20.3666
-        ],
-        [
-         -58.1029,
-         -20.321
-        ],
-        [
-         -58.0934,
-         -20.2575
-        ],
-        [
-         -58.1175,
-         -20.249
-        ],
-        [
-         -58.1444,
-         -20.272
-        ],
-        [
-         -58.1613,
-         -20.2603
-        ],
-        [
-         -58.1651,
-         -20.2299
-        ],
-        [
-         -58.1219,
-         -20.1923
-        ],
-        [
-         -58.1681,
-         -20.1729
-        ],
-        [
-         -58.1382,
-         -20.1521
-        ],
-        [
-         -58.1388,
-         -20.1201
-        ],
-        [
-         -58.1639,
-         -20.077
-        ],
-        [
-         -58.1579,
-         -20.0433
-        ],
-        [
-         -58.1763,
-         -20.0292
-        ],
-        [
-         -58.1865,
-         -19.9704
-        ],
-        [
-         -58.2143,
-         -19.9534
-        ],
-        [
-         -58.1966,
-         -19.9262
-        ],
-        [
-         -58.2021,
-         -19.8634
-        ],
-        [
-         -58.1766,
-         -19.8394
-        ],
-        [
-         -58.7139,
-         -20.0041
-        ],
-        [
-         -59.0244,
-         -20.0651
-        ],
-        [
-         -59.239,
-         -20.0777
-        ],
-        [
-         -59.9444,
-         -20.0625
-        ],
-        [
-         -60.4755,
-         -20.0336
-        ],
-        [
-         -60.8891,
-         -19.9763
-        ],
-        [
-         -61.3404,
-         -19.8731
-        ],
-        [
-         -61.7762,
-         -19.7339
-        ],
-        [
-         -61.9225,
-         -20.0892
-        ],
-        [
-         -62.2663,
-         -20.5632
-        ],
-        [
-         -62.2609,
-         -21.0586
-        ],
-        [
-         -62.6401,
-         -22.2364
-        ],
-        [
-         -62.6294,
-         -22.2662
-        ],
-        [
-         -62.6402,
-         -22.2997
-        ],
-        [
-         -62.6214,
-         -22.2913
-        ],
-        [
-         -62.5624,
-         -22.3244
-        ],
-        [
-         -62.5401,
-         -22.3739
-        ],
-        [
-         -62.4744,
-         -22.3759
-        ],
-        [
-         -62.4612,
-         -22.4129
-        ],
-        [
-         -62.4185,
-         -22.4238
-        ],
-        [
-         -62.4055,
-         -22.4497
-        ],
-        [
-         -62.394,
-         -22.4409
-        ],
-        [
-         -62.4,
-         -22.4535
-        ],
-        [
-         -62.378,
-         -22.4799
-        ],
-        [
-         -62.3513,
-         -22.4513
-        ],
-        [
-         -62.3387,
-         -22.481
-        ],
-        [
-         -62.2869,
-         -22.4776
-        ],
-        [
-         -62.2964,
-         -22.5191
-        ],
-        [
-         -62.2659,
-         -22.5141
-        ],
-        [
-         -62.2236,
-         -22.5492
-        ],
-        [
-         -62.2493,
-         -22.5761
-        ],
-        [
-         -62.2408,
-         -22.5925
-        ],
-        [
-         -62.2619,
-         -22.6023
-        ],
-        [
-         -62.2345,
-         -22.6124
-        ],
-        [
-         -62.236,
-         -22.6468
-        ],
-        [
-         -62.2028,
-         -22.6506
-        ],
-        [
-         -62.218,
-         -22.6563
-        ],
-        [
-         -62.1982,
-         -22.6668
-        ],
-        [
-         -62.2072,
-         -22.7041
-        ],
-        [
-         -62.1913,
-         -22.7187
-        ],
-        [
-         -62.1739,
-         -22.7107
-        ],
-        [
-         -62.1481,
-         -22.7472
-        ],
-        [
-         -62.1669,
-         -22.7459
-        ],
-        [
-         -62.1571,
-         -22.7603
-        ],
-        [
-         -62.132,
-         -22.7595
-        ],
-        [
-         -62.1354,
-         -22.7913
-        ],
-        [
-         -62.1127,
-         -22.7954
-        ],
-        [
-         -62.1067,
-         -22.8213
-        ],
-        [
-         -62.0829,
-         -22.8133
-        ],
-        [
-         -62.0713,
-         -22.8531
-        ],
-        [
-         -62.059,
-         -22.8394
-        ],
-        [
-         -62.0602,
-         -22.8596
-        ],
-        [
-         -62.0367,
-         -22.8772
-        ],
-        [
-         -62.0374,
-         -22.914
-        ],
-        [
-         -62.0218,
-         -22.9057
-        ],
-        [
-         -62.0297,
-         -22.9267
-        ],
-        [
-         -61.9997,
-         -22.9287
-        ],
-        [
-         -62.0079,
-         -22.9938
-        ],
-        [
-         -61.9866,
-         -23.0161
-        ],
-        [
-         -61.9264,
-         -23.068
-        ],
-        [
-         -61.8563,
-         -23.0888
-        ],
-        [
-         -61.8166,
-         -23.1254
-        ],
-        [
-         -61.813,
-         -23.1502
-        ],
-        [
-         -61.7663,
-         -23.1589
-        ],
-        [
-         -61.7444,
-         -23.1872
-        ],
-        [
-         -61.7348,
-         -23.2404
-        ],
-        [
-         -61.7105,
-         -23.2424
-        ],
-        [
-         -61.6711,
-         -23.2851
-        ],
-        [
-         -61.605,
-         -23.2866
-        ],
-        [
-         -61.5644,
-         -23.3108
-        ],
-        [
-         -61.5512,
-         -23.3455
-        ],
-        [
-         -61.51,
-         -23.3479
-        ],
-        [
-         -61.5251,
-         -23.3703
-        ],
-        [
-         -61.4935,
-         -23.4215
-        ],
-        [
-         -61.4456,
-         -23.4211
-        ],
-        [
-         -61.3914,
-         -23.4574
-        ],
-        [
-         -61.3531,
-         -23.4472
-        ],
-        [
-         -61.3454,
-         -23.4683
-        ],
-        [
-         -61.3172,
-         -23.471
-        ],
-        [
-         -61.2944,
-         -23.4947
-        ],
-        [
-         -61.2831,
-         -23.4874
-        ],
-        [
-         -61.2783,
-         -23.517
-        ],
-        [
-         -61.242,
-         -23.5458
-        ],
-        [
-         -61.2111,
-         -23.5537
-        ],
-        [
-         -61.1833,
-         -23.539
-        ],
-        [
-         -61.1508,
-         -23.5807
-        ],
-        [
-         -61.1216,
-         -23.5857
-        ],
-        [
-         -61.0877,
-         -23.6139
-        ],
-        [
-         -61.1006,
-         -23.6573
-        ],
-        [
-         -61.0812,
-         -23.6714
-        ],
-        [
-         -61.0825,
-         -23.6896
-        ],
-        [
-         -61.0139,
-         -23.7606
-        ],
-        [
-         -61.0205,
-         -23.7716
-        ],
-        [
-         -60.992,
-         -23.8086
-        ],
-        [
-         -60.9594,
-         -23.8197
-        ],
-        [
-         -60.9346,
-         -23.8089
-        ],
-        [
-         -60.8484,
-         -23.8706
-        ],
-        [
-         -60.7931,
-         -23.8626
-        ],
-        [
-         -60.8045,
-         -23.8854
-        ],
-        [
-         -60.7891,
-         -23.8682
-        ],
-        [
-         -60.7415,
-         -23.8736
+         -60.6775,
+         -23.8957
         ],
         [
          -60.6279,
@@ -4481,8 +3931,8 @@
          -24.0336
         ],
         [
-         -60.2614,
-         -24.0493
+         -60.3059,
+         -24.0446
         ],
         [
          -60.153,
@@ -4493,8 +3943,8 @@
          -24.009
         ],
         [
-         -60.0074,
-         -24.0277
+         -60.037,
+         -24.0151
         ],
         [
          -59.4752,
@@ -5149,16 +4599,12 @@
          -26.6564
         ],
         [
-         -54.8227,
-         -26.6739
+         -54.8127,
+         -26.6693
         ],
         [
-         -54.7883,
-         -26.6334
-        ],
-        [
-         -54.7854,
-         -26.587
+         -54.7838,
+         -26.6143
         ],
         [
          -54.8079,
@@ -5209,92 +4655,8 @@
          -25.9774
         ],
         [
-         -54.6225,
-         -25.9155
-        ],
-        [
-         -54.5874,
-         -25.8347
-        ],
-        [
-         -54.6289,
-         -25.7712
-        ],
-        [
-         -54.6576,
-         -25.6851
-        ],
-        [
-         -54.6447,
-         -25.661
-        ],
-        [
-         -54.5813,
-         -25.6613
-        ],
-        [
-         -54.5969,
-         -25.6231
-        ],
-        [
-         -54.5969,
-         -25.4915
-        ],
-        [
-         -54.6192,
-         -25.4529
-        ],
-        [
-         -54.5845,
-         -25.3973
-        ],
-        [
-         -54.5116,
-         -25.3284
-        ],
-        [
-         -54.4873,
-         -25.2916
-        ],
-        [
-         -54.4695,
-         -25.2143
-        ],
-        [
-         -54.417,
-         -25.161
-        ],
-        [
-         -54.4175,
-         -25.1366
-        ],
-        [
-         -54.458,
-         -25.08
-        ],
-        [
-         -54.4399,
-         -24.9669
-        ],
-        [
-         -54.393,
-         -24.7874
-        ],
-        [
-         -54.33,
-         -24.688
-        ],
-        [
-         -54.3165,
-         -24.6125
-        ],
-        [
-         -54.335,
-         -24.4992
-        ],
-        [
-         -54.2597,
-         -24.3463
+         -54.6208,
+         -25.9378
         ]
        ]
       ]
@@ -5312,7 +4674,9 @@
   "nivel": 5.5,
   "texto": "El río Paraguay en Asunción pasó 5,50 m el 08/12/2026"
  },
- "falhas": [],
- "falhas_seguidas_max": 0,
+ "falhas": [
+  "refugios_ocupacao"
+ ],
+ "falhas_seguidas_max": 9,
  "aviso_fonte": null
 }

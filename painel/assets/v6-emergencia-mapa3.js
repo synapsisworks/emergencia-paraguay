@@ -69,7 +69,8 @@ async function iniciar() {
   /* ---- camadas (Davy, 15/12/2026): a pessoa liga o que quer ver; legenda, seletor de chuva e enquadramento seguem.
      Estado na URL (?capas=lluvia,rios): compartilha e sobrevive ao F5. MODO "uno" = uma camada por vez; "varios" = combinar. */
   const GRUPOS = { lluvia: ["chu-t"], rios: ["porto", "porto-asu"], refugios: ["ref-c", "ref-p", "hosp"],
-    familias: ["dep-f", "dep-g", "dep-sd", "dep-sd-t", "dep-t", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"], satelite: ["sat-f", "sat-l", "sat-t"] };
+    familias: ["fam-t", "fam-ta", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"], satelite: ["sat-f", "sat-l", "sat-t"] };
+  let verAsu = () => {}; // total de Asunción na legenda (camada Familias, zoom da cidade); montado no load
   const NOMES = Object.keys(GRUPOS), qs = new URLSearchParams(location.search), mainEl = document.querySelector("main.em");
   const MODO = qs.get("modo") || (mainEl && mainEl.dataset.modoCapas) || "varios"; // A1 (Davy, 15/12/2026): chips que se combinam
   const PADRAO = ((mainEl && mainEl.dataset.capas) || "rios,familias").split(","); // B1 (Davy, 15/12/2026): abre no rio e nas famílias de Asunción
@@ -194,14 +195,13 @@ async function iniciar() {
   const mola = t => 1 - (1 + 9 * t) * Math.exp(-9 * t);
   function camadas(enquadrar) {
     NOMES.forEach(k => GRUPOS[k].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ATIVAS.has(k) ? "visible" : "none"); }));
-    if (mapa.getLayer("asu-t")) mapa.setLayoutProperty("asu-t", "visibility", ATIVAS.has("rios") || ATIVAS.has("familias") ? "visible" : "none");
     // pronóstico ligado: um departamento nunca tem duas cores (a das famílias sai enquanto ele estiver ligado)
     const ePrev = ATIVAS.has("lluvia") && JAN === "prev" && prevVale();
     ["prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ePrev ? "visible" : "none"); });
     if (ATIVAS.has("satelite")) { satCarregar(); ["chu-t", "prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); }); }
-    if (ePrev) ["chu-t", "dep-f", "dep-g", "dep-sd", "dep-t", "dep-sd-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
+    if (ePrev) ["chu-t", "fam-t", "fam-ta"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
     document.querySelectorAll(".em-capas button").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
-    document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva") sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); });
+    document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva" && !sp.classList.contains("em-leg-asu")) sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); }); verAsu();
     legenda();
     const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna"); history.replaceState(history.state, "", u);
     if (!enquadrar || !ATIVAS.size) return;
@@ -247,11 +247,6 @@ async function iniciar() {
     mapa.addImage("porto", circulo(COR.noite, 6, 2), { pixelRatio: 2 });
     mapa.addImage("porto-alto", circulo(COR.dado, 6, 2), { pixelRatio: 2 });
     mapa.addImage("porto-sd", circulo("#8c8c8c", 5, 2, true), { pixelRatio: 2 }); // sem referência de normal: vazado e cinza
-    { // hachura cinza = sem dado (convenção dos mapas de jornal), nunca o branco que se lê como "normal"
-      const t = 8, c = document.createElement("canvas"); c.width = c.height = t; const g = c.getContext("2d");
-      g.strokeStyle = "rgba(120,120,120,.55)"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-1, t + 1); g.lineTo(t + 1, -1); g.stroke();
-      mapa.addImage("sem-dado", { width: t, height: t, data: g.getImageData(0, 0, t, t).data });
-    }
     mapa.addImage("ref", circulo(COR.noite, 5, 1.5), { pixelRatio: 2 });
     mapa.addImage("ref-ver", circulo(COR.noite, 4.5, 2, true), { pixelRatio: 2 });
     mapa.addImage("ref-g", circulo(COR.noite, 10, 2), { pixelRatio: 2 });
@@ -260,17 +255,44 @@ async function iniciar() {
     if (vigente) mapa.addSource("cap", { type: "geojson", data: M.cap });
     mapa.addSource("refugios", { type: "geojson", data: M.refugios, cluster: true, clusterRadius: 32, clusterMaxZoom: 15 });
     const antes = mapa.getLayer("roads_labels_minor") ? "roads_labels_minor" : undefined; // dado por baixo dos nomes de rua
-    // fora de Asunción: departamentos com famílias (SEN, 14/12/2026, via imprensa)
-    // S1 (Davy, 17/12/2026): com o dado da SEN, laranja = famílias pela crecida do rio; cinza = o número geral
-    // (inundação, tempestade e seca juntas); hachura = sem dado. Sem a SEN, volta o mapa da imprensa.
+    // fora de Asunción: famílias por departamento (SEN). M1 + A1 (Davy, 17/12/2026, rodada da camada Familias: "está
+    // destacando locais que não estão alagados ... quando dou zoom, o mapa muda ... tem que ter um padrão"): nenhum
+    // departamento é pintado, porque a SEN dá o número do departamento e não o lugar (o Central laranja cobria Luque e
+    // Itauguá). Fica o nome e o número, laranja para a cheia e cinza para inundação, tormenta e seca juntas, do país à
+    // cidade. Asunción é Distrito Capital, não é parte do Central: «Central (sin Asunción)» e «Asunción (capital)», com o
+    // número da SEN (a mesma conta dos outros). Sem a SEN, os números da imprensa, com «según la prensa».
     const GER = ["coalesce", ["get", "geral"], 0];
-    mapa.addLayer({ id: "dep-f", type: "fill", source: "deptos", filter: [">", ["get", "fam"], 0], maxzoom: 9.5,
-      paint: { "fill-color": COR.zona, "fill-opacity": M.sen ? 0.3 : ["interpolate", ["linear"], ["get", "fam"], 2500, 0.12, 3500, 0.22] } }, antes);
-    mapa.addLayer({ id: "dep-g", type: "fill", source: "deptos", filter: ["all", ["==", ["get", "fam"], 0], [">", GER, 0]], maxzoom: 9.5,
-      paint: { "fill-color": "#b9bdc7", "fill-opacity": 0.45 } }, antes);
-    mapa.addLayer({ id: "dep-sd", type: "fill", source: "deptos", filter: ["all", ["==", ["get", "fam"], 0], ["==", GER, 0]], maxzoom: 9.5,
-      paint: { "fill-pattern": "sem-dado", "fill-opacity": 0.6 } }, antes);
     mapa.addLayer({ id: "dep-l", type: "line", source: "deptos", maxzoom: 9.5, paint: { "line-color": "#8a8f9f", "line-width": 0.7, "line-dasharray": [2, 2] } }, antes);
+    const ZASU = 10.5; // a partir daqui a cidade enche a tela: o total de Asunción sai do mapa e vira o 1º item da legenda
+    const asuN = (M.sen && M.sen.asu_cheia) || M.asu.familias, porQue = M.sen ? " por la crecida" : " según la prensa";
+    const famPts = M.deptos_pt.features.filter(f => f.properties.nome !== "Asunción").map(f => {
+      const p = f.properties, v = p.fam || p.geral || 0, t = p.fam ? "cheia" : p.geral ? "geral" : "sd";
+      return { type: "Feature", geometry: f.geometry, properties: { nome: p.nome, fam: p.fam || 0, geral: p.geral || 0, pop: p.pop || 0, v, t,
+        pri: p.nome === "Central" ? 2 : t === "cheia" ? 1 : 0,
+        rot: (p.nome === "Central" ? "Central (sin Asunción)" : p.nome) + "\n" + (t === "cheia" ? mil(v) + " familias" + porQue : t === "geral" ? mil(v) + " familias" : "sin datos") } }; });
+    // Asunción: rótulo à esquerda da cidade (sobre o rio), para não tampar as zonas nem marcar um bairro
+    famPts.push({ type: "Feature", geometry: { type: "Point", coordinates: [-57.655, -25.285] },
+      properties: { nome: "Asunción", v: asuN, t: "cheia", pri: 3, rot: "Asunción (capital)\n" + mil(asuN) + " familias" + (M.sen && M.sen.asu_cheia ? " por la crecida" : " desplazadas") } });
+    mapa.addSource("fam_pt", { type: "geojson", data: { type: "FeatureCollection", features: famPts } });
+    const FT = ["get", "t"];
+    mapa.addLayer({ id: "fam-t", type: "symbol", source: "fam_pt", filter: ["!=", ["get", "nome"], "Asunción"],
+      layout: { ...ROT, "text-field": ["get", "rot"], "text-size": ["match", FT, "cheia", 12, 11],
+        "text-variable-anchor": ["center", "top", "bottom", "left", "right"], "text-radial-offset": 0.6, "text-justify": "auto",
+        "symbol-sort-key": ["-", 0, ["+", ["*", 100000, ["get", "pri"]], ["get", "v"]]] },
+      paint: { ...HALO, "text-color": ["match", FT, "cheia", COR.prensa, "sd", "#6b6b6b", "#4a4f5a"] } });
+    mapa.addLayer({ id: "fam-ta", type: "symbol", source: "fam_pt", filter: ["==", ["get", "nome"], "Asunción"], maxzoom: ZASU,
+      layout: { ...ROT, "text-field": ["get", "rot"], "text-size": 12, "text-variable-anchor": ["right", "bottom", "top", "left"], "text-justify": "auto",
+        "text-radial-offset": 0.3 }, paint: { ...HALO, "text-color": COR.prensa } });
+    {
+      // no zoom da cidade, um rótulo de 8.830 cairia dentro de uma zona e se leria como o número dela (crítica de 17/12)
+      const leg = document.getElementById("em-legenda");
+      if (leg) { const sel = document.createElement("span"); sel.className = "em-leg-asu"; sel.dataset.cam = "familias"; sel.hidden = true;
+        const b = document.createElement("b"); b.textContent = "Total de Asunción (capital):";
+        sel.append(b, " " + mil(asuN) + " familias" + (M.sen && M.sen.asu_cheia ? " por la crecida" : " desplazadas")); leg.prepend(sel);
+        // na cidade não há departamento de outra conta à vista: o item cinza sai e a legenda cabe (crítica de 17/12)
+        const ver = verAsu = () => { const cid = mapa.getZoom() >= ZASU; sel.hidden = !(ATIVAS.has("familias") && cid); leg.classList.toggle("em-leg-cidade", cid); };
+        mapa.on("zoom", ver); mapa.on("idle", ver); }
+    }
     // limites dos 68 barrios de Asunción (L1, escolha do Davy, 16/12/2026): só ao aproximar, em cinza fino, para a
     // pessoa achar o próprio bairro sem competir com a cor das zonas afetadas. OpenStreetMap (ODbL).
     mapa.addSource("barrios", { type: "geojson", data: raiz + "assets/emergencia-barrios-linhas.json" });
@@ -300,21 +322,10 @@ async function iniciar() {
         "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(249,227,180,0)", 0.3, "rgba(243,178,95,.5)", 0.6, "rgba(226,112,42,.7)", 1, "rgba(200,16,46,.8)"],
         "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.15] } }, antes);
     // rótulos (todos symbol, na mesma colisão)
-    mapa.addLayer({ id: "dep-t", type: "symbol", source: "deptos_pt", maxzoom: 8.5,
-      filter: ["all", ["!=", ["get", "nome"], "Asunción"], ["any", [">", ["get", "fam"], 0], [">", GER, 0]]],
-      layout: { ...ROT, "text-field": ["coalesce", ["get", "rot"], ["get", "txt"], ["concat", ["get", "nome"], "\n", ["number-format", ["get", "fam"], { locale: "es-PY" }], " familias\nsegún la prensa"]], "text-size": 11,
-        "symbol-sort-key": ["-", 0, ["+", ["*", 10, ["get", "fam"]], GER]] },
-      paint: { ...HALO, "text-color": ["case", [">", ["get", "fam"], 0], COR.prensa, "#4a4f5a"] } });
-    mapa.addLayer({ id: "dep-sd-t", type: "symbol", source: "deptos_pt", filter: ["all", ["==", ["get", "fam"], 0], ["==", GER, 0]], minzoom: 5.5, maxzoom: 8.5,
-      layout: { ...ROT, "text-field": ["concat", ["get", "nome"], "\nsin datos de familias"], "text-size": 10.5 },
-      paint: { ...HALO, "text-color": "#6b6b6b" } });
     if (vigente) mapa.addLayer({ id: "cap-t", type: "symbol", source: "cap", minzoom: 5, maxzoom: 11,
       layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": "Alerta de tormentas", "text-font": ["Noto Sans Medium"],
         "text-size": 11, "text-keep-upright": true, "text-allow-overlap": false, "text-padding": 4 },
       paint: { "text-color": "#9a5200", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
-    const pAsu = M.portos.features.find(f => f.properties.nome.startsWith("Asun"));
-    mapa.addSource("asu", { type: "geojson", data: { type: "Feature", geometry: { type: "Point", coordinates: [-57.60, -25.29] },
-      properties: { rot: "Asunción" + (pAsu ? " · río " + pAsu.properties.rot.replace(/^\D+/, "") : "") + "\n" + mil(M.asu.familias) + " familias desplazadas" } } });
     mapa.addLayer({ id: "zon-t", type: "symbol", source: "zonas", minzoom: 11, maxzoom: 15,
       layout: { ...ROT, "text-field": ["get", "rot"], "text-size": 11, "text-font": ["Noto Sans Italic"] }, paint: { ...HALO, "text-color": "#1f2c66" } });
     mapa.addLayer({ id: "ref-c", type: "symbol", source: "refugios", filter: ["has", "point_count"], minzoom: 10,
@@ -348,7 +359,7 @@ async function iniciar() {
     mapa.addLayer({ ...PORTO, id: "porto-asu", filter: ehAsu, minzoom: 8.5 });
     // chuva por estação da DMH (C1/H1 do Davy, 15/12/2026): círculo maior e mais escuro quanto mais chuva, os mm ao
     // lado; o nome da cidade entra a partir do zoom 8. Vem depois dos portos: na colisão a chuva ganha
-    // (a de Encarnación, 286 mm, é a notícia); o porto vizinho volta ao aproximar. Asunción (asu-t) vem depois e ganha de tudo.
+    // (a de Encarnación, 286 mm, é a notícia); o porto vizinho volta ao aproximar.
     mapa.addSource("chuva", { type: "geojson", data: chuvaFC() });
     const MM = ["get", "mm"], AZ = ["#9ec5e8", "#5b8fd1", "#2b5fb0", "#173f86", "#0b2a63"];
     AZ.forEach((c, i) => mapa.addImage("chu-" + i, circulo(c, 12, 1.5), { pixelRatio: 2 }));
@@ -366,14 +377,9 @@ async function iniciar() {
         // choveu mais (sort-key), a outra volta ao aproximar
         "icon-padding": 6, "symbol-sort-key": ["-", 0, MM] },
       paint: { ...HALO, "text-color": "#173f86" } });
-    // sem zoom, Asunción é um ponto: a mancha vermelha forte no lugar dela diz que é ali o pior da emergência (Davy, 15/12).
-    // É o ícone do próprio rótulo e vem depois dos portos, para ser colocada primeiro: na colisão, o vizinho (Ita Enramada,
-    // a 6 km) some no zoom do país e volta ao aproximar.
-    mapa.addImage("asu-mancha", circulo(CORES_ZONA[3], 12, 2), { pixelRatio: 2 });
-    mapa.addLayer({ id: "asu-t", type: "symbol", source: "asu", maxzoom: 8.5,
-      layout: { ...ROT, "icon-image": "asu-mancha", "icon-size": ["interpolate", ["linear"], ["zoom"], 4.5, 0.7, 8.5, 1.2],
-        "text-field": ["get", "rot"], "text-anchor": "right", "text-offset": [-1.3, 0] },
-      paint: { ...HALO, "text-color": CORES_ZONA[4] } });
+    // o porto de Asunción fica em todo zoom (o rótulo «Asunción · río» com a mancha saiu com a M1, 17/12/2026);
+    // o total de Asunción vai para o alto da pilha, para ser colocado antes dos outros rótulos
+    mapa.setLayerZoomRange("porto-asu", 0, 24); mapa.moveLayer("fam-ta");
 
     // toque: o detalhe abre na folha (window.EMDetalhe, montado com textContent)
     const abrir = p => { if (window.EMDetalhe) window.EMDetalhe(p); };
@@ -395,15 +401,14 @@ async function iniciar() {
     porCimaG = porCima;
     mapa.on("click", "prev-f", e => { if (porCima(e)) return; const n = e.features[0].properties.nome;
       abrir({ tipo: "prev", nome: n, dia: DIA, P: PREV }); });
-    ["dep-f", "dep-g"].forEach(l => mapa.on("click", l, e => {
-      if (porCima(e) || mapa.queryRenderedFeatures(e.point, { layers: ["zon-f", "sat-f"].filter(l => mapa.getLayer(l)) }).length) return;
-      const p = e.features[0].properties; abrir({ tipo: "dep", d: { nome: p.nome, fam: p.fam, geral: p.geral || 0, pop: p.pop || 0 }, S: M.sen }); }));
+    mapa.on("click", "fam-t", e => { if (porCima(e)) return;
+      const p = e.features[0].properties; abrir({ tipo: "dep", d: { nome: p.nome, fam: p.fam, geral: p.geral || 0, pop: p.pop || 0 }, S: M.sen }); });
     mapa.on("click", "zon-f", e => {
       if (porCima(e)) return; // o ponto por cima ganha
       const p = e.features[0].properties;
       abrir({ tipo: "zonam", z: { id: p.id, nome: p.nome, familias: p.familias, barrios: typeof p.barrios === "string" ? JSON.parse(p.barrios) : p.barrios } });
     });
-    ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "zon-f", "chu-t", "prev-f", "dep-f", "dep-g"].forEach(l => {
+    ["ref-c", "ref-p", "porto", "porto-asu", "hosp", "zon-f", "chu-t", "prev-f", "fam-t"].filter(l => mapa.getLayer(l)).forEach(l => {
       mapa.on("mouseenter", l, () => { mapa.getCanvas().style.cursor = "pointer"; });
       mapa.on("mouseleave", l, () => { mapa.getCanvas().style.cursor = ""; });
     });
@@ -441,7 +446,8 @@ async function iniciar() {
     if (innerWidth < 1000 || innerHeight < 640) encolher(true);
   }
   window.medirSobreposicao = () => {
-    const camadas = ["chu-t", "porto", "porto-asu", "dep-sd-t", "ref-c", "ref-p", "hosp", "dep-t", "zon-t", "asu-t"].filter(l => mapa.getLayer(l));
+    const camadas = ["chu-t", "porto", "porto-asu", "ref-c", "ref-p", "hosp", "zon-t"].filter(l => mapa.getLayer(l));
+    // fam-t/fam-ta ficam fora: rótulo de área com âncora variável, o texto sai do ponto e a colisão nativa separa as caixas (17/12/2026)
     const fs = mapa.queryRenderedFeatures({ layers: camadas }).filter(x => x.geometry.type === "Point");
     const pts = fs.map(x => mapa.project(x.geometry.coordinates)), nome = x => x.layer.id + ":" + String(x.properties.nome || x.properties.rot || x.properties.id || "").slice(0, 24);
     const pares = []; // quais se encostam: o teste mostra os nomes, não só o número (16/12/2026)

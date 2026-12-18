@@ -285,6 +285,40 @@ def completar_barrios(B):
 
 completar_barrios(BARRIOS)
 
+# F4 (Davy, 17/12/2026, rodada rodada-f4-normal-e-barrio: B1 e A1): «las partes bajas de X pueden inundarse con el río
+# entre A y B m». Estimativa do montar_cota_dos_barrios.py (Copernicus GLO-30 + cota do zero da régua + curvas de nível
+# da Municipalidad, pesada pela população Kontur). Só os 68 barrios de Asunción; nomes do OSM casados pelo _norm.
+COTA_NOMES = {"barrio obrero": "Obrero", "trinidad": "Santísima Trinidad", "chacarita": "Ricardo Brugada"}
+# a lista municipal das famílias atendidas por zona (emergencia-zonas-municipais.json) foi baixada nesta data; o
+# «La Municipalidad ya atiende» sai do ar 7 dias depois dela (crítica de 17/12: não deixar o cartão velho no ar)
+ZONAS_MUN_DE = "2026-12-15"
+
+
+def anexar_cota(B):
+    arq = AQUI / "assets" / "emergencia-barrios-cota.json"
+    if not arq.exists():
+        return None
+    C = json.loads(arq.read_text(encoding="utf-8"))
+    idx = {_norm(k): k for k in C["barrios"]}
+    for b in B["barrios"]:
+        if b.get("fora"):
+            continue
+        k = next((idx[_norm(a)] for a in [b["nome"]] + b.get("alias", []) if _norm(a) in idx), None)
+        k = k or COTA_NOMES.get(_norm(b["nome"]))
+        if not k:
+            continue
+        v = C["barrios"][k]
+        b["cota"] = {"a": v["desde_min"], "b": v["desde_max"], "p9": v["pct_desc"][10]}
+        if v.get("zona_municipal"):
+            b["cota"]["zm"] = 1
+        if v.get("aprox"):
+            b["cota"]["aprox"] = 1
+    return {"zonas_de": ZONAS_MUN_DE, "fonte": "estimación de El Nacional con el relieve Copernicus GLO-30 (Unión Europea y ESA), "
+            "las curvas de nivel de la Municipalidad, el cero de la escala del puerto (54,11 m, CEMIT/UNA, valor provisorio) y la población de Kontur."}
+
+
+COTA_META = anexar_cota(BARRIOS)
+
 
 # Número oficial único (pedido do Davy, 15/12/2026). Três contas de famílias circulavam e não batem:
 #  - 6.935 desplazadas (DGGRRD, 14/12/2026): a única com data, órgão e definição ("desplazadas"), dividida em 3 zonas;
@@ -464,8 +498,11 @@ def estado_porto(x):
         c = COTA_PUBLICADA[x["nome"]]
         return "roja", f"Sobre la {c[1]} de {br(c[0])} m", c[2]
     n = x.get("normal")
+    # M1 (Davy, 17/12/2026): o número «sobre lo normal» mede contra a média do dia da DMH, o mesmo em toda a página;
+    # a cor laranja continua ligada ao topo do normal (P90), que é quando o nível deixa de ser comum
     if n and x["nivel"] > n["p90"]:
-        return "naranja", f"{br(x['nivel'] - n['p90'])} m sobre lo normal alto del día ({br(n['p90'])} m)", "climatología DMH (Ysyry)"
+        ref = n.get("media", n["p90"])
+        return "naranja", f"{br(x['nivel'] - ref)} m sobre lo normal del día ({br(ref)} m)", "climatología DMH (Ysyry)"
     if n:
         return "normal", f"Dentro de lo normal del día ({br(n['p10'])} a {br(n['p90'])} m)", "climatología DMH (Ysyry)"
     r = x.get("recorde")
@@ -780,7 +817,9 @@ def aba_ahora(D, P=None, agora=None):
     previsão datada, o gráfico de 60 dias com título que conclui, a cifra de famílias (D1: só as 6.935 deslocadas) e a
     fonte num toque, com as ressalvas dentro."""
     r, N = D["rio"], D.get("normal")
-    acima = f'Está {br(r["nivel"] - N["p90"])} m sobre lo normal para el {data_curta(r["data"])}. ' if N and r["nivel"] > N["p90"] else ""
+    # M1 (Davy, 17/12/2026): contra a média do dia da DMH, o mesmo número do porto e da linha do gráfico
+    acima = (f'Está {br(r["nivel"] - N["media"])} m por encima de lo normal para el {data_curta(r["data"])} ({br(N["media"])} m). '
+             if N and N.get("media") is not None and r["nivel"] > N["media"] else "")
     s = D["serie"]
     sub30 = r["nivel"] - s[-31][1] if len(s) > 31 else 0
     tit = f"Subió más de {int(sub30)} m en un mes" if sub30 >= 1 else ("Bajó en el último mes" if sub30 <= -1 else "Nivel de los últimos 60 días")
@@ -792,7 +831,7 @@ def aba_ahora(D, P=None, agora=None):
 {bloco_rio_previsto(P, agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))))}
 <div class="em-graf"><h3 class="em-h3">{tit}</h3><p class="em-graf-sub" id="em-g1-per">Nivel diario en Asunción, últimos 60 días. Arrastrá el dedo para ver cada día.</p><div class="em-g" id="em-g1"></div></div>
 {linha_familias(D)}
-<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es la franja entre los percentiles 10 y 90 de la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {fonte_familias(D)}</p>
+<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es el promedio de ese día en la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {fonte_familias(D)}</p>
 </section>'''
 
 
@@ -867,6 +906,17 @@ def aba_barrio():
 
 
 
+def aba_asuncion():
+    """F5-1 «Régua sobre o mapa» (Davy, 17/12/2026): a altura do rio que a pessoa arrasta redesenha a água em
+    Asunción, com a faixa de incerteza, o histórico desde 1904, os barrios e a bajante. O conteúdo é montado por
+    v6-emergencia-asuncion.js na primeira vez que a aba abre."""
+    return '''<section class="em-aba em-asu" data-a="asuncion" id="em-a-asuncion" role="tabpanel" aria-labelledby="em-t-asuncion" hidden>
+<h2 class="sr">El río y Asunción: hasta dónde llega el agua</h2>
+<div data-f5="A"><p class="em-fonte">Cargando el mapa de Asunción…</p></div>
+<p class="em-fonte" data-curta="Fuente: Meteorología (puerto de Asunción) y relieve satelital"><b>Fuente:</b> altura diaria del río en el puerto de Asunción desde 1904 (Dirección de Meteorología e Hidrología); relieve satelital Copernicus GLO-30 corregido con las curvas de nivel de la Municipalidad; límites de barrios: Municipalidad de Asunción.</p>
+</section>'''
+
+
 def mais_item(id_, tit, sub, htm, aberto=False, valor=""):
     """M1 «Lista que já diz o número» (escolha do Davy, rodada de 15/12/2026): a linha mostra o dado à direita antes de
     abrir; aberta, a seção começa pelo número ou pelo gráfico."""
@@ -907,6 +957,21 @@ def sem_cabeca(htm):
     return re.sub(r"</section>$", "", htm)
 
 
+ANO = json.loads((AQUI / "assets" / "emergencia-ano.json").read_text(encoding="utf-8")) if (AQUI / "assets" / "emergencia-ano.json").exists() else None
+NORMAL_ANO = json.loads((AQUI / "assets" / "emergencia-normal-ano.json").read_text(encoding="utf-8"))
+
+
+def bloco_ano(D):
+    """N1 (Davy, 17/12/2026): 2026 dia a dia contra o promedio de cada mês de 1904 a 2024 (Anuario Hidrológico 2024 da
+    DMH, tabla 3.7), com o récord de 1983. Navegável (v6-emergencia.js, desenharAno)."""
+    rec = NORMAL_ANO["recorde"]
+    return (f'<p class="em-graf-tit">Este año el río subió justo cuando suele bajar</p>'
+            f'<p class="em-graf-sub">Nivel diario en Asunción en {ANO["ano"] if ANO else 2026} y el promedio de cada mes de 1904 a 2024. Arrastrá el dedo para ver cada día.</p>'
+            f'<p class="em-graf-lei" id="em-g4-l"></p><div class="em-g" id="em-g4"></div>'
+            f'<p class="em-graf-sub">La mayor crecida registrada llegó a {br(rec["nivel"])} m el {data_br(rec["data"])}.</p>'
+            f'<p class="em-fonte" data-curta="Fuente: DMH-DINAC"><b>Fuente:</b> nivel diario de la DMH-DINAC (puerto de Asunción). Promedio de cada mes de 1904 a 2024: Anuario Hidrológico 2024 de la DMH, tabla 3.7. {br(rec["nivel"])} m: récord del {data_br(rec["data"])} (DMH).</p>')
+
+
 def aba_mas(D, CH, R, fonte_ref):
     """R1 · Más: oito linhas de um estilo só, com o valor à direita só quando é dado real. O que era linha própria e
     não é leitura (números, fontes, como contamos) mora onde a pessoa procura: os números em «Qué hacer», as fontes e
@@ -919,6 +984,8 @@ def aba_mas(D, CH, R, fonte_ref):
     seguir = ('<div class="em-seguir"><p>Te avisamos cuando el río pase los 8 m o cuando haya una alerta nueva.</p>'
               '<button class="seguir sb-seguir" type="button" aria-pressed="false" data-tema="Río Paraguay en Asunción" data-curto="1"><span>Seguir el río</span></button></div>')
     itens = [
+        mais_item("ano", "El año del río", "2026 contra el promedio de cada mes", bloco_ano(D),
+                  valor=f'+{br(D["rio"]["nivel"] - (D.get("normal") or {}).get("media", 0))} m' if (D.get("normal") or {}).get("media") is not None else ""),
         mais_item("cmp", "Comparado con 1983, 1992 y 2015", "Desde el día en que pasó 5,50 m", bloco_cmp(CH, D), True),
         mais_item("niveles", "Qué pasa en cada nivel", "Evacuación total", sem_cabeca(bloco_regua(D)), valor="8 m"),
         mais_item("portos", "Otros puertos", f'Concepción, {"+" if conc["variacao_cm"] >= 0 else "−"}{abs(conc["variacao_cm"])} cm en 24 h' if conc else "Altura de hoy",
@@ -931,7 +998,8 @@ def aba_mas(D, CH, R, fonte_ref):
         mais_item("tarjeta", "Seguir y compartir el río", "Aviso al pasar 8 m · tarjeta para WhatsApp", seguir + sem_cabeca(bloco_tarjeta(D))),
     ]
     fontes = ('<p>Revisamos las fuentes cada 30 minutos. El nivel del río lo publica la Dirección de Meteorología e Hidrología (DMH) una vez al día; la lluvia de las estaciones automáticas, varias veces por hora.</p>'
-              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) las familias asistidas por departamento (Secretaría de Emergencia Nacional: en naranja, por la crecida del río; en gris, por inundación, tormenta y sequía juntas) y el pronóstico de lluvia (Centro Europeo de Previsiones Meteorológicas, con el modelo estadounidense de respaldo; no es una alerta). El agua vista por satélite viene de las imágenes de radar del Sentinel-1 procesadas por el servicio de emergencias Copernicus de la Unión Europea; entre casas el radar casi no ve el agua (Contains modified Copernicus Emergency Management Service information 2026; solo informativo, no es una alerta temprana). La población es del Censo 2022 (Instituto Nacional de Estadística). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
+              '<p>Fuera de Asunción el mapa muestra los puertos (DMH), la lluvia de las estaciones (DMH), el aviso de tormenta (DMH) las familias asistidas por departamento (Secretaría de Emergencia Nacional; el número va sobre el departamento, sin pintarlo, porque la SEN no dice en qué parte están: en naranja, por la crecida del río; en gris, por inundación, tormenta y sequía juntas) y el pronóstico de lluvia (Centro Europeo de Previsiones Meteorológicas, con el modelo estadounidense de respaldo; no es una alerta). El agua vista por satélite viene de las imágenes de radar del Sentinel-1 procesadas por el servicio de emergencias Copernicus de la Unión Europea; entre casas el radar casi no ve el agua (Contains modified Copernicus Emergency Management Service information 2026; solo informativo, no es una alerta temprana). La población es del Censo 2022 (Instituto Nacional de Estadística). Las zonas y los refugios de Asunción son de la Municipalidad (DGGRRD).</p>'
+              '<p>El promedio de cada mes del río es del Anuario Hidrológico 2024 de la DMH (tabla 3.7, 1904 a 2024). La altura a la que el agua puede llegar a cada barrio de Asunción es una estimación de El Nacional: el relieve medido por satélite (Copernicus GLO-30, Unión Europea y ESA) ve techos y árboles, así que lo corregimos con las curvas de nivel de la Municipalidad (unos 1,7 m) y lo referimos al cero de la escala del puerto (54,11 m sobre el nivel del mar, CEMIT/UNA, valor provisorio). Cada punto pesa según la gente que vive ahí (Kontur). Lo conferimos con las 7 zonas donde la Municipalidad atiende familias: con el río a 7,50 m, el cálculo pone agua en 4 de ellas; en las otras, la zona municipal también incluye partes altas. Los límites de los barrios son de OpenStreetMap; donde no hay, son aproximados.</p>'
               '<p>Mapa: © OpenStreetMap (ODbL) · Protomaps. Redacción El Nacional.</p>'
               + f'<ul class="em-mais-l em-aninhado">{mais_item("cifras", "Cómo contamos a las familias", "Desplazadas en Asunción y otros informes", sem_cabeca(bloco_cifra(D)))}</ul>')
     return (f'<section class="em-aba" data-a="mas" id="em-a-mas" role="tabpanel" aria-labelledby="em-t-mas" hidden><h2 class="sr">Más datos</h2>'
@@ -955,7 +1023,9 @@ def deptos_sen(B, P):
                      f"{n}\n{mil(ge)} familias" if ge else f"{n}\nsin datos")
         return {"type": "Feature", "geometry": f["geometry"], "properties": pr}
     per = sen.get("periodo") or ["", ""]
+    # A1 (Davy, 17/12/2026): Asunción no mapa com o número da SEN pela cheia, a mesma conta do Central e de Pdte. Hayes
     meta = {"dado_de": sen.get("dado_de"), "ok": sen.get("ok"), "periodo": per, "rot_cheia": sen.get("rotulo_cheia"),
+            "asu_cheia": sen["cheia"].get("Asunción"),
             "rot_geral": sen.get("rotulo_geral"), "fonte_pop": (P.get("populacao") or {}).get("fonte")}
     return ({"type": "FeatureCollection", "features": [com(f) for f in B["deptos"]["features"]]},
             {"type": "FeatureCollection", "features": [com(f) for f in B["deptos_pt"]["features"]]}, meta)
@@ -1042,7 +1112,7 @@ def corpo(D, CH, agora=None):
     sem_js = {"aviso_fonte": D.get("aviso_fonte"), "rio": D["rio"], "serie": D["serie"], "normal": D.get("normal"), "alerta_rio": D.get("alerta_rio"), "aviso": D.get("aviso"),
               "coletado_em": D["coletado_em"], "fonte_cotas": D["fonte_cotas"], "ultimo_evento": D.get("ultimo_evento"), "chuva": D.get("chuva")}
     abas = "".join(f'<button type="button" role="tab" id="em-t-{i}" aria-controls="em-a-{i}" data-a="{i}" aria-selected="{"true" if i == "ahora" else "false"}"{"" if i == "ahora" else " tabindex=\"-1\""}>{t}</button>'
-                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("mas", "Más")])
+                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("asuncion", "Asunción"), ("mas", "Más")])
     # C1 (Davy, 15/12/2026): sem atalhos de região; o enquadramento vem da camada ligada
     # camadas do mapa (Davy, 15/12/2026: "fica muita informação misturada… filtros para a pessoa ir ativando")
     CAMADAS = [("lluvia", "Lluvia", "k-chu"), ("rios", "Ríos y puertos", "k-por"), ("refugios", "Refugios", "k-ref"),
@@ -1060,10 +1130,12 @@ def corpo(D, CH, agora=None):
           '<button type="button" data-ch="prev" aria-pressed="false" hidden>Pronóstico</button></div>')
     # S1 (Davy, 17/12/2026): com o dado da SEN, a legenda separa a crecida do número geral
     sen = (P or {}).get("sen") or {}
-    leg_fam = ('<span data-cam="familias"><i class="k-zon"></i>familias por la crecida</span>'
-               '<span data-cam="familias"><i class="k-ger"></i>inundación, tormenta y sequía</span>'
-               '<span data-cam="familias"><i class="k-sd"></i>sin datos</span>') if sen.get("cheia") else \
-              '<span data-cam="familias"><i class="k-zon"></i>familias afectadas</span><span data-cam="familias"><i class="k-sd"></i>sin datos</span>'
+    # M1 (Davy, 17/12/2026): nenhum departamento pintado; a cor é a do número. As áreas são só as zonas de Asunción.
+    leg_fam = ('<span data-cam="familias"><b class="k-txt k-txt-cheia">Naranja</b>familias por la crecida (SEN)</span>'
+               '<span data-cam="familias" class="em-leg-ger"><b class="k-txt k-txt-ger">Gris</b>inundación, tormenta y sequía</span>'
+               '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas en Asunción</span>') if sen.get("cheia") else \
+              ('<span data-cam="familias"><b class="k-txt k-txt-cheia">Naranja</b>familias según la prensa</span>'
+               '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas en Asunción</span>')
     return enxugar(f'''<main id="conteudo" class="em em3" data-coleta="{e(D["coletado_em"])}" data-modo-capas="varios" data-capas="rios,familias">
 <div class="em-palco">
 <div class="em-mapa-caixa"><div id="em-mapa" class="em-mapa" role="region" aria-label="Mapa del Paraguay con puertos, zonas afectadas, refugios y el aviso de tormenta"></div><div class="em-topo">{pil}{cam}</div>
@@ -1078,18 +1150,21 @@ def corpo(D, CH, agora=None):
 {aba_ahora(D, P, agora)}
 {aba_hacer(D, agora)}
 {aba_barrio()}
+{aba_asuncion()}
 {aba_mas(D, CH, R, fonte_ref)}
 </div></div>
-<script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};</script>
+<script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};window.EM_COTA={js(COTA_META)};window.EM_ANO={js({"pts": (ANO or {}).get("pts", []), "ano": (ANO or {}).get("ano"), "normal_mes": NORMAL_ANO["normal_mes"], "recorde": NORMAL_ANO["recorde"]})};</script>
 </main>''')
 
 
 # MapLibre 6.22.0 (ESM, servido do próprio protótipo; a 4.7.1 tem CVE crítica), pmtiles 3.2.1 e @protomaps/basemaps 5.1.0.
 CSS = (f'<link rel="stylesheet" href="../assets/mapa-lib/maplibre-6.22.0/maplibre-gl.css">'
-       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">')
+       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">'
+       f'<link rel="stylesheet" href="../assets/v6-emergencia-asuncion.css?v={VERSAO}">')
 JS = (f'<script src="../assets/v6-emergencia-graf.js?v={VERSAO}"></script><script src="../assets/v6-emergencia.js?v={VERSAO}"></script>'
       f'<script src="../assets/mapa-lib/pmtiles-3.2.1.js"></script><script src="../assets/mapa-lib/protomaps-basemaps-5.1.0.js"></script>'
-      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>')
+      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>'
+      f'<script src="../assets/v6-emergencia-asuncion.js?v={VERSAO}" defer></script>')
 TITULO = "Emergencia por lluvias · El Nacional"
 
 

@@ -1,0 +1,52 @@
+{
+ "fonte_normal": "DMH-DINAC, Anuario Hidrológico 2024, tabla 3.7: promedio de cada mes de 1904 a 2024, puerto de Asunción",
+ "url_normal": "https://www.meteorologia.gov.py/wp-content/uploads/2025/06/ANUARIO-_HIDROLOGICO_2024-1.pdf",
+ "normal_mes": [
+  2.5,
+  2.64,
+  2.9,
+  3.31,
+  3.86,
+  4.15,
+  3.79,
+  3.3,
+  2.86,
+  2.63,
+  2.57,
+  2.54
+ ],
+ "normal_ano": 3.09,
+ "fonte_retorno": "MOPC, Análisis hidráulico (defensa costera de Asunción, componente 2), tabla 5: cota del río Paraguay por período de retorno, distribución Normal, serie 1904 a 2019; convertida a la escala restando el cero de 54,04 m del mismo informe",
+ "url_retorno": "https://prvtacumbu.mopc.gov.py/static/pdf/componente2/Analisishidraulico.pdf",
+ "retorno": [
+  [
+   2,
+   5.19
+  ],
+  [
+   5,
+   6.46
+  ],
+  [
+   10,
+   7.12
+  ],
+  [
+   25,
+   7.83
+  ],
+  [
+   50,
+   8.29
+  ],
+  [
+   100,
+   8.7
+  ]
+ ],
+ "recorde": {
+  "nivel": 9.01,
+  "data": "1983-05-29",
+  "fonte": "DMH-DINAC"
+ }
+}

@@ -158,8 +158,9 @@
     G.linha(alvo, {
       h: 190, xmin: 0, xmax: n, ymin: 0, ymax: 10, yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 14, tol: 1,
       aria: "Altura del río Paraguay en Asunción, del " + dataBR(ini) + " al " + dataBR(s[s.length - 1][0]),
-      faixa: N ? { a: N.p10, b: N.p90, rot: "Normal para un " + N.dia } : null,
-      refs: [{ v: 8, rot: "8,00 · evacuación (SEN, según la prensa)" }, { v: 5.5, rot: "5,50 · cota crítica" }],
+      // M1 (Davy, 17/12/2026): o normal é um só na página, a média do dia da DMH (era a faixa P10–P90)
+      refs: [{ v: 8, rot: "8,00 · evacuación (SEN, según la prensa)" }, { v: 5.5, rot: "5,50 · cota crítica" }]
+        .concat(N && N.media != null ? [{ v: N.media, rot: br(N.media) + " · normal del día", meio: true }] : []),
       xticks: [[0, dataBR(ini)], [dias(ini, meio[0]), dataBR(meio[0])], [n, dataBR(s[s.length - 1][0])]],
       series: [{ pts: pts, forte: true, area: true }],
       num: $("#em-nivel"), sub: $("#em-leitura"),
@@ -225,7 +226,38 @@
     G.barras(alvo, { h: 140, aria: "Usuarios de la ANDE sin luz: 550.000 en el pico del 08 y 09/12; 110.000 el 11/12; 68.000 el 13/12; 60.000 el 14/12; meta de unos 10.000 para el 16/12",
       dados: [{ v: 550, rot: "550.000", x: "pico 08/12" }, { v: 110, rot: "110.000", x: "11/12" }, { v: 68, rot: "68.000", x: "13/12" }, { v: 60, rot: "60.000", x: "14/12" }, { v: 10, rot: "~10.000", x: "meta 16/12", meta: true }] });
   }
-  function graficos() { if (D) { desenharR1(D); desenharR2(D); vigiarR2(); desenharLuz(); } }
+  /* N1 (Davy, 17/12/2026): o ano do rio contra o promedio de cada mês de 1904 a 2024 (anuário da DMH). A curva do
+     promedio liga o meio de cada mês; ao ler, a legenda mostra a data, o nível daquele dia e o promedio do mês. */
+  var MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function desenharAno() {
+    var alvo = $("#em-g4"), A = window.EM_ANO; if (!G || !visivel(alvo) || !A || !A.pts || !A.pts.length) return;
+    var ano = A.ano || +A.pts[0][0].slice(0, 4), ini = ano + "-01-01", fimA = dias(ini, ano + "-12-31");
+    var meio = function (m) { return dias(ini, ano + "-" + ("0" + (m + 1)).slice(-2) + "-15"); };
+    var npts = [[0, (A.normal_mes[11] + A.normal_mes[0]) / 2]].concat(A.normal_mes.map(function (v, m) { return [meio(m), v]; }), [[fimA, (A.normal_mes[11] + A.normal_mes[0]) / 2]]);
+    var pts = A.pts.map(function (p) { return [dias(ini, p[0]), p[1], p[0]]; });
+    var lt = $("#em-g4-l");
+    var legenda = function (x) {
+      var p = null; pts.forEach(function (q) { if (!p || Math.abs(q[0] - x) < Math.abs(p[0] - x)) p = q; });
+      if (!p) return "";
+      var m = +p[2].slice(5, 7) - 1, nm = A.normal_mes[m];
+      return "<b>" + esc(dataBR(p[2])) + "</b> · " + esc(br(p[1])) + " m · promedio de " + MESL[m] + ": " + esc(br(nm)) + " m";
+    };
+    G.linha(alvo, {
+      h: 210, xmin: 0, xmax: fimA, ymin: 0, ymax: 10, yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 122, tol: 2,
+      aria: "Nivel del río Paraguay en Asunción en " + ano + " y el promedio de cada mes de 1904 a 2024",
+      refs: [{ v: A.recorde.nivel, rot: br(A.recorde.nivel) + " · récord, mayo de 1983" }, { v: 5.5, rot: "5,50 · cota crítica" }],
+      xticks: [[0, "ene."], [meio(3), "abr."], [meio(6), "jul."], [meio(9), "oct."], [fimA, "dic."]],
+      series: [{ pts: npts, rot: "promedio del mes", tracejado: true }, { pts: pts, forte: true, rot: String(ano) }],
+      ler: function (l, x) { if (lt) lt.innerHTML = legenda(x); return {}; }
+    });
+    if (lt) {
+      lt.innerHTML = legenda(pts[pts.length - 1][0]);
+      // ao soltar, a legenda volta ao último dia (o gráfico só devolve num/sub; aqui a legenda é própria)
+      var sv = alvo.querySelector("svg"), volta = function () { lt.innerHTML = legenda(pts[pts.length - 1][0]); };
+      ["pointerleave", "pointercancel", "touchend"].forEach(function (ev) { sv.addEventListener(ev, volta); });
+    }
+  }
+  function graficos() { if (D) { desenharR1(D); desenharAno(); desenharR2(D); vigiarR2(); desenharLuz(); } }
 
   function aplicar(d) { D = d; faixas(d); rio(d); graficos(); regua(d); if (window.EMMapa && window.EMMapa.chuva) window.EMMapa.chuva(d.chuva); }
   // primeiro, o dado que veio na página (as faixas vencidas saem na hora); depois, o arquivo mais novo
@@ -311,6 +343,38 @@
     if (z) b.addEventListener("click", function () { abrirAba("hacer"); }); else b.setAttribute("data-abrir", "numeros");
     return b;
   }
+  /* B1 e A1 (Davy, 17/12/2026, rodada rodada-f4-normal-e-barrio): a altura do rio a que a parte baixa do barrio pode
+     ter água, em faixa, com o aviso completo colado. Regras da crítica de outro olhar (17/12):
+     - zona onde a Municipalidad atende famílias e a faixa acima do rio de hoje: o satélite não vê a parte baixa, sem
+       número; essa frase sai 7 dias depois da data do dado municipal;
+     - faixa acima de 9,5 m: «no vemos» só se, com o desconto do relevo, menos de 1% fica abaixo de 9 m; senão,
+       «solo partes muy bajas … como la de 1983». */
+  var AVISO_COTA = "Es una estimación con el relieve medido por satélite, que ve techos y árboles: el agua puede llegar antes de lo que dice. No cuenta diques ni desagües. La evacuación la decide la Municipalidad: si te dicen que salgas, salí.";
+  var AVISO_CURTO = "La evacuación la decide la Municipalidad: si te dicen que salgas, salí.";
+  function cotaBarrio(b) {
+    var c = b.cota, M = window.EM_COTA; if (!c || !M || !D || !D.rio) return null;
+    var niv = D.rio.nivel, nome = b.nome, f1 = function (v) { return br(v).replace(/0$/, ""); };
+    var zmVale = c.zm && M.zonas_de && dias(M.zonas_de, new Date().toISOString().slice(0, 10)) <= 7;
+    var t, t2, av = AVISO_COTA;
+    if (c.zm && c.a > niv) {
+      if (zmVale) {
+        t = "La Municipalidad ya atiende familias en las partes bajas de " + nome;
+        t2 = "El relieve del satélite no alcanza a ver esas partes bajas, así que acá no damos una altura. Dato municipal del " + dataBR(M.zonas_de).replace(/\.$/, "") + ".";
+      } else {
+        t = "No damos una altura para " + nome;
+        t2 = "El relieve del satélite no alcanza a ver sus partes bajas. Seguí los avisos de la Municipalidad.";
+      }
+      av = AVISO_CURTO;
+    } else if (c.a > 9.5) {
+      if (c.p9 < 1) { t = "No vemos partes de " + nome + " que se inunden con crecidas como las conocidas"; t2 = "La mayor, de 9,01 m, fue en 1983."; }
+      else { t = "Solo partes muy bajas de " + nome + " podrían inundarse con una crecida como la de 1983"; t2 = "Aquella llegó a 9,01 m. Hoy el río está a " + br(niv) + " m."; }
+    } else {
+      t = "Las partes bajas de " + nome + " pueden inundarse con el río entre " + f1(c.a) + " y " + f1(c.b) + " m";
+      t2 = "Hoy el río está a " + br(niv) + " m." + (niv >= c.b ? " Ya pasó esa altura." : "") + (c.zm && zmVale ? " La Municipalidad ya atiende familias de la zona." : "");
+    }
+    return h("div", { "class": "em-cota" }, [h("p", { "class": "em-cota-t" }, [t]), h("p", { "class": "em-cota-s" }, [t2]),
+      h("p", { "class": "em-cota-av" }, [av]), h("small", {}, ["Fuente: " + M.fonte + (c.aprox ? " El límite de este barrio es aproximado." : "")])]);
+  }
   function responder(q) {
     var out = $("#em-resp"); if (!out || !B) return;
     var k = norm(q); if (!k) { out.hidden = true; return; }
@@ -343,7 +407,7 @@
     // população do barrio (Censo 2022, INE): só Asunción, onde o INE publica por barrio
     var POP = ((window.EM_PREV || {}).populacao || {}).barrios || {}, np = !achado.fora && POP[achado.nome];
     var pop = np ? h("p", { "class": "em-pop" }, [Number(np).toLocaleString("es-PY") + " personas vivían en el barrio en 2022 (Censo, Instituto Nacional de Estadística)."]) : null;
-    out.replaceChildren.apply(out, [h("p", { "class": "em-resp-tit" }, [achado.nome, h("span", {}, [" · " + (achado.cidade || "Gran Asunción") + (achado.distrito ? ", distrito " + achado.distrito : "") + zn])]), pop, grade, txt, passo(z), h("p", { "class": "em-demo" }, [B.geral.demo])].filter(Boolean));
+    out.replaceChildren.apply(out, [h("p", { "class": "em-resp-tit" }, [achado.nome, h("span", {}, [" · " + (achado.cidade || "Gran Asunción") + (achado.distrito ? ", distrito " + achado.distrito : "") + zn])]), pop, grade, txt, cotaBarrio(achado), passo(z), h("p", { "class": "em-demo" }, [B.geral.demo])].filter(Boolean));
     mostrar(0);
     out.hidden = false;
     try { localStorage.setItem("en-emergencia-barrio", achado.nome); } catch (e) { /* modo privado */ }
