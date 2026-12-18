@@ -906,17 +906,6 @@ def aba_barrio():
 
 
 
-def aba_asuncion():
-    """F5-1 «Régua sobre o mapa» (Davy, 17/12/2026): a altura do rio que a pessoa arrasta redesenha a água em
-    Asunción, com a faixa de incerteza, o histórico desde 1904, os barrios e a bajante. O conteúdo é montado por
-    v6-emergencia-asuncion.js na primeira vez que a aba abre."""
-    return '''<section class="em-aba em-asu" data-a="asuncion" id="em-a-asuncion" role="tabpanel" aria-labelledby="em-t-asuncion" hidden>
-<h2 class="sr">El río y Asunción: hasta dónde llega el agua</h2>
-<div data-f5="A"><p class="em-fonte">Cargando el mapa de Asunción…</p></div>
-<p class="em-fonte" data-curta="Fuente: Meteorología (puerto de Asunción) y relieve satelital"><b>Fuente:</b> altura diaria del río en el puerto de Asunción desde 1904 (Dirección de Meteorología e Hidrología); relieve satelital Copernicus GLO-30 corregido con las curvas de nivel de la Municipalidad; límites de barrios: Municipalidad de Asunción.</p>
-</section>'''
-
-
 def mais_item(id_, tit, sub, htm, aberto=False, valor=""):
     """M1 «Lista que já diz o número» (escolha do Davy, rodada de 15/12/2026): a linha mostra o dado à direita antes de
     abrir; aberta, a seção começa pelo número ou pelo gráfico."""
@@ -1112,7 +1101,7 @@ def corpo(D, CH, agora=None):
     sem_js = {"aviso_fonte": D.get("aviso_fonte"), "rio": D["rio"], "serie": D["serie"], "normal": D.get("normal"), "alerta_rio": D.get("alerta_rio"), "aviso": D.get("aviso"),
               "coletado_em": D["coletado_em"], "fonte_cotas": D["fonte_cotas"], "ultimo_evento": D.get("ultimo_evento"), "chuva": D.get("chuva")}
     abas = "".join(f'<button type="button" role="tab" id="em-t-{i}" aria-controls="em-a-{i}" data-a="{i}" aria-selected="{"true" if i == "ahora" else "false"}"{"" if i == "ahora" else " tabindex=\"-1\""}>{t}</button>'
-                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("asuncion", "Asunción"), ("mas", "Más")])
+                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("mas", "Más")])
     # C1 (Davy, 15/12/2026): sem atalhos de região; o enquadramento vem da camada ligada
     # camadas do mapa (Davy, 15/12/2026: "fica muita informação misturada… filtros para a pessoa ir ativando")
     CAMADAS = [("lluvia", "Lluvia", "k-chu"), ("rios", "Ríos y puertos", "k-por"), ("refugios", "Refugios", "k-ref"),
@@ -1150,7 +1139,6 @@ def corpo(D, CH, agora=None):
 {aba_ahora(D, P, agora)}
 {aba_hacer(D, agora)}
 {aba_barrio()}
-{aba_asuncion()}
 {aba_mas(D, CH, R, fonte_ref)}
 </div></div>
 <script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};window.EM_COTA={js(COTA_META)};window.EM_ANO={js({"pts": (ANO or {}).get("pts", []), "ano": (ANO or {}).get("ano"), "normal_mes": NORMAL_ANO["normal_mes"], "recorde": NORMAL_ANO["recorde"]})};</script>
@@ -1159,12 +1147,10 @@ def corpo(D, CH, agora=None):
 
 # MapLibre 6.22.0 (ESM, servido do próprio protótipo; a 4.7.1 tem CVE crítica), pmtiles 3.2.1 e @protomaps/basemaps 5.1.0.
 CSS = (f'<link rel="stylesheet" href="../assets/mapa-lib/maplibre-6.22.0/maplibre-gl.css">'
-       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">'
-       f'<link rel="stylesheet" href="../assets/v6-emergencia-asuncion.css?v={VERSAO}">')
+       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">')
 JS = (f'<script src="../assets/v6-emergencia-graf.js?v={VERSAO}"></script><script src="../assets/v6-emergencia.js?v={VERSAO}"></script>'
       f'<script src="../assets/mapa-lib/pmtiles-3.2.1.js"></script><script src="../assets/mapa-lib/protomaps-basemaps-5.1.0.js"></script>'
-      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>'
-      f'<script src="../assets/v6-emergencia-asuncion.js?v={VERSAO}" defer></script>')
+      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>')
 TITULO = "Emergencia por lluvias · El Nacional"
 
 
