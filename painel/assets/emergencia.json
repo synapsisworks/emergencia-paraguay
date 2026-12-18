@@ -1,42 +1,40 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-18T10:02:16-03:00",
+ "coletado_em": "2026-12-18T11:32:16-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "altura_municipal": {
-   "ok": false,
-   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
-   "ultimo_bom": "2026-12-18T09:32:16-03:00",
-   "falhas_seguidas": 1
+   "ok": true,
+   "em": "2026-12-18T11:32:16-03:00"
   },
   "refugios_ocupacao": {
    "ok": false,
-   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
+   "erro": "ValueError: soma de 11/12 (3033) não bate com o total da planilha (3025)",
    "ultimo_bom": "2026-12-17T18:02:16-03:00",
-   "falhas_seguidas": 32
+   "falhas_seguidas": 35
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-18T10:02:16-03:00"
+   "em": "2026-12-18T11:32:16-03:00"
   }
  },
  "cotas": [
@@ -65,7 +63,7 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-18T10:06:31-03:00",
+  "dado_de": "2026-12-18T11:35:10-03:00",
   "dias": [
    "2026-12-16",
    "2026-12-17",
@@ -84,11 +82,11 @@
     "dias": [
      0.9,
      1,
-     0.3
+     0.4
     ],
-    "mm24": 0.9,
-    "mm72": 2.2,
-    "ultima": "2026-12-18 12:40:00",
+    "mm24": 0.8,
+    "mm72": 2.3,
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -103,9 +101,26 @@
      0.8,
      0.1
     ],
-    "mm24": 0.8,
+    "mm24": 0.7,
     "mm72": 2.1,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086088",
+    "nome": "Aeropuerto Municipal Vallemi",
+    "depto": "Concepción",
+    "cidade": "San Lázaro",
+    "lat": -22.1605,
+    "lon": -57.9427,
+    "dias": [
+     0.7,
+     0.6,
+     0.3
+    ],
+    "mm24": 0.6,
+    "mm72": 1.6,
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -120,26 +135,9 @@
      1.5,
      0
     ],
-    "mm24": 0.6,
+    "mm24": 0,
     "mm72": 1.6,
-    "ultima": "2026-12-18 12:40:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086088",
-    "nome": "Aeropuerto Municipal Vallemi",
-    "depto": "Concepción",
-    "cidade": "San Lázaro",
-    "lat": -22.1605,
-    "lon": -57.9427,
-    "dias": [
-     0.7,
-     0.6,
-     0.2
-    ],
-    "mm24": 0.6,
-    "mm72": 1.5,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -156,7 +154,7 @@
     ],
     "mm24": 0.2,
     "mm72": 0.2,
-    "ultima": "2026-12-18 12:30:00",
+    "ultima": "2026-12-18 14:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -173,41 +171,24 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086234",
-    "nome": "Aeropuerto Cap. Walter Gwynn",
-    "depto": "Caaguazú",
-    "cidade": "Coronel Oviedo",
-    "lat": -25.51539,
-    "lon": -56.40836,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 12:40:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086134",
-    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
-    "depto": "Concepción",
-    "cidade": "Concepción",
-    "lat": -23.44082,
-    "lon": -57.4303,
+    "cod": "0000086260",
+    "nome": "2ª División de Caballería \"Gral. de Brigada Alfredo Patricio Ramos\"",
+    "depto": "Misiones",
+    "cidade": "San Juan Bautista de las Misiones",
+    "lat": -26.67059,
+    "lon": -57.13434,
     "dias": [
      0,
-     0.1,
-     0
+     0,
+     0.2
     ],
-    "mm24": 0.1,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 12:40:00",
+    "mm24": 0.2,
+    "mm72": 0.2,
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -224,7 +205,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:20:00",
     "transmissao": "actualizado"
    },
    {
@@ -241,7 +222,24 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086234",
+    "nome": "Aeropuerto Cap. Walter Gwynn",
+    "depto": "Caaguazú",
+    "cidade": "Coronel Oviedo",
+    "lat": -25.51539,
+    "lon": -56.40836,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -258,7 +256,24 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-18 12:40:00",
+    "ultima": "2026-12-18 14:30:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086134",
+    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
+    "depto": "Concepción",
+    "cidade": "Concepción",
+    "lat": -23.44082,
+    "lon": -57.4303,
+    "dias": [
+     0,
+     0.1,
+     0
+    ],
+    "mm24": 0.1,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 14:30:00",
     "transmissao": "actualizado"
    }
   ],
@@ -2903,7 +2918,13 @@
    7.7
   ]
  ],
- "serie_dado_de": "2026-12-18T10:02:16-03:00",
+ "serie_dado_de": "2026-12-18T11:32:16-03:00",
+ "conferencia": {
+  "municipal": 7.7,
+  "data": "2026-12-18",
+  "diferenca_cm": 0,
+  "ok": true
+ },
  "rio": {
   "nivel": 7.7,
   "data": "2026-12-18",
@@ -2919,7 +2940,7 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-18T10:02:16-03:00",
+  "dado_de": "2026-12-18T11:32:16-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
@@ -2930,7 +2951,7 @@
   "media": 2.81,
   "dia": "18/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-18T10:02:16-03:00"
+  "dado_de": "2026-12-18T11:32:16-03:00"
  },
  "portos": [
   {
@@ -3423,7 +3444,7 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-18T10:02:16-03:00",
+ "portos_dado_de": "2026-12-18T11:32:16-03:00",
  "normais_portos": {
   "Asunción": {
    "p10": 1.1,
@@ -4331,9 +4352,8 @@
   "texto": "El río Paraguay en Asunción pasó 5,50 m el 08/12/2026"
  },
  "falhas": [
-  "altura_municipal",
   "refugios_ocupacao"
  ],
- "falhas_seguidas_max": 32,
+ "falhas_seguidas_max": 35,
  "aviso_fonte": null
 }

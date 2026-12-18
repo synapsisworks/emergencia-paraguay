@@ -312,11 +312,9 @@ async function iniciar() {
     {
       // no zoom da cidade, um rótulo de 8.830 cairia dentro de uma zona e se leria como o número dela (crítica de 17/12)
       const leg = document.getElementById("em-legenda");
-      if (leg) { const sel = document.createElement("span"); sel.className = "em-leg-asu"; sel.dataset.cam = "familias"; sel.hidden = true;
-        const b = document.createElement("b"); b.textContent = "Total de Asunción (capital):";
-        sel.append(b, " " + mil(asuN) + " familias" + (M.sen && M.sen.asu_cheia ? " por la crecida" : " desplazadas")); leg.prepend(sel);
-        // na cidade não há departamento de outra conta à vista: o item cinza sai e a legenda cabe (crítica de 17/12)
-        const ver = verAsu = () => { const cid = mapa.getZoom() >= ZASU; sel.hidden = !(ATIVAS.has("familias") && cid); leg.classList.toggle("em-leg-cidade", cid); };
+      // o total de Asunción saiu da legenda (Davy, 18/12: «tirar a parte Asunción 8.830 familias»); no zoom da cidade
+      // só o item cinza sai, para a legenda caber
+      if (leg) { const ver = verAsu = () => leg.classList.toggle("em-leg-cidade", mapa.getZoom() >= ZASU);
         mapa.on("zoom", ver); mapa.on("idle", ver); }
     }
     // limites dos 68 barrios de Asunción (L1, escolha do Davy, 16/12/2026): só ao aproximar, em cinza fino, para a
