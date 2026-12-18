@@ -1,40 +1,42 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-17T22:32:15-03:00",
+ "coletado_em": "2026-12-18T10:02:16-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   },
   "altura_municipal": {
-   "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "ok": false,
+   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
+   "ultimo_bom": "2026-12-18T09:32:16-03:00",
+   "falhas_seguidas": 1
   },
   "refugios_ocupacao": {
    "ok": false,
-   "erro": "ValueError: soma de 11/12 (3033) não bate com o total da planilha (3025)",
+   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
    "ultimo_bom": "2026-12-17T18:02:16-03:00",
-   "falhas_seguidas": 9
+   "falhas_seguidas": 32
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-17T22:32:15-03:00"
+   "em": "2026-12-18T10:02:16-03:00"
   }
  },
  "cotas": [
@@ -63,217 +65,30 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-17T22:35:10-03:00",
+  "dado_de": "2026-12-18T10:06:31-03:00",
   "dias": [
-   "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ],
-  "janela24": "desde_ayer",
+  "janela24": "24h",
   "fonte": "DMH-DINAC, precipitación de las estaciones automáticas (acumulado por día)",
   "estacoes": [
    {
-    "cod": "0000086097",
-    "nome": "Aeropuerto Prof. Dr. Augusto Fuster",
-    "depto": "Amambay",
-    "cidade": "Pedro Juan Caballero",
-    "lat": -22.64032,
-    "lon": -55.83257,
-    "dias": [
-     157.3,
-     0.1,
-     1.5
-    ],
-    "mm24": 1.6,
-    "mm72": 158.9,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086134",
-    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
-    "depto": "Concepción",
-    "cidade": "Concepción",
-    "lat": -23.44082,
-    "lon": -57.4303,
-    "dias": [
-     101.2,
-     0,
-     0.1
-    ],
-    "mm24": 0.1,
-    "mm72": 101.3,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086090",
-    "nome": "Estancia Garay Kue",
-    "depto": "Concepción",
-    "cidade": "San Carlos del Apa",
-    "lat": -22.69212,
-    "lon": -57.36882,
-    "dias": [
-     47.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 47.1,
-    "ultima": "2026-12-15 09:40:00",
-    "transmissao": "retraso_normal"
-   },
-   {
-    "cod": "0000086128",
-    "nome": "RC1 Cnel Valois Rivarola",
+    "cod": "0015226597",
+    "nome": "Campo Experimental Chaco Central Km 412 - IPTA",
     "depto": "Presidente Hayes",
-    "cidade": "Villa Hayes",
-    "lat": -23.4968,
-    "lon": -58.79067,
+    "cidade": "Tte. 1° Manuel Irala Fernández",
+    "lat": -22.67836,
+    "lon": -59.77103,
     "dias": [
-     39.8,
-     0,
-     0
+     0.9,
+     1,
+     0.3
     ],
-    "mm24": 0,
-    "mm72": 39.8,
-    "ultima": "2026-12-15 18:50:00",
-    "transmissao": "retraso_normal"
-   },
-   {
-    "cod": "0000086068",
-    "nome": "Aeropuerto Prof. Dr. Luis Maria Argaña",
-    "depto": "Boquerón",
-    "cidade": "Mariscal José Félix Estigarribia",
-    "lat": -22.03052,
-    "lon": -60.61867,
-    "dias": [
-     28.9,
-     0.1,
-     0
-    ],
-    "mm24": 0.1,
-    "mm72": 29.0,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086034",
-    "nome": "Aeródromo Tte 1° Inocencio Herebia",
-    "depto": "Alto Paraguay",
-    "cidade": "Fuerte Olimpo",
-    "lat": -21.04186,
-    "lon": -57.87995,
-    "dias": [
-     25.5,
-     0,
-     0.2
-    ],
-    "mm24": 0.2,
-    "mm72": 25.7,
-    "ultima": "2026-12-18 01:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086291",
-    "nome": "Cabaña Don Zeno",
-    "depto": "Itapúa",
-    "cidade": "Trinidad",
-    "lat": -27.16357,
-    "lon": -55.66908,
-    "dias": [
-     24.8,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 24.8,
-    "ultima": "2026-12-18 01:10:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086185",
-    "nome": "Aeropuerto Mayor PAM Job Von Zastrow",
-    "depto": "San Pedro",
-    "cidade": "San Pedro del Ycuamandyyú",
-    "lat": -24.02908,
-    "lon": -57.02276,
-    "dias": [
-     20.8,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 20.8,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086069",
-    "nome": "Municipalidad Filadelfia",
-    "depto": "Boquerón",
-    "cidade": "Filadelfia",
-    "lat": -22.36066,
-    "lon": -60.02515,
-    "dias": [
-     15.9,
-     0.1,
-     0
-    ],
-    "mm24": 0.1,
-    "mm72": 16.0,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086186",
-    "nome": "IPTA - Centro de Investigación para la Agricultura Familiar (CIAF)",
-    "depto": "San Pedro",
-    "cidade": "Choré",
-    "lat": -24.17885,
-    "lon": -56.60175,
-    "dias": [
-     15.5,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 15.5,
-    "ultima": "2026-12-18 01:10:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "6000086278",
-    "nome": "Reserva Biológica Limoy (Itaipú)",
-    "depto": "Alto Paraná",
-    "cidade": "San Alberto",
-    "lat": -24.75895,
-    "lon": -54.45681,
-    "dias": [
-     6.3,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 6.3,
-    "ultima": "2026-12-18 01:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086192",
-    "nome": "Col. Nac. EMD Sebastián De Yegros",
-    "depto": "San Pedro",
-    "cidade": "San Estanislao",
-    "lat": -24.66523,
-    "lon": -56.45709,
-    "dias": [
-     5,
-     0.1,
-     0
-    ],
-    "mm24": 0.1,
-    "mm72": 5.1,
-    "ultima": "2026-12-18 01:30:00",
+    "mm24": 0.9,
+    "mm72": 2.2,
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
@@ -284,30 +99,30 @@
     "lat": -25.03439,
     "lon": -56.04979,
     "dias": [
-     1.9,
      1.2,
-     0.8
+     0.8,
+     0.1
     ],
-    "mm24": 2.0,
-    "mm72": 3.9,
-    "ultima": "2026-12-18 01:20:00",
+    "mm24": 0.8,
+    "mm72": 2.1,
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0015226597",
-    "nome": "Campo Experimental Chaco Central Km 412 - IPTA",
-    "depto": "Presidente Hayes",
-    "cidade": "Tte. 1° Manuel Irala Fernández",
-    "lat": -22.67836,
-    "lon": -59.77103,
+    "cod": "0000086097",
+    "nome": "Aeropuerto Prof. Dr. Augusto Fuster",
+    "depto": "Amambay",
+    "cidade": "Pedro Juan Caballero",
+    "lat": -22.64032,
+    "lon": -55.83257,
     "dias": [
-     0.4,
-     0.9,
-     1
+     0.1,
+     1.5,
+     0
     ],
-    "mm24": 1.9,
-    "mm72": 2.3,
-    "ultima": "2026-12-18 01:30:00",
+    "mm24": 0.6,
+    "mm72": 1.6,
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
@@ -318,98 +133,30 @@
     "lat": -22.1605,
     "lon": -57.9427,
     "dias": [
-     0.6,
      0.7,
-     0.6
+     0.6,
+     0.2
     ],
-    "mm24": 1.3,
-    "mm72": 1.9,
-    "ultima": "2026-12-18 01:30:00",
+    "mm24": 0.6,
+    "mm72": 1.5,
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086181",
-    "nome": "Centro de Investigación del Chaco Americano  - Fundación Manuel Gondra",
-    "depto": "Presidente Hayes",
-    "cidade": "Benjamín Aceval",
-    "lat": -24.96159,
-    "lon": -57.36856,
+    "cod": "0000086034",
+    "nome": "Aeródromo Tte 1° Inocencio Herebia",
+    "depto": "Alto Paraguay",
+    "cidade": "Fuerte Olimpo",
+    "lat": -21.04186,
+    "lon": -57.87995,
     "dias": [
-     1.1,
      0,
+     0.2,
      0
     ],
-    "mm24": 0,
-    "mm72": 1.1,
-    "ultima": "2026-12-18 01:00:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086179",
-    "nome": "TEE - Tropas Especiales del Ejercito, Cerrito",
-    "depto": "Presidente Hayes",
-    "cidade": "Benjamín Aceval",
-    "lat": -24.96289,
-    "lon": -57.55033,
-    "dias": [
-     1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 1,
-    "ultima": "2026-12-18 00:40:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086246",
-    "nome": "Aeropuerto Internacional Guarani",
-    "depto": "Alto Paraná",
-    "cidade": "Minga Guazú",
-    "lat": -25.44519,
-    "lon": -54.83566,
-    "dias": [
-     1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 1,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086210",
-    "nome": "Aeropuerto Cap. Bernardino Caballero",
-    "depto": "Canindeyú",
-    "cidade": "Salto del Guairá",
-    "lat": -24.03238,
-    "lon": -54.35352,
-    "dias": [
-     0.3,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.3,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086237",
-    "nome": "Juan Manuel Frutos",
-    "depto": "Caaguazú",
-    "cidade": "Dr. Juan Manuel Frutos",
-    "lat": -25.38612,
-    "lon": -55.83311,
-    "dias": [
-     0.3,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.3,
-    "ultima": "2026-12-18 01:20:00",
+    "mm24": 0.2,
+    "mm72": 0.2,
+    "ultima": "2026-12-18 12:30:00",
     "transmissao": "actualizado"
    },
    {
@@ -420,149 +167,13 @@
     "lat": -25.8425,
     "lon": -54.9712,
     "dias": [
-     0,
-     0.2,
-     0
-    ],
-    "mm24": 0.2,
-    "mm72": 0.2,
-    "ultima": "2026-12-18 01:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "6000086281",
-    "nome": "Paranambu",
-    "depto": "Alto Paraná",
-    "cidade": "Ñacunday",
-    "lat": -25.98102,
-    "lon": -54.68118,
-    "dias": [
      0.2,
      0,
      0
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-18 01:10:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086299",
-    "nome": "UCA - Facultad de Ciencias Agropecuarias Sede Hohenau",
-    "depto": "Itapúa",
-    "cidade": "Hohenau",
-    "lat": -27.06164,
-    "lon": -55.64233,
-    "dias": [
-     0.2,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-18 01:10:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086268",
-    "nome": "Aeródromo Don Eduardo Schaerer Vera y Aragón",
-    "depto": "Caazapá",
-    "cidade": "Caazapá",
-    "lat": -26.16986,
-    "lon": -56.35988,
-    "dias": [
-     0.2,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.2,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086267",
-    "nome": "Santa Inés (Itaipú) - Yuty",
-    "depto": "Caazapá",
-    "cidade": "Yuty",
-    "lat": -26.61814,
-    "lon": -56.24936,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 01:20:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086285",
-    "nome": "Base Aérea Cnel. DEM José María Argaña",
-    "depto": "Itapúa",
-    "cidade": "Capitán Meza",
-    "lat": -26.83408,
-    "lon": -55.33176,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086216",
-    "nome": "UNA - Facultad de Ciencias Agrarias Campus San Lorenzo",
-    "depto": "Central",
-    "cidade": "San Lorenzo",
-    "lat": -25.33619,
-    "lon": -57.51761,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086297",
-    "nome": "Costanera Encarnación",
-    "depto": "Itapúa",
-    "cidade": "Encarnación",
-    "lat": -27.34065,
-    "lon": -55.86971,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 01:30:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086248",
-    "nome": "Biblioteca Municipal de Ciudad del Este",
-    "depto": "Alto Paraná",
-    "cidade": "Ciudad del Este",
-    "lat": -25.51946,
-    "lon": -54.61239,
-    "dias": [
-     0.1,
-     0,
-     0
-    ],
-    "mm24": 0,
-    "mm72": 0.1,
-    "ultima": "2026-12-18 01:30:00",
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
@@ -573,22 +184,39 @@
     "lat": -25.51539,
     "lon": -56.40836,
     "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 12:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086134",
+    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
+    "depto": "Concepción",
+    "cidade": "Concepción",
+    "lat": -23.44082,
+    "lon": -57.4303,
+    "dias": [
      0,
      0.1,
      0
     ],
     "mm24": 0.1,
     "mm72": 0.1,
-    "ultima": "2026-12-18 01:30:00",
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    },
    {
-    "cod": "0000086247",
-    "nome": "Facultad de Ingeniería Agronómica - UNE",
-    "depto": "Alto Paraná",
-    "cidade": "Minga Guazú",
-    "lat": -25.49537,
-    "lon": -54.7727,
+    "cod": "0000086069",
+    "nome": "Municipalidad Filadelfia",
+    "depto": "Boquerón",
+    "cidade": "Filadelfia",
+    "lat": -22.36066,
+    "lon": -60.02515,
     "dias": [
      0.1,
      0,
@@ -596,7 +224,41 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-18 01:20:00",
+    "ultima": "2026-12-18 12:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086068",
+    "nome": "Aeropuerto Prof. Dr. Luis Maria Argaña",
+    "depto": "Boquerón",
+    "cidade": "Mariscal José Félix Estigarribia",
+    "lat": -22.03052,
+    "lon": -60.61867,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 12:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086192",
+    "nome": "Col. Nac. EMD Sebastián De Yegros",
+    "depto": "San Pedro",
+    "cidade": "San Estanislao",
+    "lat": -24.66523,
+    "lon": -56.45709,
+    "dias": [
+     0.1,
+     0,
+     0
+    ],
+    "mm24": 0,
+    "mm72": 0.1,
+    "ultima": "2026-12-18 12:40:00",
     "transmissao": "actualizado"
    }
   ],
@@ -2997,10 +2659,6 @@
  },
  "serie": [
   [
-   "2026-10-18",
-   2.69
-  ],
-  [
    "2026-10-19",
    2.73
   ],
@@ -3239,18 +2897,16 @@
   [
    "2026-12-17",
    7.5
+  ],
+  [
+   "2026-12-18",
+   7.7
   ]
  ],
- "serie_dado_de": "2026-12-17T22:32:15-03:00",
- "conferencia": {
-  "municipal": 7.5,
-  "data": "2026-12-17",
-  "diferenca_cm": 0,
-  "ok": true
- },
+ "serie_dado_de": "2026-12-18T10:02:16-03:00",
  "rio": {
-  "nivel": 7.5,
-  "data": "2026-12-17",
+  "nivel": 7.7,
+  "data": "2026-12-18",
   "variacao_cm": 20,
   "recorde": {
    "nivel": 9.01,
@@ -3263,7 +2919,7 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-17T22:32:15-03:00",
+  "dado_de": "2026-12-18T10:02:16-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
@@ -3274,14 +2930,14 @@
   "media": 2.81,
   "dia": "18/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-17T22:32:15-03:00"
+  "dado_de": "2026-12-18T10:02:16-03:00"
  },
  "portos": [
   {
    "nome": "Puerto Ladario - Brasil",
-   "nivel": 1.55,
-   "data": "2026-12-16",
-   "variacao_cm": 3,
+   "nivel": 1.54,
+   "data": "2026-12-17",
+   "variacao_cm": -1,
    "recorde": {
     "nivel": 4.24,
     "data": "2023-07-18"
@@ -3294,9 +2950,9 @@
   },
   {
    "nome": "Puerto Murtinho - Brasil",
-   "nivel": 6.8,
-   "data": "2026-12-16",
-   "variacao_cm": 17,
+   "nivel": 6.93,
+   "data": "2026-12-17",
+   "variacao_cm": 13,
    "recorde": {
     "nivel": 9.75,
     "data": "1982-06-26"
@@ -3324,9 +2980,9 @@
   },
   {
    "nome": "Isla Margarita",
-   "nivel": 6.85,
-   "data": "2026-12-17",
-   "variacao_cm": 5,
+   "nivel": 6.98,
+   "data": "2026-12-18",
+   "variacao_cm": 13,
    "recorde": {
     "nivel": 7.7,
     "data": "2018-03-12"
@@ -3339,8 +2995,8 @@
   },
   {
    "nome": "Fuerte Olimpo",
-   "nivel": 6.43,
-   "data": "2026-12-17",
+   "nivel": 6.52,
+   "data": "2026-12-18",
    "variacao_cm": 9,
    "recorde": {
     "nivel": 9.6,
@@ -3354,9 +3010,9 @@
   },
   {
    "nome": "Bahía Negra",
-   "nivel": 4.3,
-   "data": "2026-12-17",
-   "variacao_cm": 6,
+   "nivel": 4.32,
+   "data": "2026-12-18",
+   "variacao_cm": 2,
    "recorde": {
     "nivel": 6.95,
     "data": "1982-06-13"
@@ -3375,9 +3031,9 @@
   },
   {
    "nome": "Vallemi",
-   "nivel": 7.35,
-   "data": "2026-12-17",
-   "variacao_cm": 21,
+   "nivel": 7.54,
+   "data": "2026-12-18",
+   "variacao_cm": 19,
    "recorde": {
     "nivel": 8.56,
     "data": "1982-06-24"
@@ -3390,9 +3046,9 @@
   },
   {
    "nome": "Concepción",
-   "nivel": 8.29,
-   "data": "2026-12-17",
-   "variacao_cm": 19,
+   "nivel": 8.47,
+   "data": "2026-12-18",
+   "variacao_cm": 18,
    "recorde": {
     "nivel": 8.66,
     "data": "1992-05-20"
@@ -3411,12 +3067,12 @@
   },
   {
    "nome": "Rosario",
-   "nivel": 8.22,
-   "data": "2026-12-17",
-   "variacao_cm": 20,
+   "nivel": 8.4,
+   "data": "2026-12-18",
+   "variacao_cm": 18,
    "recorde": {
-    "nivel": 8.22,
-    "data": "2026-12-17"
+    "nivel": 8.4,
+    "data": "2026-12-18"
    },
    "minimo": {
     "nivel": -0.62,
@@ -3426,12 +3082,12 @@
   },
   {
    "nome": "Puerto Antequera",
-   "nivel": 6.98,
-   "data": "2026-12-12",
-   "variacao_cm": 19,
+   "nivel": 8.16,
+   "data": "2026-12-18",
+   "variacao_cm": 118,
    "recorde": {
-    "nivel": 6.98,
-    "data": "2026-12-12"
+    "nivel": 8.16,
+    "data": "2026-12-18"
    },
    "minimo": {
     "nivel": -0.49,
@@ -3441,9 +3097,9 @@
   },
   {
    "nome": "Villeta",
-   "nivel": 7.5,
-   "data": "2026-12-17",
-   "variacao_cm": 18,
+   "nivel": 7.67,
+   "data": "2026-12-18",
+   "variacao_cm": 17,
    "recorde": {
     "nivel": 8.94,
     "data": "1983-05-30"
@@ -3456,8 +3112,8 @@
   },
   {
    "nome": "Asunción",
-   "nivel": 7.5,
-   "data": "2026-12-17",
+   "nivel": 7.7,
+   "data": "2026-12-18",
    "variacao_cm": 20,
    "recorde": {
     "nivel": 9.01,
@@ -3477,12 +3133,12 @@
   },
   {
    "nome": "Ita Enramada",
-   "nivel": 7.8,
-   "data": "2026-12-17",
+   "nivel": 8.0,
+   "data": "2026-12-18",
    "variacao_cm": 20,
    "recorde": {
-    "nivel": 7.8,
-    "data": "2026-12-17"
+    "nivel": 8.0,
+    "data": "2026-12-18"
    },
    "minimo": {
     "nivel": -1.04,
@@ -3492,9 +3148,9 @@
   },
   {
    "nome": "Humaitá",
-   "nivel": 6.93,
-   "data": "2026-12-17",
-   "variacao_cm": 18,
+   "nivel": 7.1,
+   "data": "2026-12-18",
+   "variacao_cm": 17,
    "recorde": {
     "nivel": 7.74,
     "data": "2019-06-07"
@@ -3507,9 +3163,9 @@
   },
   {
    "nome": "Alberdi",
-   "nivel": 8.01,
-   "data": "2026-12-17",
-   "variacao_cm": 23,
+   "nivel": 8.25,
+   "data": "2026-12-18",
+   "variacao_cm": 24,
    "recorde": {
     "nivel": 10.14,
     "data": "1992-06-10"
@@ -3528,8 +3184,8 @@
   },
   {
    "nome": "Pilar",
-   "nivel": 7.58,
-   "data": "2026-12-17",
+   "nivel": 7.75,
+   "data": "2026-12-18",
    "variacao_cm": 17,
    "recorde": {
     "nivel": 10.05,
@@ -3543,9 +3199,9 @@
   },
   {
    "nome": "Puerto Tigre",
-   "nivel": 6.73,
-   "data": "2026-12-17",
-   "variacao_cm": 21,
+   "nivel": 6.86,
+   "data": "2026-12-18",
+   "variacao_cm": 13,
    "recorde": {
     "nivel": 7.91,
     "data": "2026-11-27"
@@ -3558,9 +3214,9 @@
   },
   {
    "nome": "Salto del Guairá",
-   "nivel": 7.63,
-   "data": "2026-12-17",
-   "variacao_cm": 26,
+   "nivel": 7.74,
+   "data": "2026-12-18",
+   "variacao_cm": 11,
    "recorde": {
     "nivel": 21.37,
     "data": "2026-12-09"
@@ -3573,9 +3229,9 @@
   },
   {
    "nome": "Ciudad del Este",
-   "nivel": 28.37,
-   "data": "2026-12-16",
-   "variacao_cm": 112,
+   "nivel": 30.16,
+   "data": "2026-12-17",
+   "variacao_cm": 179,
    "recorde": {
     "nivel": 32.96,
     "data": "2026-10-15"
@@ -3588,12 +3244,12 @@
   },
   {
    "nome": "Cerrito",
-   "nivel": 6.6,
-   "data": "2026-12-17",
-   "variacao_cm": 60,
+   "nivel": 7.0,
+   "data": "2026-12-18",
+   "variacao_cm": 40,
    "recorde": {
-    "nivel": 6.9,
-    "data": "2026-10-20"
+    "nivel": 7.0,
+    "data": "2026-12-18"
    },
    "minimo": {
     "nivel": -0.4,
@@ -3603,9 +3259,9 @@
   },
   {
    "nome": "Ita Pirú",
-   "nivel": 8.55,
-   "data": "2026-12-17",
-   "variacao_cm": 27,
+   "nivel": 8.95,
+   "data": "2026-12-18",
+   "variacao_cm": 40,
    "recorde": {
     "nivel": 9.94,
     "data": "2021-05-08"
@@ -3618,8 +3274,8 @@
   },
   {
    "nome": "Paso de Patria",
-   "nivel": 7.5,
-   "data": "2026-12-17",
+   "nivel": 7.9,
+   "data": "2026-12-18",
    "variacao_cm": 40,
    "recorde": {
     "nivel": 9.83,
@@ -3633,9 +3289,9 @@
   },
   {
    "nome": "Ayolas",
-   "nivel": 6.51,
-   "data": "2026-12-17",
-   "variacao_cm": 20,
+   "nivel": 6.54,
+   "data": "2026-12-18",
+   "variacao_cm": 3,
    "recorde": {
     "nivel": 6.65,
     "data": "1997-02-07"
@@ -3648,12 +3304,12 @@
   },
   {
    "nome": "Panchito López",
-   "nivel": 6.78,
-   "data": "2026-12-17",
-   "variacao_cm": 2,
+   "nivel": 7.43,
+   "data": "2026-12-18",
+   "variacao_cm": 65,
    "recorde": {
-    "nivel": 7.23,
-    "data": "2026-10-19"
+    "nivel": 7.43,
+    "data": "2026-12-18"
    },
    "minimo": {
     "nivel": 0.1,
@@ -3663,9 +3319,9 @@
   },
   {
    "nome": "Coratei",
-   "nivel": 6.41,
-   "data": "2026-12-17",
-   "variacao_cm": 36,
+   "nivel": 6.46,
+   "data": "2026-12-18",
+   "variacao_cm": 5,
    "recorde": {
     "nivel": 7.71,
     "data": "2026-12-03"
@@ -3678,9 +3334,9 @@
   },
   {
    "nome": "Ita Corá",
-   "nivel": 7.9,
-   "data": "2026-12-17",
-   "variacao_cm": 36,
+   "nivel": 8.35,
+   "data": "2026-12-18",
+   "variacao_cm": 45,
    "recorde": {
     "nivel": 8.45,
     "data": "2026-10-22"
@@ -3708,9 +3364,9 @@
   },
   {
    "nome": "Encarnación",
-   "nivel": 10.0,
-   "data": "2026-12-17",
-   "variacao_cm": -30,
+   "nivel": 9.8,
+   "data": "2026-12-18",
+   "variacao_cm": -20,
    "recorde": {
     "nivel": 12.0,
     "data": "2023-12-31"
@@ -3724,8 +3380,8 @@
   {
    "nome": "Pozo Hondo",
    "nivel": 3.49,
-   "data": "2026-12-17",
-   "variacao_cm": 37,
+   "data": "2026-12-18",
+   "variacao_cm": 0,
    "recorde": {
     "nivel": 5.73,
     "data": "2026-01-24"
@@ -3753,9 +3409,9 @@
   },
   {
    "nome": "Estación Arirai",
-   "nivel": 5.37,
-   "data": "2026-12-17",
-   "variacao_cm": 5,
+   "nivel": 5.43,
+   "data": "2026-12-18",
+   "variacao_cm": 6,
    "recorde": {
     "nivel": 6.78,
     "data": "2023-07-29"
@@ -3767,7 +3423,7 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-17T22:32:15-03:00",
+ "portos_dado_de": "2026-12-18T10:02:16-03:00",
  "normais_portos": {
   "Asunción": {
    "p10": 1.1,
@@ -3800,9 +3456,9 @@
   "acao": "Prepárate para salir",
   "cota": 5.5,
   "rotulo": "Cota crítica (alerta roja municipal)",
-  "nivel": 7.5,
-  "leitura": "2026-12-17",
-  "vigente_hasta": "2026-12-19T00:00:00-03:00",
+  "nivel": 7.7,
+  "leitura": "2026-12-18",
+  "vigente_hasta": "2026-12-20T00:00:00-03:00",
   "validade_regra": "Hasta la próxima lectura diaria de la DMH (máximo 48 h desde la lectura)"
  },
  "cap": {
@@ -4675,8 +4331,9 @@
   "texto": "El río Paraguay en Asunción pasó 5,50 m el 08/12/2026"
  },
  "falhas": [
+  "altura_municipal",
   "refugios_ocupacao"
  ],
- "falhas_seguidas_max": 9,
+ "falhas_seguidas_max": 32,
  "aviso_fonte": null
 }

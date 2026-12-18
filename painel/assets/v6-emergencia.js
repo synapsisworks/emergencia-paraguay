@@ -846,7 +846,10 @@ document.addEventListener("click", ev => {
     });
     p.hidden = !vivas;
   }
-  vencer(); setInterval(vencer, 60000);
+  function vencerSelo() { // C1: o selo do celular some junto com a linha
+    document.querySelectorAll(".em-selo[data-vence]").forEach(function (s) { s.hidden = !(new Date(s.dataset.vence).getTime() > Date.now()); });
+  }
+  vencer(); vencerSelo(); setInterval(function () { vencer(); vencerSelo(); }, 60000);
 })();
 
 /* previsões (chuva por departamento e subida do rio): o bloco do rio some quando a corrida vence; o arquivo novo chega a
