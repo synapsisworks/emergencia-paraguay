@@ -145,6 +145,11 @@ body:has(main.em) .pub-topo { display: none; }   /* sem anúncio no topo: a prim
 .em-prev-dias button[aria-pressed="true"] { background: var(--em-acao); border-color: var(--em-acao); color: var(--em-sobre); }
 .em-leg-prev i { width: 12px; height: 10px; border-radius: 2px; margin-left: var(--em-e1); }
 .em i.k-ger { width: 12px; height: 10px; border-radius: 2px; background: #b9bdc7; }
+/* camada Familias M1 (Davy, 17/12/2026): os departamentos não são pintados; a legenda mostra a cor do texto do número */
+.em-legenda .k-txt { font-weight: var(--em-p1); }
+.em-legenda .k-txt-cheia { color: #7a2e12; }
+.em-legenda .k-txt-ger { color: #4a4f5a; }
+.em-legenda.em-leg-cidade .em-leg-ger { display: none; }
 .em i.k-sat { width: 12px; height: 10px; border-radius: 2px; background: rgba(11, 110, 153, .55); border: 1px solid #0b6e99; } /* C1 (Davy, 17/12/2026) */
 
 /* ================= 4. folha ================= */
@@ -352,6 +357,12 @@ button.em-linha .ic { color: var(--em-sec); transform: rotate(-90deg); }
 .em-servs button[aria-pressed="true"] { border-color: var(--em-acao); }
 .em-serv-txt { margin-top: var(--em-e3) !important; font: var(--em-p1) var(--em-f3)/var(--em-lh) var(--em-letra); }
 .em-serv-txt small { display: block; margin-top: var(--em-e1); font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
+/* F4 · B1 e A1 (Davy, 17/12/2026): a altura do rio a que o barrio pode ter água, com o aviso colado (um fio por bloco) */
+.em-cota { margin-top: var(--em-e4); padding-top: var(--em-e4); border-top: 1px solid var(--em-fio); }
+.em-cota-t { margin: 0 !important; font: var(--em-p3) var(--em-f4)/var(--em-lh-tit) var(--em-letra); color: var(--em-tinta); }
+.em-cota-s { margin-top: var(--em-e2) !important; font: var(--em-p1) var(--em-f3)/var(--em-lh) var(--em-letra); }
+.em-cota-av { margin-top: var(--em-e3) !important; padding: var(--em-e3); border-radius: var(--em-raio-p); background: var(--em-fundo-2); font: var(--em-p1) var(--em-f2)/var(--em-lh) var(--em-letra); }
+.em-cota small { display: block; margin-top: var(--em-e2); font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
 .em-demo { margin-top: var(--em-e2) !important; font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
 .em-tel-mas { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: var(--em-e3); width: 100%; min-height: 56px; padding: var(--em-e2) 0;
   border: 0; border-top: 1px solid var(--em-fio); background: none; text-align: left; cursor: pointer; color: var(--em-tinta); }

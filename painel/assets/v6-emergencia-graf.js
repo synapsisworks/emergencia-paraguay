@@ -30,7 +30,8 @@
     });
     (c.refs || []).forEach(function (r) {
       s += '<line x1="' + m.e + '" x2="' + (W - m.d) + '" y1="' + sy(r.v) + '" y2="' + sy(r.v) + '" stroke="' + COR.ref + '" stroke-width="1" stroke-dasharray="4 3"/>' +
-        '<text x="' + (r.dir ? W - m.d - 4 : m.e + 6) + '" y="' + (sy(r.v) + (r.dir ? 14 : -5)) + '"' + (r.dir ? ' text-anchor="end"' : "") + ' font-size="12" fill="' + COR.refTx + '">' + esc(r.rot) + "</text>";
+        // r.meio: rótulo no meio, acima da linha (onde a série passa longe dele)
+        '<text x="' + (r.meio ? (m.e + W - m.d) / 2 : r.dir ? W - m.d - 4 : m.e + 6) + '" y="' + (sy(r.v) + (r.dir && !r.meio ? 14 : -5)) + '"' + (r.meio ? ' text-anchor="middle"' : r.dir ? ' text-anchor="end"' : "") + ' font-size="12" fill="' + COR.refTx + '" stroke="#fff" stroke-width="3" paint-order="stroke">' + esc(r.rot) + "</text>";
     });
     s += '<line x1="' + m.e + '" x2="' + (W - m.d) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '" stroke="' + COR.eixo + '"/>';
     (c.xticks || []).forEach(function (t, i, a) {
@@ -46,7 +47,7 @@
       if (!pts.length) return;
       var d = pts.map(function (p, i) { return (i ? "L" : "M") + sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1); }).join(" ");
       if (se.area) s += '<path d="' + d + " L" + sx(pts[pts.length - 1][0]).toFixed(1) + " " + (H - m.b) + " L" + sx(pts[0][0]).toFixed(1) + " " + (H - m.b) + 'Z" fill="rgba(44,52,89,.08)"/>';
-      s += '<path d="' + d + '" fill="none" stroke="' + corL(se) + '" stroke-width="' + (se.forte ? (se.cor ? 3 : 2.5) : (se.cor ? 2 : 1.5)) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<path d="' + d + '" fill="none" stroke="' + corL(se) + '" stroke-width="' + (se.forte ? (se.cor ? 3 : 2.5) : (se.cor ? 2 : 1.5)) + '"' + (se.tracejado ? ' stroke-dasharray="5 4"' : "") + ' stroke-linejoin="round" stroke-linecap="round"/>';
       var u = pts[pts.length - 1];
       if (se.forte) s += '<circle' + ax(sx(u[0])) + ' cx="' + sx(u[0]) + '" cy="' + sy(u[1]) + '" r="4" fill="' + corL(se) + '"/>';
       if (se.rot) fins.push({ x: sx(u[0]) + 6, y: sy(u[1]) + 4, t: se.rot, forte: se.forte, ax: sx(u[0]), cor: corT(se) });

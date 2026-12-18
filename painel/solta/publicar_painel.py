@@ -94,13 +94,14 @@ def estado(url, dados):
 
 
 # a mancha de enchente (F3, satélite) muda uma vez por dia, na rotina diária (--mancha); a de 30 min só a republica
-PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json", "emergencia-mancha.json"]
+PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json", "emergencia-mancha.json",
+             "emergencia-ano.json"]  # F4 (17/12/2026): o ano do rio acumula dia a dia; mora no site como as previsões
 
 
 def _coletado(p):
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
-        return d.get("coletado_em") or d.get("dado_de") or ""
+        return d.get("coletado_em") or d.get("dado_de") or d.get("atualizado_em") or ""
     except (OSError, ValueError):
         return ""
 
@@ -138,6 +139,20 @@ def previsoes(dados):
 
 # o coletor lê páginas de fora: roda sem a chave da Cloudflare e sem o canal do ntfy (auditoria de segurança, 16/12/2026)
 SEM_CHAVES = {k: v for k, v in os.environ.items() if not k.startswith(("CLOUDFLARE_", "NTFY_", "GITHUB_TOKEN"))} | {"PYTHONIOENCODING": "utf-8"}
+
+
+def ano_do_rio(dados):
+    """F4: junta a série desta coleta ao arquivo do ano (só baixa da DMH se faltar dia). Falha não para a rodada: fica o ano de antes."""
+    cod = "import atualizar_ano_do_rio as m, pathlib, sys; m.EMERG = pathlib.Path(sys.argv[1]); m.main()"
+    try:
+        r = subprocess.run([sys.executable, "-c", cod, str(dados)], cwd=V6, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=4 * 60, env=SEM_CHAVES)
+        print(("ano do rio: " + (r.stdout.strip() or r.stderr.strip()))[-600:])
+    except subprocess.TimeoutExpired:
+        print("ano do rio: passou de 4 min, fica o ano de antes", file=sys.stderr)
+    arq = V6 / "assets" / "emergencia-ano.json"
+    if arq.exists():  # o gerador leu o arquivo ao ser importado; entrega a versão desta rodada
+        GS.GE.ANO = json.loads(arq.read_text(encoding="utf-8"))
 
 
 def coletar(dados, extra=()):
@@ -215,6 +230,7 @@ def main():
     if a.mancha:
         mancha()
     previsoes(dados)
+    ano_do_rio(dados)
     shutil.rmtree(DIST, ignore_errors=True)
     GS.gerar(dados=dados, saida=DIST, local=a.local)
     (DIST / "estado").mkdir(exist_ok=True)
