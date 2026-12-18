@@ -77,7 +77,7 @@ async function iniciar() {
   let ATIVAS = new Set((qs.has("capas") ? qs.get("capas").split(",") : PADRAO).filter(k => GRUPOS[k]));
   /* alerta vencido (16/12/2026): sem área no mapa, o botão "Alerta DMH" ligava e não mostrava nada. Sai o botão e a
      legenda; volta sozinho quando o coletor trouxer um alerta novo e a página for regenerada. */
-  if (!vigente) { ATIVAS.delete("alerta"); document.querySelectorAll('.em-capas [data-cam="alerta"], #em-legenda [data-cam="alerta"]').forEach(n => n.remove()); }
+  if (!vigente) { ATIVAS.delete("alerta"); document.querySelectorAll('.em-capas [data-cam="alerta"], #em-legenda [data-cam="alerta"], .em-selo').forEach(n => n.remove()); }
   /* A1/V1/B1/C1 (Davy, 17/12/2026): água vista pelo satélite (Copernicus GFM, Sentinel-1). Arquivo próprio de ~600 KB,
      baixado só quando a pessoa liga a camada. Sem número de pessoas (o radar não vê água entre casas e subestimava muito
      na cidade); azul-petróleo, e a Lluvia sai enquanto ela estiver ligada, para os dois azuis não se confundirem.
@@ -200,7 +200,8 @@ async function iniciar() {
     ["prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ePrev ? "visible" : "none"); });
     if (ATIVAS.has("satelite")) { satCarregar(); ["chu-t", "prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); }); }
     if (ePrev) ["chu-t", "fam-t", "fam-ta"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
-    document.querySelectorAll(".em-capas button").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
+    document.querySelectorAll(".em-capas button[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
+    document.querySelectorAll(".em-capas-n").forEach(n => { n.textContent = ATIVAS.size; }); // C1: quantas estão ligadas, no botão «Capas»
     document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva" && !sp.classList.contains("em-leg-asu")) sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); }); verAsu();
     legenda();
     const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna"); history.replaceState(history.state, "", u);
@@ -217,7 +218,7 @@ async function iniciar() {
     if ((ATIVAS.has("rios") || ATIVAS.has("familias")) && typeof pad.left === "number") pad.left += 100; // "Asunción · río 7,10 m" sai à esquerda do ponto
     mapa.fitBounds(b, { padding: pad, maxZoom: ATIVAS.size === 1 && ATIVAS.has("refugios") ? 13 : 9, duration: reduz.matches || enquadrar === "ja" ? 0 : 900, easing: mola });
   }
-  document.querySelectorAll(".em-capas button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".em-capas button[data-cam]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.cam;
     if (MODO === "uno") ATIVAS = new Set([k]);
     else if (ATIVAS.has(k)) ATIVAS.delete(k); else ATIVAS.add(k);
@@ -225,6 +226,31 @@ async function iniciar() {
     if (ATIVAS.has(k) && k === "satelite") ATIVAS.delete("lluvia"); if (ATIVAS.has(k) && k === "lluvia") ATIVAS.delete("satelite");
     camadas(ATIVAS.has(k) ? k : false);
   }));
+  /* C1 (Davy, 17/12/2026, ref. Google Maps): no celular as camadas moram numa lista que sobe de baixo. Abre pelo
+     «Capas» do pé do mapa; fecha no «Listo», no véu, no Esc e no voltar do celular (o toque fora não muda camada). */
+  const abrirCapas = document.querySelector(".em-capas-abrir"), listaCapas = document.getElementById("em-capas"), veuCapas = document.querySelector(".em-capas-veu");
+  if (abrirCapas && listaCapas && mainEl) {
+    const aberta = () => mainEl.classList.contains("capas-aberta");
+    const pos = sim => {
+      if (sim === aberta()) return;
+      mainEl.classList.toggle("capas-aberta", sim); abrirCapas.setAttribute("aria-expanded", String(sim)); if (veuCapas) veuCapas.hidden = !sim;
+      if (sim) { listaCapas.setAttribute("role", "dialog"); listaCapas.setAttribute("aria-modal", "true"); listaCapas.setAttribute("aria-labelledby", "em-capas-tit");
+        history.pushState(Object.assign({}, history.state, { emCapas: 1 }), ""); const b1 = listaCapas.querySelector("button[data-cam]"); if (b1) b1.focus({ preventScroll: true }); }
+      else { listaCapas.setAttribute("role", "group"); listaCapas.removeAttribute("aria-modal"); listaCapas.removeAttribute("aria-labelledby"); abrirCapas.focus({ preventScroll: true }); }
+    };
+    const fechar = () => { if (!aberta()) return; if (history.state && history.state.emCapas) history.back(); else pos(false); };
+    abrirCapas.addEventListener("click", () => pos(true));
+    listaCapas.querySelector(".em-capas-listo").addEventListener("click", fechar);
+    if (veuCapas) veuCapas.addEventListener("click", fechar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && aberta()) fechar(); });
+    // o voltar devolve a entrada de antes de abrir, com as camadas daquela hora no endereço: regrava as de agora (F5)
+    addEventListener("popstate", () => { if (!aberta()) return; pos(false);
+      const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna"); history.replaceState(history.state, "", u); });
+    matchMedia("(min-width: 1000px)").addEventListener("change", e => { if (e.matches && aberta()) pos(false); });
+  }
+  // C1: o selo do aviso de tormenta liga a área do alerta e leva o mapa até ela
+  const selo = document.querySelector(".em-selo");
+  if (selo) selo.addEventListener("click", () => { ATIVAS.add("alerta"); camadas("alerta"); });
   legenda();
   document.querySelectorAll(".em-chuva button").forEach(b => b.addEventListener("click", () => {
     JAN = b.dataset.ch;
@@ -269,7 +295,7 @@ async function iniciar() {
       const p = f.properties, v = p.fam || p.geral || 0, t = p.fam ? "cheia" : p.geral ? "geral" : "sd";
       return { type: "Feature", geometry: f.geometry, properties: { nome: p.nome, fam: p.fam || 0, geral: p.geral || 0, pop: p.pop || 0, v, t,
         pri: p.nome === "Central" ? 2 : t === "cheia" ? 1 : 0,
-        rot: (p.nome === "Central" ? "Central (sin Asunción)" : p.nome) + "\n" + (t === "cheia" ? mil(v) + " familias" + porQue : t === "geral" ? mil(v) + " familias" : "sin datos") } }; });
+        rot: (p.nome === "Central" ? "Central (sin Asunción)" : p.nome) + "\n" + (t === "cheia" ? mil(v) + " familias" + porQue : t === "geral" ? mil(v) + " familias por otras emergencias" : "sin datos") } }; });
     // Asunción: rótulo à esquerda da cidade (sobre o rio), para não tampar as zonas nem marcar um bairro
     famPts.push({ type: "Feature", geometry: { type: "Point", coordinates: [-57.655, -25.285] },
       properties: { nome: "Asunción", v: asuN, t: "cheia", pri: 3, rot: "Asunción (capital)\n" + mil(asuN) + " familias" + (M.sen && M.sen.asu_cheia ? " por la crecida" : " desplazadas") } });

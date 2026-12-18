@@ -644,3 +644,67 @@ body.em-pagina .ck-site .ck-config { display: none; }
 .em-prev-fte { margin-top: var(--em-e2); font: var(--em-p1) var(--em-f1)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
 .em-prev-rio[hidden] { display: none; }
 .em-pop { margin: 0 0 var(--em-e3) !important; font: var(--em-p1) var(--em-f2)/var(--em-lh) var(--em-letra); color: var(--em-sec); }
+
+/* ================= 14. C1 (Davy, 17/12/2026, ref. botão de camadas do Google Maps): menos botões sobre o mapa ===========
+   No celular: o aviso de tormenta vira um selo; as camadas saem do alto e moram numa lista que sobe de baixo, aberta pelo
+   botão «Capas» (o número diz quantas estão ligadas); «Ver todo Paraguay» vira o ícone do país; a legenda fica só com
+   os símbolos, em cima do botão, e quebra linha em vez de rolar. No computador nada muda. */
+.em-selo, .em-capas-abrir, .em-capas-cab, .em-capas-veu, .em-capas .cp-tx small, .em-capas .cp-sw { display: none; }
+.em-capas .cp-tx b { font-weight: inherit; }
+.em-capas-veu[hidden] { display: none !important; }
+@media (max-width: 999px) {
+  .em-topo .em-pilula { display: none; }
+  .em-selo { display: flex; align-items: center; gap: var(--em-e2); justify-self: stretch; min-height: var(--em-toque); padding: var(--em-e1) var(--em-e3);
+    border: 0; border-radius: 22px; background: var(--em-fundo); box-shadow: var(--em-sombra); text-align: left; cursor: pointer; touch-action: manipulation;
+    font: var(--em-p1) 14px/1.35 var(--em-letra); color: var(--em-sec); transition: transform var(--em-curto); }
+  .em-selo:active { transform: scale(.98); transition-duration: 80ms; }
+  .em-selo[hidden] { display: none; }
+  .em-selo i { width: 10px; height: 10px; border-radius: 50%; background: var(--em-atencao); flex: none; }
+  .em-selo span { flex: 1; min-width: 0; }
+  .em-selo b { color: var(--em-tinta); font-weight: var(--em-p2); }
+  .em-selo svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .em-pe-mapa { display: flex; flex-direction: column; align-items: flex-start; gap: var(--em-e2); }
+  .em-pe-mapa .em-legenda { order: 1; }
+  .em-pe-mapa .em-prev-dias { order: 2; }
+  .em-pe-lin { order: 3; display: flex; gap: var(--em-e2); align-items: center; }
+  .em-legenda { flex-wrap: wrap; white-space: normal; overflow: visible; column-gap: var(--em-e3); row-gap: var(--em-e1); font-size: 13px; line-height: 1.3; padding: 6px var(--em-e3); }
+  .em-legenda .em-leg-txt, .em-legenda .em-so-pc { display: none !important; }
+  .em-legenda #em-leg-chuva { flex: 1 1 100%; flex-wrap: wrap; white-space: normal; row-gap: var(--em-e1); }   /* o 24 h | 72 h desce de linha, nunca corta */
+  .em-legenda .em-leg-asu { display: block; flex: 1 1 100%; white-space: normal; }   /* o total de Asunción quebra linha, nunca corta */
+  .em-capas-abrir { pointer-events: auto; display: inline-flex; align-items: center; gap: var(--em-e2); min-height: var(--em-toque); padding: 0 var(--em-e4); border: 0;
+    border-radius: 999px; background: var(--em-fundo); color: var(--em-tinta); box-shadow: var(--em-sombra); font: var(--em-p2) 14px/1 var(--em-letra);
+    cursor: pointer; touch-action: manipulation; transition: transform var(--em-curto); }
+  .em-capas-abrir:active { transform: scale(.96); transition-duration: 80ms; }
+  .em-capas-abrir svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .em-capas-n { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--em-acao); color: var(--em-sobre);
+    font-size: 12px; display: grid; place-items: center; }
+  .em-ver-py { width: var(--em-toque); height: var(--em-toque); padding: 0; margin: 0; justify-content: center; border: 0; }
+  .em-ver-py span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* a lista: sobe de baixo, nome inteiro, uma linha de explicação e o interruptor */
+  .em-topo .em-capas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; gap: 0; margin: 0; max-width: none; max-height: 80svh;
+    overflow-y: auto; overscroll-behavior: contain; padding: var(--em-e2) var(--em-e4) calc(var(--em-e4) + env(safe-area-inset-bottom)); background: var(--em-fundo);
+    border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .18); transform: translateY(105%); visibility: hidden;
+    transition: transform var(--em-medio) var(--em-mola), visibility 0s linear var(--em-medio); }
+  .em.capas-aberta .em-topo .em-capas { transform: none; visibility: visible; transition: transform var(--em-medio) var(--em-mola), visibility 0s; }
+  .em.capas-aberta .em-mapa-caixa { z-index: 3; }   /* a lista e o véu passam por cima da folha do painel (z 2) */
+  .em-capas-veu { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, .25); }
+  .em-capas-cab { display: flex; align-items: center; justify-content: space-between; min-height: var(--em-toque); }
+  .em-capas-cab h2 { margin: 0; font: var(--em-p2) 17px/1.3 var(--em-letra); color: var(--em-tinta); }
+  .em-capas .em-capas-listo { box-shadow: none; border-radius: var(--em-raio); min-height: var(--em-toque); padding: 0 var(--em-e3); margin-right: calc(-1 * var(--em-e3)); border: 0; background: none; color: var(--em-acao);
+    font: var(--em-p2) 16px/1 var(--em-letra); cursor: pointer; }
+  .em-topo .em-capas button[data-cam] { display: grid; grid-template-columns: 24px minmax(0, 1fr) 48px; gap: var(--em-e3); align-items: center; width: 100%;
+    min-height: 56px; padding: var(--em-e2) 0; border-radius: 0; border-top: 1px solid var(--em-fio); background: none; color: var(--em-tinta); box-shadow: none; text-align: left; }
+  .em-topo .em-capas button[data-cam][aria-pressed="true"] { background: none; color: var(--em-tinta); }
+  .em-topo .em-capas button[data-cam]:active { transform: none; background: var(--em-fundo-2, #f4f5f7); }
+  .em-topo .em-capas button svg.ic { width: 22px; height: 22px; }
+  .em-capas .cp-tx { display: grid; gap: 2px; min-width: 0; }
+  .em-capas .cp-tx b { font: var(--em-p2) 17px/1.3 var(--em-letra); }
+  .em-capas .cp-tx small { display: block; font: var(--em-p1) 13px/1.35 var(--em-letra); color: var(--em-sec); }
+  .em-capas .cp-sw { display: block; position: relative; width: 44px; height: 26px; justify-self: end; border-radius: 999px; background: #c9cdd6; transition: background-color var(--em-curto); }
+  .em-capas .cp-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform var(--em-medio) var(--em-mola); }
+  .em-capas button[aria-pressed="true"] .cp-sw { background: var(--em-acao); }
+  .em-capas button[aria-pressed="true"] .cp-sw::after { transform: translateX(18px); }
+}
