@@ -18,12 +18,23 @@ const raiz = document.body.dataset.raiz || "../";
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
 const mil = n => Number(n).toLocaleString("es-PY");
 const falhou = () => { if (off) off.hidden = false; };
-const QUADROS = { asu: [[-57.665, -25.33], [-57.575, -25.24]], py: [[-62.65, -27.6], [-54.25, -19.3]] };
+const QUADROS = { asu: [[-57.665, -25.33], [-57.575, -25.24]], py: [[-62.65, -27.6], [-54.25, -19.3]],
+  // região de Asunción (Central e arredores): o pronóstico em tela baixa, onde o país inteiro não cabe na faixa livre
+  central: [[-58.35, -26.05], [-56.85, -24.55]] };
 // a folha cobre a parte de baixo do mapa no celular (--em-espia): o enquadramento desconta essa faixa
+const cel = () => !matchMedia("(min-width: 1000px)").matches;
 const MARGEM = () => { const cel = !matchMedia("(min-width: 1000px)").matches, f = document.getElementById("em-folha");
   const cobre = cel && f ? Math.max(0, innerHeight - f.getBoundingClientRect().top) : 0;
   const topo = document.querySelector(".em-topo");
-  return { top: topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104, bottom: Math.max(16, Math.min(cobre + 16, caixa.clientHeight - (topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104) - 140)), left: 16, right: cel ? 16 : 56 }; };
+  // o pé do mapa (Capas, períodos e legenda) também cobre o mapa no celular: o enquadramento desconta (18/12/2026, revisor de tela)
+  const peM = cel ? document.querySelector(".em-pe-mapa") : null, pe = peM && peM.offsetHeight ? Math.round(peM.getBoundingClientRect().height) + 8 : 0;
+  const top = topo ? Math.round(topo.getBoundingClientRect().height) + 24 : 104;
+  let t = top, b = Math.max(16, Math.min(cobre + 16 + pe, caixa.clientHeight - top - 80));
+  // tela baixa (390 × 520): a faixa livre entre o selo e o pé é menor do que o país cabe no zoom mínimo, e o mapa ia parar
+  // em Buenos Aires; o quadro passa a usar pelo menos 140 px, e o selo e o pé cobrem a borda (revisor de tela, 18/12/2026)
+  let falta = 140 - (caixa.clientHeight - t - b);
+  if (falta > 0) { const d = Math.min(falta, Math.max(0, t - 16)); t -= d; falta -= d; if (falta > 0) b = Math.max(16, b - falta); }
+  return { top: t, bottom: b, left: 16, right: cel ? 16 : 56, apertado: falta + (top - t) > 0, real: { top, bottom: Math.max(16, cobre + 16 + pe) } }; };
 const COR = { dado: "#c0392b", noite: "#1f2c66", zona: "#d35400", prensa: "#7a2e12" };
 const CORES_ZONA = ["#f9e3b4", "#f3b25f", "#e2702a", "#c8102e", "#7d0a1d"]; // C2, as mesmas do mapa anterior
 
@@ -60,6 +71,23 @@ async function iniciar() {
     const g = c.getContext("2d"); g.beginPath(); g.arc(t / 2, t / 2, r * px, 0, 7); g.fillStyle = vazio ? "#fff" : cor; g.fill();
     g.lineWidth = borda * px; g.strokeStyle = vazio ? cor : "#fff"; g.stroke();
     return { width: t, height: t, data: g.getImageData(0, 0, t, t).data };
+  }
+  // R2-A (Davy, 19/12/2026): «ao invés de uma bola, um ícone de nuvem com chuva, trovoada»: a nuvem na cor da escala de
+  // mm, gotas que aumentam com a chuva e raio a partir de 100 mm; sem chuva (menos de 1 mm), só o contorno da nuvem
+  function nuvem(cor, nivel, vazio) {
+    const px = 2, W = 32 * px, c = document.createElement("canvas"); c.width = c.height = W;
+    const g = c.getContext("2d"); g.scale(px, px); g.lineJoin = "round"; g.lineCap = "round";
+    g.beginPath(); g.arc(11, 14, 6, Math.PI * 0.5, Math.PI * 1.5); g.arc(17, 10, 7.5, Math.PI * 1.05, Math.PI * 1.95);
+    g.arc(23, 15, 5, Math.PI * 1.5, Math.PI * 0.5); g.closePath();
+    g.fillStyle = vazio ? "#fff" : cor; g.fill(); g.lineWidth = 2; g.strokeStyle = vazio ? cor : "#fff"; g.stroke();
+    if (vazio) return { width: W, height: W, data: g.getImageData(0, 0, W, W).data };
+    if (nivel >= 3) { // trovoada: raio amarelo com borda escura, por baixo da nuvem
+      g.beginPath(); g.moveTo(18, 19); g.lineTo(13, 26); g.lineTo(17, 26); g.lineTo(14, 31.5); g.lineTo(21.5, 23.5); g.lineTo(17.5, 23.5); g.lineTo(20.5, 19); g.closePath();
+      g.fillStyle = "#f9ab00"; g.fill(); g.lineWidth = 1.2; g.strokeStyle = "#5a3d00"; g.stroke();
+    } else [[16], [12, 20], [10, 16, 22]][nivel].forEach(x => { // gotas
+      g.beginPath(); g.moveTo(x, 21.5); g.lineTo(x - 1.5, 27.5); g.lineWidth = 4.2; g.strokeStyle = "#fff"; g.stroke();
+      g.lineWidth = 2.2; g.strokeStyle = cor; g.stroke(); });
+    return { width: W, height: W, data: g.getImageData(0, 0, W, W).data };
   }
   const ROT = { "text-font": ["Noto Sans Medium"], "text-size": 12, "text-optional": false, "icon-allow-overlap": false, "text-allow-overlap": false, "text-padding": 3, "icon-padding": 2 };
   const HALO = { "text-color": "#1b1f2a", "text-halo-color": "#ffffff", "text-halo-width": 1.6 };
@@ -121,6 +149,13 @@ async function iniciar() {
      (D1), na mesma escala de azul das estações. ECMWF com GFS de reserva, faixa única dos dois modelos (M1). Nunca parece
      alerta: a ficha leva o aviso de que as alertas oficiais são da DMH e da SEN. Some sozinho quando a corrida vence. */
   let PREV = (window.EM_PREV || {}).chuva || null, DIA = 0;
+  { const per = new URLSearchParams(location.search).get("chuva") || ""; // F5: o período escolhido volta
+    if (/^p\d$/.test(per)) { JAN = "prev"; DIA = +per.slice(1); } }
+  // R2 (Davy, 18/12/2026): «não precisa desse botão de 24 e 72 horas». A fileira só tem os dias do pronóstico.
+  // a: as estações (últimas 24 h) ficam sempre no mapa e o dia tocado pinta os departamentos por baixo (tocar de novo tira);
+  // b: a camada da chuva é só o pronóstico, sempre com um dia marcado. Rodada em _opcoes/r2 (?r2=b)
+  const R2 = new URLSearchParams(location.search).get("r2") === "b" ? "b" : "a";
+  if (R2 === "b") JAN = "prev";
   const prevVale = () => !!(PREV && PREV.deptos && PREV.valido_ate && new Date(PREV.valido_ate).getTime() > Date.now());
   const SEM = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
   const diaCurto = iso => SEM[new Date(iso + "T12:00:00-03:00").getDay()] + " " + +iso.slice(8, 10);
@@ -147,28 +182,37 @@ async function iniciar() {
     return CHUVA.janela24 === "24h" ? "lluvia en las últimas 24 h" : "lluvia desde ayer 00:00";
   }
   function legenda() { // período e hora do dado; velho (plano B ou mais de 2 h) fica em laranja com "dato de las HH:MM"
-    const l = document.getElementById("em-leg-chuva"), g = document.querySelector(".em-chuva");
+    const l = document.getElementById("em-leg-chuva"), g = document.querySelector(".em-periodos");
     if (!l || !g) return;
+    if (JAN === "prev" && !prevVale()) JAN = "24";
     const ePrev = JAN === "prev" && prevVale();
     const tem = (ePrev || !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length)) && ATIVAS.has("lluvia") && !ATIVAS.has("satelite"); l.hidden = g.hidden = !tem;
-    const dz = document.querySelector(".em-prev-dias"), lp = document.getElementById("em-leg-prev");
-    if (dz) dz.hidden = !(tem && ePrev); if (lp) lp.hidden = !(tem && ePrev);
-    const bp = document.querySelector('.em-chuva [data-ch="prev"]'); if (bp) bp.hidden = !prevVale();
+    // celular (Davy, 18/12/2026): com a chuva ligada, a linha da legenda mostra só a escala de mm da chuva
+    const lg = document.getElementById("em-legenda"); if (lg) lg.classList.toggle("em-leg-so-chuva", tem);
+    periodos();
     const ls = document.getElementById("em-leg-sat");
     if (ls && SAT && SAT.d0) { const dd = d => +d.slice(8, 10), ii = [satIdade(SAT.d1), satIdade(SAT.d0)];
       ls.querySelector("b").textContent = "agua vista por satélite, " + (SAT.d0 === SAT.d1 ? dm(SAT.d1) : dd(SAT.d0) + " al " + dm(SAT.d1))
         + " (hace " + (ii[0] === ii[1] ? ii[0] : ii[0] + " a " + ii[1]) + " días)"; }
     if (!tem) return;
-    if (ePrev) { l.classList.remove("velho"); l.querySelector("b").textContent = "pronóstico, no es una alerta"; return; }
+    // a escala é a das cores do mapa: departamentos do pronóstico ou bolhas das estações (cada cor a partir de N mm)
+    const ESC = ePrev ? [["#cfe2f3", "1"], ["#9ec5e8", "10"], ["#5b8fd1", "50"], ["#2b5fb0", "100"], ["#173f86", "200"]]
+      : [["#9ec5e8", "1"], ["#5b8fd1", "10"], ["#2b5fb0", "50"], ["#173f86", "100"], ["#0b2a63", "200"]];
+    const esc = l.querySelector(".em-leg-esc");
+    if (esc && esc.dataset.k !== String(ePrev)) { esc.dataset.k = String(ePrev);
+      esc.innerHTML = (ePrev ? "mm previstos " : "mm ") + ESC.map(([c, t]) => '<i style="background:' + c + '"></i>' + t).join(" ") + "+"; }
+    const lv = l.querySelector(".em-leg-velho");
+    if (ePrev) { l.classList.remove("velho"); l.querySelector("b").textContent = "pronóstico, no es una alerta"; if (lv) lv.textContent = ""; return; }
     const idadeMin = (Date.now() - new Date(CHUVA.dado_de).getTime()) / 60000, velho = CHUVA.ok === false || idadeMin > 120;
     const hh = CHUVA.dado_de.slice(11, 16);
     l.classList.toggle("velho", velho);
     l.querySelector("b").textContent = periodo() + (velho ? " · dato de las " + hh + " del " + dm(CHUVA.dado_de) + ", la DMH no respondió después" : " · DMH, " + hh);
+    if (lv) lv.textContent = velho ? "atrasado " + hh : ""; // celular: o aviso curto, na mesma linha
   }
   function quadroDe(k) { // onde a camada tem dado: é para lá que o mapa vai quando ela é ligada
     const pts = [];
     const junta = c => { if (typeof c[0] === "number") pts.push(c); else c.forEach(junta); };
-    if (k === "lluvia" && JAN === "prev" && prevVale()) return QUADROS.py;
+    if (k === "lluvia" && JAN === "prev" && prevVale()) return MARGEM().apertado ? QUADROS.central : QUADROS.py;
     if (k === "lluvia" && CHUVA) { const est = CHUVA.estacoes, mx = Math.max(...est.map(e => JAN === "72" ? e.mm72 : e.mm24));
       est.filter(e => (JAN === "72" ? e.mm72 : e.mm24) >= Math.max(10, mx * 0.25)).forEach(e => pts.push([e.lon, e.lat])); }
     if (k === "rios") M.portos.features.forEach(f => pts.push(f.geometry.coordinates));
@@ -193,18 +237,39 @@ async function iniciar() {
     [Math.min(q[1][0], QUADROS.py[1][0]), Math.min(q[1][1], QUADROS.py[1][1])]];
   // mola criticamente amortecida (sem repique), a mesma régua do resto do painel
   const mola = t => 1 - (1 + 9 * t) * Math.exp(-9 * t);
+  // Enquadra o quadro q. Em tela baixa (faixa livre menor que 140 px), o fitBounds deslocava o centro pela diferença entre a
+  // folga do topo e a do pé e mandava o país para fora da tela (revisor de tela, 18/12/2026): aí o centro do quadro vai para o
+  // meio da faixa livre de verdade, no zoom que couber (ou no mínimo do mapa), e Asunción nunca sai da faixa.
+  function enquadrarQ(q, pad, op) {
+    if (!pad.apertado) return mapa.fitBounds(q, Object.assign({ padding: pad }, op));
+    const real = Object.assign({}, pad, pad.real); delete real.real; delete real.apertado;
+    const H = caixa.clientHeight, livre = Math.max(20, H - real.top - real.bottom); if (H - real.top - real.bottom < 20) real.bottom = Math.max(0, H - real.top - 20);
+    const cam = mapa.cameraForBounds(q, { padding: { top: pad.top, bottom: pad.bottom, left: pad.left, right: pad.right } });
+    const z = Math.max(mapa.getMinZoom(), Math.min(cam && cam.zoom != null ? cam.zoom : mapa.getMinZoom(), op.maxZoom || 22));
+    const M_ = maplibregl.MercatorCoordinate, c = M_.fromLngLat([(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2]), a = M_.fromLngLat([-57.63, -25.28]);
+    const mundo = 512 * Math.pow(2, z), meia = livre / 2 - 14; let dy = (a.y - c.y) * mundo;
+    if (Math.abs(dy) > meia) c.y = a.y - Math.sign(dy) * Math.max(0, meia) / mundo;
+    // offset, não padding: o padding do easeTo fica gravado no mapa e o enquadramento seguinte (cameraForBounds) passava da
+    // altura e caía no zoom mínimo; «Volver a Asunción» não voltava (revisor de tela, 3ª leitura, 18/12/2026)
+    mapa.easeTo({ center: new M_(c.x, c.y, 0).toLngLat(), zoom: z, offset: [(real.left - real.right) / 2, real.top + livre / 2 - H / 2],
+      duration: op.duration, easing: op.easing });
+  }
   function camadas(enquadrar) {
     NOMES.forEach(k => GRUPOS[k].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ATIVAS.has(k) ? "visible" : "none"); }));
     // pronóstico ligado: um departamento nunca tem duas cores (a das famílias sai enquanto ele estiver ligado)
     const ePrev = ATIVAS.has("lluvia") && JAN === "prev" && prevVale();
     ["prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", ePrev ? "visible" : "none"); });
     if (ATIVAS.has("satelite")) { satCarregar(); ["chu-t", "prev-f", "prev-l", "prev-t"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); }); }
-    if (ePrev) ["chu-t", "fam-t", "fam-ta"].forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
+    if (R2 === "b" && mapa.getLayer("chu-t")) mapa.setLayoutProperty("chu-t", "visibility", "none");
+    if (ePrev) (R2 === "a" ? ["fam-t", "fam-ta"] : ["chu-t", "fam-t", "fam-ta"]).forEach(l => { if (mapa.getLayer(l)) mapa.setLayoutProperty(l, "visibility", "none"); });
     document.querySelectorAll(".em-capas button[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(ATIVAS.has(b.dataset.cam))));
     document.querySelectorAll(".em-capas-n").forEach(n => { n.textContent = ATIVAS.size; }); // C1: quantas estão ligadas, no botão «Capas»
     document.querySelectorAll("#em-legenda [data-cam]").forEach(sp => { if (sp.id !== "em-leg-chuva" && !sp.classList.contains("em-leg-asu")) sp.hidden = sp.dataset.cam === "nada" ? ATIVAS.size > 0 : !ATIVAS.has(sp.dataset.cam); }); verAsu();
     legenda();
-    const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna"); history.replaceState(history.state, "", u);
+    const u = new URL(location.href); u.searchParams.set("capas", [...ATIVAS].join(",") || "ninguna");
+    // o período da chuva também sobrevive ao F5 (revisor de tela, 18/12/2026): 72 ou p<dia>; 24 h é o padrão e não escreve
+    const per = ATIVAS.has("lluvia") && JAN !== "24" ? (JAN === "prev" ? "p" + DIA : JAN) : ""; if (per) u.searchParams.set("chuva", per); else u.searchParams.delete("chuva");
+    history.replaceState(history.state, "", u);
     if (!enquadrar || !ATIVAS.size) return;
     // P7 (Davy, 17/12/2026): ligar uma camada não muda o enquadramento. O mapa só anda quando a camada ligada agora não
     // aparece na parte livre acima da folha (fora dela ou pequena demais para ver), e então enquadra só ela, nessa parte.
@@ -216,7 +281,11 @@ async function iniciar() {
     // o nome do porto sai à direita do ponto ("Encarnación 10,35 m"): sem essa folga, o do canto leste ficava cortado
     const pad = Object.assign({}, MARGEM()); if (ATIVAS.has("rios") && typeof pad.right === "number") pad.right += 130;
     if ((ATIVAS.has("rios") || ATIVAS.has("familias")) && typeof pad.left === "number") pad.left += 100; // "Asunción · río 7,10 m" sai à esquerda do ponto
-    mapa.fitBounds(b, { padding: pad, maxZoom: ATIVAS.size === 1 && ATIVAS.has("refugios") ? 13 : 9, duration: reduz.matches || enquadrar === "ja" ? 0 : 900, easing: mola });
+    // a folga dos rótulos encolhe na tela estreita: a 320 px ela somava 262 px e o país saía da tela (revisor de tela, 18/12/2026)
+    const larg = caixa.clientWidth, sobra = pad.left + pad.right - larg * 0.35;
+    if (sobra > 0) { const extra = pad.left + pad.right - 32 - (cel() ? 0 : 40), f = extra > 0 ? Math.max(0, 1 - sobra / extra) : 1;
+      pad.left = 16 + (pad.left - 16) * f; pad.right = (cel() ? 16 : 56) + (pad.right - (cel() ? 16 : 56)) * f; }
+    enquadrarQ(b, pad, { maxZoom: ATIVAS.size === 1 && ATIVAS.has("refugios") ? 13 : 9, duration: reduz.matches || enquadrar === "ja" ? 0 : 900, easing: mola });
   }
   document.querySelectorAll(".em-capas button[data-cam]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.cam;
@@ -250,24 +319,55 @@ async function iniciar() {
   }
   // C1: o selo do aviso de tormenta liga a área do alerta e leva o mapa até ela
   const selo = document.querySelector(".em-selo");
-  if (selo) selo.addEventListener("click", () => { ATIVAS.add("alerta"); camadas("alerta"); });
+  if (selo) selo.addEventListener("click", () => { ATIVAS.add("alerta"); camadas("alerta");
+    if (window.EMDetalhe) window.EMDetalhe({ tipo: "cap", tit: selo.textContent.trim(), vence: selo.dataset.vence }); });
   legenda();
-  document.querySelectorAll(".em-chuva button").forEach(b => b.addEventListener("click", () => {
-    JAN = b.dataset.ch;
-    document.querySelectorAll(".em-chuva button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    if (mapa.getSource("chuva")) mapa.getSource("chuva").setData(chuvaFC());
-    camadas(JAN === "prev" ? true : null);
-  }));
-  function montarDias() { // chips jue 17 · vie 18 · sáb 19 · dom 20, da corrida em vigor
-    const dz = document.querySelector(".em-prev-dias"); if (!dz || !PREV || !PREV.dias) return;
-    if (DIA >= PREV.dias.length) DIA = 0;
-    dz.replaceChildren(...PREV.dias.map((d, i) => { const b = document.createElement("button"); b.type = "button";
-      b.textContent = diaCurto(d); b.setAttribute("aria-pressed", String(i === DIA));
-      b.addEventListener("click", () => { DIA = i; dz.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
-        ["prev", "prev_pt"].forEach(k => mapa.getSource(k) && mapa.getSource(k).setData(prevFC(k === "prev" ? "deptos" : "deptos_pt"))); legenda(); });
-      return b; }));
+  // Períodos (Davy, 18/12/2026): 24 h, 72 h e os dias do pronóstico numa fileira só, rolável na horizontal; substitui o
+  // seletor que ficava dentro da legenda e a fileira dos dias, que juntos viravam uma caixa por cima do mapa
+  function periodos() {
+    const g = document.querySelector(".em-periodos"); if (!g) return;
+    const itens = [];
+    if (R2 === "b" && JAN !== "prev" && prevVale()) JAN = "prev";
+    if (PREV && PREV.dias && prevVale()) { if (DIA >= PREV.dias.length) DIA = 0; PREV.dias.forEach((d, i) => itens.push(["p" + i, diaCurto(d)])); }
+    const chave = itens.map(x => x[0]).join();
+    if (g.dataset.k !== chave) { g.dataset.k = chave;
+      g.replaceChildren(...itens.map(([k, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.per = k; b.textContent = t;
+        if (k[0] === "p") b.setAttribute("aria-label", "Pronóstico, " + t); return b; })); }
+    const atual = JAN === "prev" ? "p" + DIA : JAN;
+    g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.per === atual)));
+    alinhar(g);
+    bordas();
   }
-  montarDias();
+  // W1 (Davy, 18/12/2026): a fileira nunca para com um botão cortado na borda esquerda (abria «4 h» no lugar de
+  // «24 h»). Rola até o início de um botão, o mais à esquerda possível, deixando o marcado inteiro à vista.
+  function alinhar(g) {
+    if (!g || g.hidden || g.scrollWidth <= g.clientWidth + 1) return;
+    const bs = [...g.querySelectorAll("button")], s = bs.findIndex(b => b.getAttribute("aria-pressed") === "true");
+    if (s < 0) return;
+    const fim = bs[s].offsetLeft + bs[s].offsetWidth, ini = bs.map(b => b.offsetLeft - bs[0].offsetLeft);
+    const visto = bs[s].offsetLeft - bs[0].offsetLeft >= g.scrollLeft && fim - bs[0].offsetLeft <= g.scrollLeft + g.clientWidth;
+    const F = 10; // largura do esmaecimento da esquerda: ele cai no vão vazio do botão anterior, nunca no marcado
+    if (visto && ini.some(x => Math.abs(x - g.scrollLeft) < 2 || Math.abs(x - F - g.scrollLeft) < 2)) return;
+    let i = 0; while (i < s && fim - bs[0].offsetLeft - ini[i] + F > g.clientWidth - 2) i++;
+    g.scrollLeft = i ? ini[i] - F : 0;
+  }
+  // a fileira que não cabe esmaece na borda onde há mais botões (a 320 px só cabem uns 100 px dela): mostra que rola
+  function bordas() { const g = document.querySelector(".em-periodos"); if (!g) return;
+    g.classList.toggle("mais-dir", g.scrollLeft + g.clientWidth < g.scrollWidth - 2); g.classList.toggle("mais-esq", g.scrollLeft > 2); }
+  const gPer = document.querySelector(".em-periodos");
+  if (gPer) { gPer.addEventListener("scroll", bordas, { passive: true }); window.addEventListener("resize", () => { alinhar(gPer); bordas(); }); }
+  if (gPer) gPer.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-per]"); if (!b) return;
+    const k = b.dataset.per, eraPrev = JAN === "prev";
+    if (R2 === "a" && JAN === "prev" && DIA === +k.slice(1)) JAN = "24"; // R2-A: tocar o dia marcado volta só às estações
+    else if (k[0] === "p") { JAN = "prev"; DIA = +k.slice(1); ["prev", "prev_pt"].forEach(n => mapa.getSource(n) && mapa.getSource(n).setData(prevFC(n === "prev" ? "deptos" : "deptos_pt"))); }
+    else JAN = k;
+    if (mapa.getSource("chuva")) mapa.getSource("chuva").setData(chuvaFC());
+    camadas(JAN === "prev" && !eraPrev ? "lluvia" : null); // enquadra só a chuva, e só se ela não estiver à vista
+    // o botão tocado fica inteiro à vista, com a borda esquerda no começo de um botão (só a fileira rola)
+    alinhar(gPer); bordas();
+  });
+  periodos();
 
   mapa.on("load", () => {
     mapa.addImage("porto", circulo(COR.noite, 6, 2), { pixelRatio: 2 });
@@ -386,10 +486,10 @@ async function iniciar() {
     // (a de Encarnación, 286 mm, é a notícia); o porto vizinho volta ao aproximar.
     mapa.addSource("chuva", { type: "geojson", data: chuvaFC() });
     const MM = ["get", "mm"], AZ = ["#9ec5e8", "#5b8fd1", "#2b5fb0", "#173f86", "#0b2a63"];
-    AZ.forEach((c, i) => mapa.addImage("chu-" + i, circulo(c, 12, 1.5), { pixelRatio: 2 }));
-    mapa.addImage("chu-z", circulo("#8c8c8c", 4, 1.5, true), { pixelRatio: 2 });
+    AZ.forEach((c, i) => mapa.addImage("chu-" + i, nuvem(c, Math.min(i, 3)), { pixelRatio: 2 }));
+    mapa.addImage("chu-z", nuvem("#8c8c8c", 0, true), { pixelRatio: 2 });
     // bolha e número no MESMO símbolo: entram juntos na colisão (nada sobreposto; o que não cabe volta ao aproximar)
-    const TAM = ["interpolate", ["exponential", 0.5], MM, 1, 0.34, 50, 0.62, 300, 1];
+    const TAM = ["interpolate", ["exponential", 0.5], MM, 1, 0.6, 50, 0.78, 300, 1]; // nuvem legível mesmo com pouca chuva
     mapa.addLayer({ id: "chu-t", type: "symbol", source: "chuva", filter: ["!=", ["get", "dup"], 1],
       layout: { ...ROT, "icon-image": ["case", ["<", MM, 1], "chu-z", ["step", MM, "chu-0", 10, "chu-1", 50, "chu-2", 100, "chu-3", 200, "chu-4"]],
         "icon-size": ["interpolate", ["linear"], ["zoom"], 5, ["*", 0.8, TAM], 10, ["*", 1.25, TAM]],
@@ -404,6 +504,35 @@ async function iniciar() {
     // o porto de Asunción fica em todo zoom (o rótulo «Asunción · río» com a mancha saiu com a M1, 17/12/2026);
     // o total de Asunción vai para o alto da pilha, para ser colocado antes dos outros rótulos
     mapa.setLayerZoomRange("porto-asu", 0, 24); mapa.moveLayer("fam-ta");
+
+    // W1 (Davy, 18/12/2026; regra de 15/12, nada sobreposto no mapa): nenhum nome passa por trás de botão, selo ou
+    // legenda. Cada peça por cima do mapa vira um símbolo invisível do mesmo tamanho, no alto da pilha, que entra na
+    // colisão: o rótulo vizinho troca de lado (text-variable-anchor) ou some, e volta quando a peça sai de cima.
+    mapa.addSource("bloqueio", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    mapa.addLayer({ id: "bloqueio", type: "symbol", source: "bloqueio",
+      layout: { "icon-image": ["get", "img"], "icon-allow-overlap": true, "icon-ignore-placement": false,
+        "icon-rotation-alignment": "viewport", "icon-pitch-alignment": "viewport" }, paint: { "icon-opacity": 0 } });
+    const PECAS = ".em-topo > *:not(.em-capas):not(.em-capas-veu), .em-pe-mapa > *, .em-pe-lin > *";
+    let quadroBq = 0;
+    const bloquear = () => { quadroBq = 0; if (!mapa.getSource("bloqueio")) return;
+      const c = mapa.getCanvas().getBoundingClientRect(), fs = [];
+      document.querySelectorAll(PECAS).forEach(n => {
+        if (n.classList.contains("em-pe-lin") || n.hidden || getComputedStyle(n).display === "none") return;
+        const r = n.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+        const x0 = Math.max(r.left, c.left) - 3, x1 = Math.min(r.right, c.right) + 3, y0 = Math.max(r.top, c.top) - 3, y1 = Math.min(r.bottom, c.bottom) + 3;
+        if (x1 - x0 < 4 || y1 - y0 < 4) return;
+        const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0), img = "bq-" + w + "x" + h;
+        if (!mapa.hasImage(img)) mapa.addImage(img, { width: w, height: h, data: new Uint8Array(w * h * 4) });
+        const ll = mapa.unproject([(x0 + x1) / 2 - c.left, (y0 + y1) / 2 - c.top]);
+        fs.push({ type: "Feature", properties: { img }, geometry: { type: "Point", coordinates: [ll.lng, ll.lat] } });
+      });
+      mapa.getSource("bloqueio").setData({ type: "FeatureCollection", features: fs });
+    };
+    const pedirBq = () => { if (!quadroBq) quadroBq = requestAnimationFrame(bloquear); };
+    mapa.on("move", pedirBq); mapa.on("resize", pedirBq); addEventListener("resize", pedirBq);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(pedirBq); document.querySelectorAll(".em-topo, .em-pe-mapa").forEach(n => ro.observe(n)); }
+    new MutationObserver(pedirBq).observe(caixa.parentNode, { subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    bloquear();
 
     // toque: o detalhe abre na folha (window.EMDetalhe, montado com textContent)
     const abrir = p => { if (window.EMDetalhe) window.EMDetalhe(p); };
@@ -448,7 +577,7 @@ async function iniciar() {
       // cada estado com o seu ícone (Davy, 16/12/2026): o contorno do Paraguai (tirado dos departamentos do mapa) para ver o
       // país; a seta de voltar para Asunción (o globo lia como "idioma" e o alfinete repetia o do «Adónde ir»)
       const ic = vpy.querySelector("svg"); if (ic) ic.innerHTML = py ? '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>' : '<path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/>';
-      mapa.fitBounds(py ? QUADROS.py : QUADROS.asu, { padding: MARGEM(), duration: reduz.matches ? 0 : 900, easing: mola });
+      enquadrarQ(py ? QUADROS.py : QUADROS.asu, MARGEM(), { duration: reduz.matches ? 0 : 900, easing: mola });
     });
     window.MAPA_PRONTO = true;
   });
@@ -483,9 +612,10 @@ async function iniciar() {
     refugios() { return (M.refugios && M.refugios.features) || []; },
     camadas() { return [...ATIVAS]; },
     ligar(lista) { ATIVAS = new Set(lista.filter(k => GRUPOS[k])); camadas(true); },
-    prev(p) { if (!p || !p.chuva) return; PREV = p.chuva; montarDias();
+    prev(p) { if (!p || !p.chuva) return; PREV = p.chuva; periodos();
       ["prev", "prev_pt"].forEach(k => mapa.getSource(k) && mapa.getSource(k).setData(prevFC(k === "prev" ? "deptos" : "deptos_pt")));
-      if (JAN === "prev" && !prevVale()) { JAN = "24"; document.querySelectorAll(".em-chuva button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.ch === "24"))); }
+      if (JAN === "prev" && !prevVale()) JAN = "24";
+      periodos();
       camadas(null); },
     chuva(c) { if (!c) return; CHUVA = c; if (mapa.getSource("chuva")) mapa.getSource("chuva").setData(chuvaFC()); legenda(); },
     irPara(id) { // a lista de refúgios em «Más» leva ao ponto no mapa e abre o detalhe

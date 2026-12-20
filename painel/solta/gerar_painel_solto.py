@@ -50,6 +50,11 @@ ARQUIVOS = (["v6-emergencia.css", "v6-emergencia.js", "v6-emergencia-graf.js", "
              "emergencia-mancha.json",  # água vista pelo satélite (F3); a página só baixa ao ligar a camada
              "emergencia-regua.webp", "emergencia-kit.webp",
              "mapa-lib/pmtiles-3.2.1.js", "mapa-lib/protomaps-basemaps-5.1.0.js"])
+# aba «Asunción» (F5, V2 + C1, 18/12/2026): só entra quando o gerador traz a aba; o JS lê os dados na pasta dele mesmo
+ARQUIVOS_ASU = ["v6-emergencia-asuncion.js", "v6-emergencia-asuncion.css", "emergencia-asu-base.json", "emergencia-asu-anos.json",
+                "emergencia-asu-grade.webp", "emergencia-asu-corrente.webp", "emergencia-asu-relevo-claro-C1.webp",
+                "emergencia-asu-relevo-claro-C1-leve.webp", "emergencia-historico.json", "emergencia-ano.json",
+                "emergencia-temporal.json"]  # tormenta (F6a-3, 18/12/2026): só baixa quando a pessoa toca «Tormenta»
 PASTAS = ["fontes", "mapa-lib/maplibre-6.22.0", "mapa-lib/glifos"]
 PMTILES_LOCAL = "assets/mapa-lib/paraguai-20261012-z14.pmtiles"
 LOGO = SOLTA / "marca" if (SOLTA / "marca").exists() else V6.parents[2] / "site" / "img" / "marca"  # repositório da página: cópia em solta/marca
@@ -103,6 +108,9 @@ def adaptar_corpo(c, D):
 
 def casca(corpo, D):
     v = GE.VERSAO
+    asu = 'id="em-a-asuncion"' in corpo  # a aba Asunción só leva o JS e o CSS dela quando o gerador a monta
+    asu_css = f'<link rel="stylesheet" href="assets/v6-emergencia-asuncion.css?v={v}">' if asu else ""
+    asu_js = f'<script src="assets/v6-emergencia-asuncion.js?v={v}" defer></script>' if asu else ""
     css = '<link rel="stylesheet" href="assets/solta/base-portal.css">' 
     og = URL + "assets/emergencia-tarjeta.png"
     e = html.escape
@@ -121,7 +129,7 @@ def casca(corpo, D):
 <meta property="og:description" content="{e(DESCRICAO)}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
 <meta property="og:locale" content="es_PY"><meta name="twitter:card" content="summary_large_image">
 <link href="assets/{FONTES_CSS}" rel="stylesheet">
-{css}<link rel="stylesheet" href="assets/mapa-lib/maplibre-6.22.0/maplibre-gl.css"><link rel="stylesheet" href="assets/v6-emergencia.css?v={v}"><link rel="stylesheet" href="assets/solta/solta.css?v={v}">
+{css}<link rel="stylesheet" href="assets/mapa-lib/maplibre-6.22.0/maplibre-gl.css"><link rel="stylesheet" href="assets/v6-emergencia.css?v={v}"><link rel="stylesheet" href="assets/solta/solta.css?v={v}">{asu_css}
 <script src="assets/solta/solta.js?v={v}"></script>
 </head>
 <body data-raiz="./" class="em-pagina em-solta">
@@ -133,7 +141,7 @@ def casca(corpo, D):
 <p><a href="{SITE_SYNAPSIS}">synapsisworks.com</a></p></footer>
 <script src="assets/v6-emergencia-graf.js?v={v}"></script><script src="assets/v6-emergencia.js?v={v}"></script>
 <script src="assets/mapa-lib/pmtiles-3.2.1.js"></script><script src="assets/mapa-lib/protomaps-basemaps-5.1.0.js"></script>
-<script type="module" src="assets/v6-emergencia-mapa3.js?v={v}"></script>
+<script type="module" src="assets/v6-emergencia-mapa3.js?v={v}"></script>{asu_js}
 </body>
 </html>
 '''
@@ -164,6 +172,9 @@ def headers():
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/emergencia-previsoes.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/emergencia-temporal.json
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/fontes/*
@@ -227,6 +238,9 @@ def copiar(saida, local):
     for x in ARQUIVOS:
         (saida / "assets" / x).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(a / x, saida / "assets" / x)
+    for x in ARQUIVOS_ASU:  # só existem depois da F5; sem a aba no corpo, ficam sem uso
+        if (a / x).exists():
+            shutil.copy2(a / x, saida / "assets" / x)
     for p in PASTAS:
         shutil.copytree(a / p, saida / "assets" / p, dirs_exist_ok=True)
     (saida / "assets" / "solta").mkdir(parents=True, exist_ok=True)

@@ -706,6 +706,40 @@ def main():
           f" | falhas: {', '.join(d['falhas']) or 'nenhuma'}")
     if d["falhas_seguidas_max"] >= 2:
         print(f"ATENÇÃO: fonte falhou {d['falhas_seguidas_max']} vezes seguidas (no ar, aviso ao celular pelo ntfy)", file=sys.stderr)
+    if saida == SAIDA:
+        temporal_se_velho()
+
+
+def temporal_se_velho(horas=3, teto_ciclo_s=440):
+    """Temporal de 8/12 (modo Tormenta do mapa de Asunción), no mesmo ciclo de 30 min, mas só a cada 3 horas.
+
+    A leitura completa leva ~140 s (95 mil relatos, medido em 18/12/2026), e o dado de um temporal passado muda devagar.
+    Roda em processo separado, depois do rio já gravado, com limite de tempo: se travar ou falhar, o rio não espera
+    nem cai, e o arquivo anterior continua servindo (atualizar_temporal.py só troca o arquivo inteiro no fim).
+    A tarefa do Windows mata o ciclo aos 8 min (480 s): o temporal só usa o que sobra até 440 s e, se sobrar menos de
+    3 min, fica para o ciclo seguinte."""
+    import subprocess
+    alvo = SAIDA.parent / "emergencia-temporal.json"
+    try:
+        ult = dt.datetime.fromisoformat(json.loads(alvo.read_text(encoding="utf-8"))["coletado_em"])
+        idade_h = (dt.datetime.now(ult.tzinfo) - ult).total_seconds() / 3600
+    except (OSError, ValueError, KeyError, TypeError):
+        idade_h = 99.0
+    if idade_h < horas:
+        return
+    limite_s = teto_ciclo_s - (time.monotonic() - INICIO)
+    if limite_s < 180:
+        registrar(f"temporal adiado: o ciclo já usou {time.monotonic() - INICIO:.0f} s (dado de {idade_h:.1f} h)")
+        return
+    try:
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("atualizar_temporal.py"))], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=limite_s)
+        fim = (r.stdout.strip().splitlines() or ["(sem saída)"])[-1]
+        registrar(f"temporal (dado de {idade_h:.1f} h): código {r.returncode} | {fim[:240]}")
+    except subprocess.TimeoutExpired:
+        registrar(f"temporal: passou de {limite_s:.0f} s e foi interrompido; fica o arquivo anterior")
+    except Exception as ex:  # noqa: BLE001
+        registrar(f"temporal não rodou ({type(ex).__name__}: {ex}); fica o arquivo anterior")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 EMERGENCIA_ATIVA = True   # interruptor: False tira a faixa da capa e de Nacionales na próxima geração
-VERSAO = "1512z"
+VERSAO = "1812w"
 e = html.escape
 IC_AL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>'
 IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
@@ -906,6 +906,17 @@ def aba_barrio():
 
 
 
+def aba_asuncion():
+    """Modo Asunción, V2 «Claro de ponta a ponta» com as cores C1 (Davy, 18/12/2026; régua F5-1 de 17/12): a altura do
+    rio que a pessoa arrasta redesenha a água em Asunción, com a faixa de incerteza, o histórico desde 1904, os barrios
+    e a bajante. v6-emergencia-asuncion.js monta tudo na primeira vez que a aba abre; no computador, o mapa cobre o mapa
+    do país enquanto a aba está aberta. A fonte é a linha «Fuente» da própria tela, que abre o «Cómo se calculó»."""
+    return '''<section class="em-aba em-asu" data-a="asuncion" id="em-a-asuncion" role="tabpanel" aria-labelledby="em-t-asuncion" hidden>
+<h2 class="sr">El río y Asunción: hasta dónde llega el agua</h2>
+<div data-f5v><p class="em-fonte">Cargando el mapa de Asunción…</p></div>
+</section>'''
+
+
 def mais_item(id_, tit, sub, htm, aberto=False, valor=""):
     """M1 «Lista que já diz o número» (escolha do Davy, rodada de 15/12/2026): a linha mostra o dado à direita antes de
     abrir; aberta, a seção começa pelo número ou pelo gráfico."""
@@ -1096,11 +1107,14 @@ def corpo(D, CH, agora=None):
         if "torment" in (tit + " " + cap.get("evento", "")).lower():  # "Tormentas severas", como a pessoa fala
             sev = (cap.get("severidade") or "").lower()
             tit = "Tormentas" + (f" {sev}s" if sev in ("severa", "extrema", "moderada") else "")
-        lin.append(f'<span class="lin dmh" data-vence="{e(v)}"><b>Alerta de tormentas</b> <span>{e(tit)} hasta las {v[11:16]} del {v[8:10]}/{v[5:7]}</span></span>')
-        # C1 (Davy, 17/12/2026): no celular o aviso vira um selo de uma ou duas linhas; tocar liga a área do alerta no mapa
+        # T (Davy, 18/12/2026): «poderia ficar só tormentas extremas para ocupar menos espaço»; a validade fica na ficha
+        lin.append(f'<span class="lin dmh" data-vence="{e(v)}" title="{e(tit)} hasta las {v[11:16]} del {v[8:10]}/{v[5:7]}"><b>{e(tit)}</b></span>')
+        # C1 (Davy, 17/12/2026): no celular o aviso vira um selo; tocar liga a área do alerta no mapa.
+        # W1 (Davy, 18/12/2026): só «Tormentas extremas», numa linha; a validade fica na ficha que o toque abre
         mes = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."][int(v[5:7]) - 1]
-        selo = (f'<button type="button" class="em-selo" data-vence="{e(v)}" data-cam-selo="alerta"><i aria-hidden="true"></i>'
-                f'<span><b>{e(tit)}</b> hasta el {int(v[8:10])}&nbsp;{mes},&nbsp;{v[11:16]}</span>'
+        selo = (f'<button type="button" class="em-selo" data-vence="{e(v)}" data-cam-selo="alerta" '
+                f'aria-label="{e(tit)} hasta el {int(v[8:10])} {mes}, {v[11:16]}. Ver en el mapa"><i aria-hidden="true"></i>'
+                f'<span aria-hidden="true"><b>{e(tit)}</b></span>'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>')
     else:
         selo = ""
@@ -1108,7 +1122,7 @@ def corpo(D, CH, agora=None):
     sem_js = {"aviso_fonte": D.get("aviso_fonte"), "rio": D["rio"], "serie": D["serie"], "normal": D.get("normal"), "alerta_rio": D.get("alerta_rio"), "aviso": D.get("aviso"),
               "coletado_em": D["coletado_em"], "fonte_cotas": D["fonte_cotas"], "ultimo_evento": D.get("ultimo_evento"), "chuva": D.get("chuva")}
     abas = "".join(f'<button type="button" role="tab" id="em-t-{i}" aria-controls="em-a-{i}" data-a="{i}" aria-selected="{"true" if i == "ahora" else "false"}"{"" if i == "ahora" else " tabindex=\"-1\""}>{t}</button>'
-                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("mas", "Más")])
+                   for i, t in [("ahora", "Ahora"), ("hacer", "Qué hacer"), ("barrio", "Mi barrio"), ("asuncion", "Asunción"), ("mas", "Más")])
     # C1 (Davy, 15/12/2026): sem atalhos de região; o enquadramento vem da camada ligada
     # camadas do mapa (Davy, 15/12/2026: "fica muita informação misturada… filtros para a pessoa ir ativando")
     CAMADAS = [("lluvia", "Lluvia", "k-chu"), ("rios", "Ríos y puertos", "k-por"), ("refugios", "Refugios", "k-ref"),
@@ -1117,19 +1131,16 @@ def corpo(D, CH, agora=None):
                ("satelite", "Satélite", "k-sat")]
     # C1 (Davy, 17/12/2026, ref. Google Maps): no celular os botões moram numa lista que sobe de baixo, aberta pelo botão
     # «Capas» do pé do mapa; no computador seguem como chips sobre o mapa. São os mesmos botões nos dois.
-    DESC = {"lluvia": "Estaciones de la DMH, 24 o 72&nbsp;h", "rios": "Altura de hoy en cada puerto", "refugios": "Refugios de la Municipalidad",
+    DESC = {"lluvia": "Estaciones de la DMH y pronóstico, que no es una alerta", "rios": "Altura de hoy en cada puerto", "refugios": "Refugios de la Municipalidad",
             "familias": "Por departamento (SEN) y zonas de Asunción", "alerta": "Aviso de tormenta de la DMH", "satelite": "Agua vista por el Sentinel-1"}
     cam = ('<div class="em-capas" id="em-capas" role="group" aria-label="Capas del mapa">'
            '<div class="em-capas-cab"><h2 id="em-capas-tit">Capas del mapa</h2><button type="button" class="em-capas-listo">Listo</button></div>'
            + "".join(f'<button type="button" data-cam="{k}" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC_CAMADA[k]}</svg>'
                      f'<span class="cp-tx"><b>{t}</b><small>{DESC[k]}</small></span><span class="cp-sw" aria-hidden="true"></span></button>' for k, t, c in CAMADAS)
            + '</div><div class="em-capas-veu" hidden></div>')
-    # C1/H1 (Davy, 15/12/2026): chuva por estação da DMH, 24 h com botão para 72 h
-    ch = ('<div class="em-chuva" role="group" aria-label="Lluvia acumulada en las estaciones de la DMH" hidden>'
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg>'
-          '<button type="button" data-ch="24" aria-pressed="true">24 h</button><button type="button" data-ch="72" aria-pressed="false">72 h</button>'
-          # L1 (Davy, 17/12/2026): pronóstico na mesma camada; o JS esconde o botão quando a corrida vence
-          '<button type="button" data-ch="prev" aria-pressed="false" hidden>Pronóstico</button></div>')
+    # Períodos da chuva (Davy, 18/12/2026, «nunca» tela poluída): 24 h, 72 h e os dias do pronóstico numa fileira só,
+    # rolável na horizontal, no pé do mapa; o JS monta os botões. A caixa branca com seletor, aviso e legenda em duas
+    # linhas deixou de existir: a legenda é a linha única, e «no es una alerta» mora na descrição da camada, no «Capas».
     # S1 (Davy, 17/12/2026): com o dado da SEN, a legenda separa a crecida do número geral
     sen = (P or {}).get("sen") or {}
     # M1 (Davy, 17/12/2026): nenhum departamento pintado; a cor é a do número. As áreas são só as zonas de Asunción.
@@ -1138,10 +1149,12 @@ def corpo(D, CH, agora=None):
                '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas<span class="em-so-pc"> en Asunción</span></span>') if sen.get("cheia") else \
               ('<span data-cam="familias" class="em-leg-txt"><b class="k-txt k-txt-cheia">Naranja</b>familias según la prensa</span>'
                '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas<span class="em-so-pc"> en Asunción</span></span>')
+    # a legenda nasce só com as camadas padrão (rios + famílias): antes de o mapa carregar, no 3G, o leitor via de relance
+    # todos os itens em três linhas (18/12/2026, regra «nunca» tela poluída); o JS acerta para o ?capas= da pessoa
     return enxugar(f'''<main id="conteudo" class="em em3" data-coleta="{e(D["coletado_em"])}" data-modo-capas="varios" data-capas="rios,familias">
 <div class="em-palco">
 <div class="em-mapa-caixa"><div id="em-mapa" class="em-mapa" role="region" aria-label="Mapa del Paraguay con puertos, zonas afectadas, refugios y el aviso de tormenta"></div><div class="em-topo">{pil}{cam}</div>
-<div class="em-pe-mapa"><div class="em-pe-lin"><button type="button" class="em-capas-abrir" aria-expanded="false" aria-controls="em-capas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/></svg>Capas<em class="em-capas-n" aria-label="activas">0</em></button><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/></svg><span>Ver todo Paraguay</span></button></div><div class="em-prev-dias" role="group" aria-label="Día del pronóstico" hidden></div><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa">{leg_fam}<span data-cam="refugios"><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i><span class="em-so-pc">puerto </span>sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i><span class="em-so-pc">puerto </span>sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b>{ch}</span><span id="em-leg-prev" class="em-leg-prev" hidden>mm previstos en el día: <i style="background:#cfe2f3"></i>1 a 10 <i style="background:#9ec5e8"></i>10 a 50 <i style="background:#5b8fd1"></i>50 a 100 <i style="background:#2b5fb0"></i>100 a 200</span><span data-cam="alerta"><i class="k-cap"></i>alerta de tormentas</span><span data-cam="satelite" id="em-leg-sat"><i class="k-sat"></i><b>agua vista por satélite</b></span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa para ver datos en el mapa</span></div></div>
+<div class="em-pe-mapa"><div class="em-pe-lin"><button type="button" class="em-capas-abrir" aria-expanded="false" aria-controls="em-capas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/></svg>Capas<em class="em-capas-n" aria-label="activas">0</em></button><button type="button" class="em-ver-py" id="em-ver-py" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 9.2L5.1 3.3L10.7 2.5L12.6 3.8L13.3 6.3L13.0 8.9L17.4 9.4L18.4 13.2L20.8 13.4L19.7 19.3L16.3 21.5L11.7 20.9L13.8 16.9L13.5 16.0L6.6 12.8z"/></svg><span>Ver todo Paraguay</span></button></div><div class="em-periodos" role="group" aria-label="Período de la lluvia" hidden></div><div class="em-legenda" id="em-legenda" role="group" aria-label="Leyenda del mapa">{leg_fam}<span data-cam="refugios" hidden><i class="k-ref"></i>refugio</span><span data-cam="rios"><i class="k-por"></i><span class="em-so-pc">puerto </span>sobre lo normal</span><span data-cam="rios"><i class="k-psd"></i><span class="em-so-pc">puerto </span>sin referencia</span><span id="em-leg-chuva" data-cam="lluvia" hidden><i class="k-chu"></i><b>lluvia en 24 h</b><span class="em-leg-velho"></span><span class="em-leg-esc"></span></span><span data-cam="alerta" hidden><i class="k-cap"></i>alerta de tormentas</span><span data-cam="satelite" id="em-leg-sat" hidden><i class="k-sat"></i><b>agua vista por satélite</b></span><span class="em-leg-nada" data-cam="nada" hidden>Activá una capa para ver datos en el mapa</span></div></div>
 <p class="em-mapa-off" id="em-mapa-off" hidden>El mapa no cargó. La lista de refugios y de puertos está en «Más».</p></div>
 <div class="em-folha" id="em-folha">
 <div class="em-alca"><button type="button" id="em-alca" aria-label="Subir o bajar el panel"></button></div>
@@ -1152,6 +1165,7 @@ def corpo(D, CH, agora=None):
 {aba_ahora(D, P, agora)}
 {aba_hacer(D, agora)}
 {aba_barrio()}
+{aba_asuncion()}
 {aba_mas(D, CH, R, fonte_ref)}
 </div></div>
 <script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};window.EM_COTA={js(COTA_META)};window.EM_ANO={js({"pts": (ANO or {}).get("pts", []), "ano": (ANO or {}).get("ano"), "normal_mes": NORMAL_ANO["normal_mes"], "recorde": NORMAL_ANO["recorde"]})};</script>
@@ -1160,10 +1174,12 @@ def corpo(D, CH, agora=None):
 
 # MapLibre 6.22.0 (ESM, servido do próprio protótipo; a 4.7.1 tem CVE crítica), pmtiles 3.2.1 e @protomaps/basemaps 5.1.0.
 CSS = (f'<link rel="stylesheet" href="../assets/mapa-lib/maplibre-6.22.0/maplibre-gl.css">'
-       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">')
+       f'<link rel="stylesheet" href="../assets/v6-emergencia.css?v={VERSAO}">'
+       f'<link rel="stylesheet" href="../assets/v6-emergencia-asuncion.css?v={VERSAO}">')
 JS = (f'<script src="../assets/v6-emergencia-graf.js?v={VERSAO}"></script><script src="../assets/v6-emergencia.js?v={VERSAO}"></script>'
       f'<script src="../assets/mapa-lib/pmtiles-3.2.1.js"></script><script src="../assets/mapa-lib/protomaps-basemaps-5.1.0.js"></script>'
-      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>')
+      f'<script type="module" src="../assets/v6-emergencia-mapa3.js?v={VERSAO}"></script>'
+      f'<script src="../assets/v6-emergencia-asuncion.js?v={VERSAO}" defer></script>')
 TITULO = "Emergencia por lluvias · El Nacional"
 
 

@@ -648,6 +648,11 @@
           ["info", "El satélite casi no ve el agua entre casas: en los barrios inundados la mancha queda corta. En Asunción, mirá las zonas de la Municipalidad (capa Familias)."],
           ["alerta", SS.aviso || "Es lo que vio el satélite hace unos días, no un pronóstico ni una alerta."]],
         acoes: [], fonte: "Satélite Sentinel-1, servicio de emergencias Copernicus (Unión Europea). " + (SS.atribuicao || "Contains modified Copernicus Emergency Management Service information 2026.") };
+    } else if (p.tipo === "cap" && p.tit) {
+      // T (Davy, 18/12/2026): o selo do mapa mostra só «Tormentas extremas»; a validade e a fonte ficam nesta ficha
+      c = { tipo: "Alerta de tormentas · DMH", ic: "alerta", nome: p.tit,
+        fatos: (p.vence ? [["hora", "Vigente hasta el " + dataHora(p.vence)]] : []).concat([["pin", "Zona marcada en el mapa"]]).concat(TORMENTA.slice(0, 1).map(function (t) { return ["info", t]; })),
+        acoes: [], fonte: "Dirección de Meteorología e Hidrología (DMH-DINAC), alerta oficial" };
     } else if (p.tipo === "zonam" && p.z) {
       c = { tipo: "Zona afectada · Centro Municipal N° " + p.z.id, ic: "zona", nome: p.z.nome, num: mil(p.z.familias), numRot: "familias afectadas",
         fatos: [["info", "Informe municipal sin fecha: no se suma a las 6.935 desplazadas del 14/12"]].concat(p.z.barrios && p.z.barrios.length ? [["pin", p.z.barrios.join(", ")]] : []),
@@ -784,7 +789,18 @@
 
   /* ---------------- abas da folha (P3, 15/12/2026): uma por vez; setas do teclado trocam de aba ---------------- */
   var abas = [].slice.call(document.querySelectorAll(".em-abas [role=tab]"));
+  // a aba aberta mora no endereço (?aba=asuncion), para o F5 não tirar a pessoa do lugar (CLAUDE.md do projeto, 18/12/2026);
+  // a primeira aba («Ahora») não escreve nada, e os outros parâmetros (capas=, ver=…) ficam como estão
+  function gravarAba(id) {
+    try { var u = new URL(location.href); if (!abas.length || id === abas[0].dataset.a) u.searchParams.delete("aba"); else u.searchParams.set("aba", id);
+      // o estado do mapa de Asunción (ver=, serie=, b=, q=) só vale dentro da aba dele: fora dela, sai do endereço
+      if (id !== "asuncion") ["ver", "serie", "b", "q"].forEach(function (k) { u.searchParams.delete(k); });
+      if (u.href !== location.href) history.replaceState(history.state, "", u.href); } catch (_) {}
+    // de volta à aba de Asunción, o mapa grava de novo o estado em que ficou (o temporal aberto sobrevive ao F5)
+    if (id === "asuncion" && typeof window.F5VEndereco === "function") try { window.F5VEndereco(); } catch (_) {}
+  }
   function abrirAba(id, foco) {
+    gravarAba(id);
     abas.forEach(function (b) { var on = b.dataset.a === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && foco) b.focus(); });
     document.querySelectorAll(".em-aba").forEach(function (s) { s.hidden = s.dataset.a !== id; });
     // a barra de abas é fixa: se a aba nova começa escondida sob ela (quem trocou estava no meio de uma aba longa),
@@ -822,6 +838,32 @@
   });
   document.querySelectorAll(".em-mais-i").forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) graficos(); }); });
   window.EMAbrirAba = abrirAba;
+  // F5 ou link com ?aba=: abre a aba guardada; sem o parâmetro, continua «Ahora»
+  var abaUrl = new URLSearchParams(location.search).get("aba");
+  if (abaUrl && abas.some(function (b) { return b.dataset.a === abaUrl && b.getAttribute("aria-selected") !== "true"; })) abrirAba(abaUrl);
+  // F5 devolve também a rolagem (CLAUDE.md do projeto, «tela não tira a pessoa do lugar», 18/12/2026): a posição fica no
+  // sessionStorage, por aba; na volta, espera a aba montar (o mapa de Asunción e a lista do temporal chegam depois) e
+  // insiste até 6 s, porque a página ainda cresce enquanto os dados chegam. Rolar à mão no meio cancela a volta.
+  (function () {
+    var CH = "em-rolagem", restaurando = true, tRol = 0;
+    try { history.scrollRestoration = "manual"; } catch (_) {}
+    function abaAtual() { var b = abas.filter(function (x) { return x.getAttribute("aria-selected") === "true"; })[0]; return b ? b.dataset.a : ""; }
+    function guardar() { if (restaurando) return; try { sessionStorage.setItem(CH, JSON.stringify({ a: abaAtual(), y: Math.round(window.scrollY), u: location.pathname })); } catch (_) {} }
+    window.addEventListener("scroll", function () { clearTimeout(tRol); tRol = setTimeout(guardar, 150); }, { passive: true });
+    window.addEventListener("pagehide", guardar);
+    var r = null; try { r = JSON.parse(sessionStorage.getItem(CH) || "null"); } catch (_) {}
+    if (!r || r.u !== location.pathname || r.a !== abaAtual() || !(r.y > 0)) { restaurando = false; return; }
+    var sec = $("#em-a-" + r.a), inicio = Date.now(), certo = 0;
+    function largar() { restaurando = false; ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, largar); }); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, largar, { passive: true }); });
+    (function tentar() {
+      if (!restaurando) return;
+      var montada = !sec || r.a !== "asuncion" || sec.dataset.pronto === "1";
+      if (montada) { window.scrollTo(0, r.y); certo = Math.abs(window.scrollY - r.y) < 2 ? certo + 1 : 0; }
+      if (certo >= 3 || Date.now() - inicio > (montada ? 6000 : 25000)) { largar(); return; }
+      setTimeout(tentar, 150);
+    })();
+  })();
   graficos();
 })();
 

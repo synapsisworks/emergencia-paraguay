@@ -27,6 +27,7 @@ Uso: py -3.12 prototipos/el-nacional/v6/solta/publicar_painel.py [--sem-publicar
 Ambiente no ar: CLOUDFLARE_API_TOKEN (só Workers Scripts: Edit, conta da Synapsis), CLOUDFLARE_ACCOUNT_ID, NTFY_TOPICO.
 """
 import argparse
+import datetime as dt
 import json
 import os
 import shutil
@@ -95,7 +96,8 @@ def estado(url, dados):
 
 # a mancha de enchente (F3, satélite) muda uma vez por dia, na rotina diária (--mancha); a de 30 min só a republica
 PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json", "emergencia-mancha.json",
-             "emergencia-ano.json"]  # F4 (17/12/2026): o ano do rio acumula dia a dia; mora no site como as previsões
+             "emergencia-ano.json",  # F4 (17/12/2026): o ano do rio acumula dia a dia; mora no site como as previsões
+             "emergencia-temporal.json"]  # T1 (18/12/2026): temporal de 3 em 3 h, o do site passa de uma rodada à outra
 
 
 def _coletado(p):
@@ -153,6 +155,25 @@ def ano_do_rio(dados):
     arq = V6 / "assets" / "emergencia-ano.json"
     if arq.exists():  # o gerador leu o arquivo ao ser importado; entrega a versão desta rodada
         GS.GE.ANO = json.loads(arq.read_text(encoding="utf-8"))
+
+
+def temporal(horas=3):
+    """T1 (Davy, 18/12/2026): luz, água, sinal e árvores do temporal (site dos voluntários e Municipalidad). Leva ~140 s,
+    por isso roda só quando o dado tem 3 h ou mais; falha não para a rodada: fica o temporal de antes."""
+    arq = V6 / "assets" / "emergencia-temporal.json"
+    try:
+        idade = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(_coletado(arq))).total_seconds() / 3600
+    except (TypeError, ValueError):
+        idade = 99
+    if idade < horas:
+        print(f"temporal: dado de {idade:.1f} h, fica para a próxima rodada")
+        return
+    try:
+        r = subprocess.run([sys.executable, str(V6 / "atualizar_temporal.py")], cwd=V6, stdin=subprocess.DEVNULL, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=4 * 60, env=SEM_CHAVES)
+        print(f"temporal (dado de {idade:.1f} h): código {r.returncode} | " + (r.stdout.strip() or r.stderr.strip())[-400:])
+    except subprocess.TimeoutExpired:
+        print("temporal: passou de 4 min, fica o de antes", file=sys.stderr)
 
 
 def coletar(dados, extra=()):
@@ -231,6 +252,7 @@ def main():
         mancha()
     previsoes(dados)
     ano_do_rio(dados)
+    temporal()
     shutil.rmtree(DIST, ignore_errors=True)
     GS.gerar(dados=dados, saida=DIST, local=a.local)
     (DIST / "estado").mkdir(exist_ok=True)
