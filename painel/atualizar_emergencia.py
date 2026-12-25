@@ -269,6 +269,37 @@ def ler_nivel_asu(base):
     return {"nivel": v, "data": f"{a}-{mth}-{d}", "serie": serie}
 
 
+def data_da_coluna(c, hoje):
+    """«22/12» vira 2026-12-22. A planilha não traz o ano: um dia mais de um mês à frente é do ano passado."""
+    if not re.fullmatch(r"\d\d/\d\d", c):
+        return None
+    try:
+        d = dt.date(hoje.year, int(c[3:5]), int(c[0:2]))
+    except ValueError:
+        return None
+    return (d.replace(year=hoje.year - 1) if d > hoje + dt.timedelta(days=31) else d).isoformat()
+
+
+FAMILIAS_TETO = 5000  # num refúgio só; o maior conteo até 25/12/2026 foi 1.375. Acima disso é erro de digitação
+
+
+def dias_divergentes(cols, totais, soma, essenciais, absurdos=()):
+    """A planilha traz o total de cada dia na linha acima do cabeçalho. O dia em que a nossa soma não bate sai da conta;
+    a planilha inteira só é recusada se o dia divergente é essencial (o mais recente ou o último completo).
+    Em 17/12/2026, um total errado de 11/12 (3025, soma 3033) parou a coleta por 8 dias."""
+    fora = []
+    for i, c in cols:
+        if c in absurdos:
+            if c in essenciais:
+                raise ValueError(f"{c}: refúgio com mais de {FAMILIAS_TETO} famílias")
+            fora.append(c)
+        elif i < len(totais) and totais[i].strip().isdigit() and int(totais[i]) != soma[c]:
+            if c in essenciais:
+                raise ValueError(f"soma de {c} ({soma[c]}) não bate com o total da planilha ({totais[i]})")
+            fora.append(c)
+    return fora
+
+
 def ler_ocupacao_refugios(base):
     """Famílias nos refúgios de Asunción, por dia, somadas da planilha do COE (/api/refugios, CSV).
     Desde 17/12/2026 (P7) sai também cada refúgio, com o último conteo e o contato que o portal municipal publica."""
@@ -277,12 +308,13 @@ def ler_ocupacao_refugios(base):
     linhas = list(csv.reader(io.StringIO(baixar(f"{base}/api/refugios"))))
     cab_i = next(i for i, l in enumerate(linhas[:15]) if l and l[0].strip().upper() == "ID")
     cab = linhas[cab_i]
-    cols = [(i, c.strip()) for i, c in enumerate(cab) if re.fullmatch(r"\d\d/\d\d", c.strip())]
+    cols = [(i, c.strip()) for i, c in enumerate(cab) if data_da_coluna(c.strip(), agora().date())]  # «31/02» não entra
     i_cap = next(i for i, c in enumerate(cab) if c.strip().lower().startswith("cantidad de familias"))
     if not cols:
         raise ValueError("planilha de refúgios sem colunas de dia")
-    ano = agora().year
-    soma, n_ref, cap = {c: 0 for _, c in cols}, 0, 0
+    hoje = agora().date()
+    iso = {c: data_da_coluna(c, hoje) for _, c in cols}
+    soma, conta, n_ref, cap, absurdos = {c: 0 for _, c in cols}, {c: 0 for _, c in cols}, 0, 0, set()
     for l in linhas[cab_i + 1:]:
         if len(l) <= i_cap or not l[2].strip():  # linha de refúgio = tem nome (há refúgios ainda sem ID "REF-")
             continue
@@ -291,21 +323,23 @@ def ler_ocupacao_refugios(base):
         for i, c in cols:
             if i < len(l) and l[i].strip().isdigit():
                 soma[c] += int(l[i])
-    serie = [[f"{ano}-{c[3:5]}-{c[0:2]}", soma[c]] for _, c in cols]
-    # a planilha traz o total de cada coluna na linha acima do cabeçalho: se a nossa soma não bate, a planilha mudou
-    tot = linhas[cab_i - 1] if cab_i else []
-    for (i, c), (_, v) in zip(cols, serie):
-        if i < len(tot) and tot[i].strip().isdigit() and int(tot[i]) != v:
-            raise ValueError(f"soma de {c} ({v}) não bate com o total da planilha ({tot[i]})")
-    # o dia em curso chega aos poucos (15/12 tinha 65 famílias às 13 h): vale o último dia com ao menos metade do maior
-    teto = max(v for _, v in serie)
-    completos = [x for x in serie if x[1] >= teto / 2]
-    ult = completos[-1]
+                conta[c] += 1
+                absurdos |= {c} if int(l[i]) > FAMILIAS_TETO else set()
+    # coluna sem nenhum refúgio contado é dia que ainda não foi preenchido (23/12/2026 veio vazio, com total 0)
+    cheias = [(i, c) for i, c in cols if conta[c]]
+    if not cheias:
+        raise ValueError("planilha de refúgios sem nenhum conteo")
+    # o dia em curso chega aos poucos (22/12/2026: 108 refúgios, contra 152 na véspera): está completo o último dia com
+    # ao menos 90% dos refúgios do dia mais contado até ali
+    completo = next(c for k, (_, c) in reversed(list(enumerate(cheias))) if conta[c] >= 0.9 * max(conta[x] for _, x in cheias[:k + 1]))
+    fora = dias_divergentes(cheias, linhas[cab_i - 1] if cab_i else [], soma, {cheias[-1][1], completo}, absurdos)
+    serie = [[iso[c], soma[c]] for _, c in cheias if c not in fora]
+    ult = [iso[completo], soma[completo]]
     parcial = serie[-1] if serie[-1][0] > ult[0] else None
-    por, atual = refugios_um_a_um(linhas, cab_i, cols, ano)
+    por, atual = refugios_um_a_um(linhas, cab_i, cols, iso, fora)
     por_coords(por, base)
     return {"data": ult[0], "familias": ult[1], "serie": serie, "parcial": parcial, "refugios": n_ref, "capacidade": cap,
-            "atual": atual, "por_refugio": por,
+            "atual": atual, "por_refugio": por, "dias_descartados": [iso[c] for c in fora],
             "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano"}
 
 
@@ -391,10 +425,11 @@ def por_coords(por, base):
         x.update(lat=lat, lon=lon, coord=fonte)
 
 
-def refugios_um_a_um(linhas, cab_i, cols, ano):
+def refugios_um_a_um(linhas, cab_i, cols, iso, fora=()):
     """Cada refúgio com o último conteo do dia (a coluna do dia mais recente que tem número) e a data dele. A coluna
     «Cantidad de Familias» é a capacidade prevista (a planilha diz «Capacidad prevista (no ocupación)»): não vira
-    ocupação. O portal municipal usa a capacidade quando o refúgio não tem conteo; a soma dele sai à parte, para a nota."""
+    ocupação. O portal municipal usa a capacidade quando o refúgio não tem conteo; a soma dele sai à parte, para a nota.
+    Conteo de dia descartado (fora) não entra no nosso número, mas entra na soma do portal, que não descarta dia."""
     cab = [c.strip().lower() for c in linhas[cab_i]]
     i_mun = next((i for i, c in enumerate(cab) if c.startswith("contacto mun")), None)
     i_sen = next((i for i, c in enumerate(cab) if c == "contacto sen"), None)
@@ -406,18 +441,20 @@ def refugios_um_a_um(linhas, cab_i, cols, ano):
     for l in linhas[cab_i + 1:]:
         if len(l) <= i_cap or not l[2].strip():
             continue
-        fam = data = None
+        fam = data = fam_muni = None
         for i, c in reversed(cols):
             if i < len(l) and l[i].strip().isdigit():
-                fam, data = int(l[i]), f"{ano}-{c[3:5]}-{c[0:2]}"
-                break
+                fam_muni = int(l[i]) if fam_muni is None else fam_muni
+                if c not in fora:
+                    fam, data = int(l[i]), iso[c]
+                    break
         cap = int(l[i_cap]) if l[i_cap].strip().isdigit() else None
         if fam is None:
             sem += 1
         else:
             soma += fam
             datas.append(data)
-        soma_muni += fam if fam is not None else (cap or 0)
+        soma_muni += fam_muni if fam_muni is not None else (cap or 0)
         cont = (ler_contatos(l[i_mun], "Mun.") if i_mun is not None and i_mun < len(l) else []) + \
                (ler_contatos(l[i_sen], "SEN") if i_sen is not None and i_sen < len(l) else [])
         por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data, "contatos": cont[:4],
@@ -428,6 +465,25 @@ def refugios_um_a_um(linhas, cab_i, cols, ano):
 
 
 CHUVA_HIST = AQUI / "logs" / "chuva-leituras.json"  # leituras do acumulado do dia, a cada rodada (fora do git)
+
+
+def transmitiu(v, t0, horas=3):
+    try:
+        idade = t0 - dt.datetime.fromisoformat(v["ultima_observacion"]["fecha"]["local"])
+        return dt.timedelta(minutes=-15) <= idade <= dt.timedelta(hours=horas)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def conferir_chuva(com_chuva, com_coord, vivas, chovendo=0):
+    """O data.php só lista a estação em que choveu: 44 em 14/12/2026, 3 em 24/12, com 49 transmitindo. Pouca estação é
+    tempo seco, não falha, desde que a rede esteja transmitindo; sem essa prova, vale a regra antiga (mínimo de 10)."""
+    if not com_chuva and chovendo:
+        raise ValueError(f"lista de chuva vazia com {chovendo} estações medindo chuva agora")
+    if com_coord < com_chuva / 2:
+        raise ValueError(f"só {com_coord} de {com_chuva} estações com chuva têm coordenada")
+    if com_coord < 10 and (vivas is None or vivas < 10):
+        raise ValueError(f"{com_coord} estações com chuva e {'emas/data.json sem resposta' if vivas is None else f'só {vivas} transmitindo'}")
 
 
 def ler_chuva(base, anterior_chuva):
@@ -446,8 +502,13 @@ def ler_chuva(base, anterior_chuva):
         por_dia.append({x["dmh_code"]: x for x in js["data"] if x.get("dmh_code")})
     # coordenadas: emas/data.json; se falhar, as da última rodada boa (estação não muda de lugar)
     coord = {e["cod"]: (e["lat"], e["lon"], e.get("cidade")) for e in (anterior_chuva or {}).get("estacoes", [])}
+    chovendo = 0
+    vivas = None  # estações que transmitiram nas últimas 3 h; None = emas/data.json não respondeu
     try:
         em = json.loads(baixar(f"{base}/emas/data.json", folga=90))["estaciones"]
+        ativas = [v for v in em.values() if transmitiu(v, t0)]
+        vivas = len(ativas)
+        chovendo = sum(1 for v in ativas if ((v["ultima_observacion"].get("precipitacion") or {}).get("valor") or 0) > 0)
         for cod, v in em.items():
             m = v.get("metadatos") or {}
             la, lo = m.get("latitud"), m.get("longitud")
@@ -479,8 +540,7 @@ def ler_chuva(base, anterior_chuva):
         estacoes.append({"cod": cod, "nome": x.get("station_name", "").strip(), "depto": x.get("department_name"), "cidade": cid,
                          "lat": la, "lon": lo, "dias": v, "mm24": round(mm24, 1), "mm72": round(sum(v), 1),
                          "ultima": x.get("last_observed"), "transmissao": x.get("tx_status")})
-    if len(estacoes) < 10:
-        raise ValueError(f"só {len(estacoes)} estações com coordenada")
+    conferir_chuva(len(set().union(*por_dia)), len(estacoes), vivas, chovendo)
     estacoes.sort(key=lambda e: -e["mm72"])
     return {"dado_de": t0.isoformat(), "dias": [d.isoformat() for d in dias], "janela24": "24h" if snap else "desde_ayer",
             "fonte": "DMH-DINAC, precipitación de las estaciones automáticas (acumulado por día)", "estacoes": estacoes}
@@ -691,6 +751,7 @@ def main():
     r = d["rio"]
     linha = (f"rio {r['nivel']:.2f} m ({r['data']}, via {r.get('via')}) | conferência {d.get('conferencia')} | "
              f"refúgios {(d.get('refugios_ocupacao') or {}).get('familias')} fam. ({(d.get('refugios_ocupacao') or {}).get('data')}) | "
+             f"dias descartados: {', '.join((d.get('refugios_ocupacao') or {}).get('dias_descartados') or []) or 'nenhum'} | "
              f"falhas: {', '.join(d['falhas']) or 'nenhuma'} | {time.monotonic() - INICIO:.0f} s")
     registrar(linha if saida == SAIDA else f"[{saida.name}] {linha}")
     if d["falhas_seguidas_max"] == 2 and saida == SAIDA:  # avisa uma vez, na segunda falha seguida (não a cada 30 min)

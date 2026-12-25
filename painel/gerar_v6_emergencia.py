@@ -23,7 +23,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 EMERGENCIA_ATIVA = True   # interruptor: False tira a faixa da capa e de Nacionales na próxima geração
-VERSAO = "1812w"
+VERSAO = "2512a"
 e = html.escape
 IC_AL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>'
 IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
@@ -827,11 +827,11 @@ def aba_ahora(D, P=None, agora=None):
     return f'''<section class="em-aba" data-a="ahora" id="em-a-ahora" role="tabpanel" aria-labelledby="em-t-ahora">
 <h2 class="sr">El río ahora</h2>
 <p class="em-aviso-fonte" id="em-aviso-fonte"{"" if D.get("aviso_fonte") else " hidden"}>{e(D.get("aviso_fonte") or "")}</p>
-<p class="em-frase">{acima}Meteorología prevé 8 m antes de fin de año (pronóstico del 15/12/2026).</p>
+{f'<p class="em-frase">{acima.strip()}</p>' if acima else ""}
 {bloco_rio_previsto(P, agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))))}
 <div class="em-graf"><h3 class="em-h3">{tit}</h3><p class="em-graf-sub" id="em-g1-per">Nivel diario en Asunción, últimos 60 días. Arrastrá el dedo para ver cada día.</p><div class="em-g" id="em-g1"></div></div>
 {linha_familias(D)}
-<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es el promedio de ese día en la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Pronóstico:</b> DMH, según Última Hora, 15/12/2026; la Municipalidad habla de hasta 8,20 m a fines de diciembre. <b>Familias:</b> {fonte_familias(D)}</p>
+<p class="em-fonte" data-curta="Fuente: DMH-DINAC y Municipalidad de Asunción"><b>Río:</b> DMH-DINAC, tabla diaria del puerto de Asunción. Lo normal para la fecha es el promedio de ese día en la climatología diaria de la DMH (Ysyry). <b>Cotas:</b> 5,50 m, cota crítica y alerta roja de la Municipalidad; 8 m, evacuación total según la SEN, citada por la prensa (no hay resolución publicada). <b>Familias:</b> {fonte_familias(D)}</p>
 </section>'''
 
 

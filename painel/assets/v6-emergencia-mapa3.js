@@ -178,6 +178,8 @@ async function iniciar() {
   }
   function periodo() {
     if (!CHUVA) return "";
+    // lista vazia = nenhuma estação registrou chuva (a DMH só publica onde choveu): a legenda fica e diz isso
+    if (!CHUVA.estacoes.length) return "sin lluvia medida desde el " + dm(CHUVA.dias[0]);
     if (JAN === "72") return "lluvia del " + dm(CHUVA.dias[0]) + " al " + dm(CHUVA.dias[2]);
     return CHUVA.janela24 === "24h" ? "lluvia en las últimas 24 h" : "lluvia desde ayer 00:00";
   }
@@ -186,7 +188,7 @@ async function iniciar() {
     if (!l || !g) return;
     if (JAN === "prev" && !prevVale()) JAN = "24";
     const ePrev = JAN === "prev" && prevVale();
-    const tem = (ePrev || !!(CHUVA && CHUVA.estacoes && CHUVA.estacoes.length)) && ATIVAS.has("lluvia") && !ATIVAS.has("satelite"); l.hidden = g.hidden = !tem;
+    const tem = (ePrev || !!(CHUVA && CHUVA.estacoes)) && ATIVAS.has("lluvia") && !ATIVAS.has("satelite"); l.hidden = g.hidden = !tem;
     // celular (Davy, 18/12/2026): com a chuva ligada, a linha da legenda mostra só a escala de mm da chuva
     const lg = document.getElementById("em-legenda"); if (lg) lg.classList.toggle("em-leg-so-chuva", tem);
     periodos();
