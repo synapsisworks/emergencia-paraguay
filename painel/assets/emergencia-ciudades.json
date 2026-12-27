@@ -1,6 +1,6 @@
 {
  "_regra": "Só entra o que uma pessoa aprovou (L1, Davy, 27/12/2026). 'vence': depois dessa hora a notícia sai da tela e a cidade fica só com rio e satélite. Asunción é montada pela coleta.",
- "aprovado_em": "2026-12-27T18:32:08-03:00",
+ "aprovado_em": "2026-12-27T20:15:04-03:00",
  "aprovado_por": "Davy",
  "pais": {
   "familias": 45610,
@@ -81,6 +81,20 @@
    "cita": "En ese sector fueron evacuadas aproximadamente 450 familias"
   },
   {
+   "nome": "Ciudad del Este",
+   "depto": "Alto Paraná",
+   "g": "evac",
+   "tit": "Evacuaron barrios por la crecida del Paraná",
+   "txt": "San Rafael, Remansito y San Agustín son los más golpeados. Hay siete albergues.",
+   "fonte": "ABC Color",
+   "url": "https://www.abc.com.py/este/2026/12/27/unas-174-familias-afectadas-por-las-inundaciones-debido-a-la-crecida-del-rio-parana-en-ciudad-del-este/",
+   "data": "2026-12-27",
+   "vence": "2026-12-30T17:00:00-03:00",
+   "lat": -25.5036,
+   "lon": -54.6507,
+   "cita": "se pudo evacuar oportunamente a los afectados"
+  },
+  {
    "nome": "Villa del Rosario",
    "depto": "San Pedro",
    "g": "evac",
@@ -121,6 +135,20 @@
    "lat": -27.0693,
    "lon": -58.5075,
    "cita": "La crecida del río Paraguay ingresó al casco urbano de la histórica ciudad de Humaitá y dejó a cientos de familias afectadas."
+  },
+  {
+   "nome": "Ayolas",
+   "depto": "Misiones",
+   "g": "agua",
+   "tit": "La plaza de San José Mí quedó bajo agua",
+   "txt": "",
+   "fonte": "Última Hora",
+   "url": "https://www.ultimahora.com/video-familias-aprovechan-las-aguas-que-inundan-la-plaza-para-darse-un-chapuzon-en-ayolas",
+   "data": "2026-12-27",
+   "vence": "2026-12-30T17:00:00-03:00",
+   "lat": -27.3842,
+   "lon": -56.8395,
+   "cita": "quedó completamente cubierta por el agua"
   },
   {
    "nome": "Yabebyry",

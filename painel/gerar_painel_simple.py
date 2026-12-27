@@ -24,7 +24,7 @@ import gerar_v6_emergencia as GE
 
 AQUI = Path(__file__).resolve().parent
 A = AQUI / "assets"
-VERSAO = "2712g"
+VERSAO = "2712h"
 CIUDADES = Path(os.environ.get("EM_CIUDADES") or A / "emergencia-ciudades.json")  # EM_CIUDADES: só para a prévia do rascunho
 TITULO = "Dónde hay agua en Paraguay: inundaciones, ciudad por ciudad"
 DESCRICAO = "Mapa del agua que vio el satélite, ciudades con evacuación, altura del río y refugios de Asunción, con la fuente y la fecha de cada dato."
@@ -67,7 +67,7 @@ def agua_leve(mancha):
         return [round(c[0], 4), round(c[1], 4)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
     fs = []
     for f in mancha["mancha"]["features"]:
-        m = mapping(shape(f["geometry"]).simplify(.0009))
+        m = f["geometry"]
         fs.append({"type": "Feature", "properties": {}, "geometry": {"type": m["type"], "coordinates": r(m["coordinates"])}})
     return {"type": "FeatureCollection", "features": fs}
 

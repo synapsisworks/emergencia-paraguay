@@ -104,15 +104,18 @@ async function renovar() {
   let n; try { n = await ler("emergencia-simple.json"); } catch { topo(); return; }
   const vencida = D.cidades.some(c => !viva(c.vence)), mudou = n.coletado_em != D.coletado_em || n.revisado_em != D.revisado_em;
   if (!mudou && !vencida) { topo(); return; }
-  const agua = n.satelite != D.satelite; preparar(n); topo();
+  const nova = n.satelite != D.satelite; preparar(n); topo();
   const cx = L.querySelector(".rola"), y = cx?.scrollTop || 0, foco = document.activeElement?.dataset?.k, inp = L.querySelector("input");
   if (vista == "ref") { telaRefugios(); L.querySelector(".rola").scrollTop = y; } else { $("#lis").innerHTML = buscar(inp.value); cx.scrollTop = y; }
   aviso(TODOS.find(c => chave(c) == sel));
   if (foco) L.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
-  if (map?.getSource("c")) { for (const [k, v] of Object.entries(fontes())) map.getSource(k).setData(v); if (agua) map.getSource("ag").setData(`${raiz}assets/emergencia-simple-agua.json?s=${encodeURIComponent(n.satelite)}`); }
+  if (map?.getSource("c")) { for (const [k, v] of Object.entries(fontes())) map.getSource(k).setData(v); if (nova) agua(n.satelite).then(g => map.getSource("ag").setData(g), () => {}); }
 }
 
 const script = n => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = `${raiz}assets/mapa-lib/${n}`; s.onload = ok; s.onerror = erro; document.head.append(s); });
+// o contorno do satélite vem em linhas retas: aqui os cantos se arredondam só no desenho (os km² saem do dado original)
+const suave = a => { for (let n = 0; n < 2; n++) { const o = []; for (let i = 0; i < a.length - 1; i++) { const [x, y] = a[i], [u, v] = a[i + 1]; o.push([x * .75 + u * .25, y * .75 + v * .25], [x * .25 + u * .75, y * .25 + v * .75]); } o.push(o[0]); a = o; } return a; };
+const agua = async s => { const g = await (await fetch(`${raiz}assets/emergencia-simple-agua.json?s=${encodeURIComponent(s)}`)).json(); for (const f of g.features) { const c = f.geometry; c.coordinates = c.type == "Polygon" ? c.coordinates.map(suave) : c.coordinates.map(p => p.map(suave)); } return g; };
 async function mapa() { // as bibliotecas do mapa só entram na fila depois que a lista já apareceu
   await Promise.all([script("pmtiles-3.2.1.js"), script("protomaps-basemaps-5.1.0.js")]);
   const mod = await import(new URL(`${raiz}assets/mapa-lib/maplibre-6.22.0/maplibre-gl.mjs`, location.href)); ml = mod.default?.Map ? mod.default : mod;
@@ -129,10 +132,11 @@ async function mapa() { // as bibliotecas do mapa só entram na fila depois que 
     const ant = map.getLayer("roads_labels_minor") ? "roads_labels_minor" : undefined, at = $(".maplibregl-ctrl-attrib");
     at?.classList.remove("maplibregl-compact-show"); at?.removeAttribute("open");
     map.getStyle().layers.filter(l => /^places_locality/.test(l.id)).forEach(l => map.setLayerZoomRange(l.id, 8.5, 24));
-    const S = fontes(), azul = "#1c5fd6", F = ["Noto Sans Medium"], halo = { "text-halo-color": "#fff", "text-halo-width": 2 };
-    map.addSource("ag", { type: "geojson", data: `${raiz}assets/emergencia-simple-agua.json?s=${encodeURIComponent(D.satelite)}`, tolerance: .05 });
-    map.addLayer({ id: "ag", type: "fill", source: "ag", paint: { "fill-color": azul, "fill-opacity": .85 } }, ant);
-    map.addLayer({ id: "agl", type: "line", source: "ag", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": azul, "line-width": .5 } }, ant);
+    const S = fontes(), azul = ["interpolate", ["linear"], ["zoom"], 6, "#2f6fc0", 10, "#5d93d3"], ruas = map.getStyle().layers.find(l => /^roads_/.test(l.id))?.id || ant, F = ["Noto Sans Medium"], halo = { "text-halo-color": "#fff", "text-halo-width": 2 };
+    map.addSource("ag", { type: "geojson", data: { type: "FeatureCollection", features: [] }, tolerance: .05 });
+    agua(D.satelite).then(g => map.getSource("ag").setData(g), () => {});
+    map.addLayer({ id: "ag", type: "fill", source: "ag", paint: { "fill-color": azul, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, .95, 10, .8] } }, ruas);
+    map.addLayer({ id: "agl", type: "line", source: "ag", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": azul, "line-width": .5, "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 1, 10, .5] } }, ruas);
     for (const k in S) map.addSource(k, { type: "geojson", data: S[k] });
     const EV = ["==", ["get", "g"], "evac"], NEV = ["!=", ["get", "g"], "evac"];
     const bola = (cor, r) => ({ "circle-radius": r, "circle-color": cor, "circle-stroke-color": "#fff", "circle-stroke-width": 2 });

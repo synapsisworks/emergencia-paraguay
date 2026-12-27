@@ -1,38 +1,42 @@
 {
  "versao": 1,
- "coletado_em": "2026-12-27T19:02:16-03:00",
+ "coletado_em": "2026-12-27T20:02:16-03:00",
  "fontes": {
   "aviso_dmh": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   },
   "cap_dmh": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   },
   "altura_do_dia": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   },
   "serie_60_dias": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   },
   "normal_do_dia": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   },
   "altura_municipal": {
-   "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "ok": false,
+   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
+   "ultimo_bom": "2026-12-27T19:32:16-03:00",
+   "falhas_seguidas": 1
   },
   "refugios_ocupacao": {
-   "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "ok": false,
+   "erro": "TimeoutError: orçamento de 240 s da rodada esgotado",
+   "ultimo_bom": "2026-12-27T19:32:16-03:00",
+   "falhas_seguidas": 1
   },
   "chuva_estacoes": {
    "ok": true,
-   "em": "2026-12-27T19:02:16-03:00"
+   "em": "2026-12-27T20:02:16-03:00"
   }
  },
  "cotas": [
@@ -61,7 +65,7 @@
  "fonte_cotas": "4,50 y 5,50 m: Municipalidad de Asunción, Portal Municipal de Emergencia (emergencia.asuncion.gov.py), consultado el 15/12/2026. 8 m: SEN, según la prensa (Última Hora); la DMH y la SEN no publican una tabla oficial de cotas",
  "url_cotas": "https://emergencia.asuncion.gov.py/",
  "chuva": {
-  "dado_de": "2026-12-27T19:04:10-03:00",
+  "dado_de": "2026-12-27T20:06:31-03:00",
   "dias": [
    "2026-12-25",
    "2026-12-26",
@@ -82,7 +86,7 @@
      40.9,
      17.5
     ],
-    "mm24": 51.2,
+    "mm24": 50.1,
     "mm72": 58.4,
     "ultima": "2026-12-27 10:20:00",
     "transmissao": "retraso_normal"
@@ -101,7 +105,7 @@
     ],
     "mm24": 48.1,
     "mm72": 48.9,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -118,7 +122,7 @@
     ],
     "mm24": 31.3,
     "mm72": 40.6,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -135,7 +139,7 @@
     ],
     "mm24": 18.6,
     "mm72": 30.2,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -152,7 +156,7 @@
     ],
     "mm24": 26.5,
     "mm72": 27.5,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -169,7 +173,7 @@
     ],
     "mm24": 26.2,
     "mm72": 26.2,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -186,7 +190,7 @@
     ],
     "mm24": 22,
     "mm72": 22,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -201,9 +205,9 @@
      13.8,
      5.6
     ],
-    "mm24": 19.3,
+    "mm24": 13.0,
     "mm72": 19.4,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -220,7 +224,7 @@
     ],
     "mm24": 9.4,
     "mm72": 13.1,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -237,7 +241,7 @@
     ],
     "mm24": 2.4,
     "mm72": 12.7,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -254,7 +258,7 @@
     ],
     "mm24": 0,
     "mm72": 12.4,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -271,7 +275,7 @@
     ],
     "mm24": 4.9,
     "mm72": 9.4,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -288,7 +292,7 @@
     ],
     "mm24": 0.7,
     "mm72": 8.6,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -305,7 +309,7 @@
     ],
     "mm24": 0.6,
     "mm72": 7.4,
-    "ultima": "2026-12-27 21:40:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -322,7 +326,7 @@
     ],
     "mm24": 7.1,
     "mm72": 7.1,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -339,7 +343,7 @@
     ],
     "mm24": 0,
     "mm72": 7.0,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -356,7 +360,7 @@
     ],
     "mm24": 6,
     "mm72": 6.2,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -373,7 +377,7 @@
     ],
     "mm24": 6.2,
     "mm72": 6.2,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -390,7 +394,7 @@
     ],
     "mm24": 6.1,
     "mm72": 6.1,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -407,7 +411,7 @@
     ],
     "mm24": 0,
     "mm72": 6,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -422,26 +426,9 @@
      5.7,
      0.1
     ],
-    "mm24": 1.7,
+    "mm24": 0.1,
     "mm72": 5.8,
-    "ultima": "2026-12-27 22:00:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086298",
-    "nome": "Aeropuerto Tte. Amín Ayub González",
-    "depto": "Itapúa",
-    "cidade": "Capitán Miranda",
-    "lat": -27.22076,
-    "lon": -55.83407,
-    "dias": [
-     0,
-     4.3,
-     1.1
-    ],
-    "mm24": 1.1,
-    "mm72": 5.4,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -458,7 +445,24 @@
     ],
     "mm24": 0,
     "mm72": 5.4,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086298",
+    "nome": "Aeropuerto Tte. Amín Ayub González",
+    "depto": "Itapúa",
+    "cidade": "Capitán Miranda",
+    "lat": -27.22076,
+    "lon": -55.83407,
+    "dias": [
+     0,
+     4.3,
+     1.1
+    ],
+    "mm24": 1.1,
+    "mm72": 5.4,
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -475,7 +479,7 @@
     ],
     "mm24": 3.5,
     "mm72": 5.3,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -492,7 +496,7 @@
     ],
     "mm24": 4.8,
     "mm72": 4.8,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -509,7 +513,7 @@
     ],
     "mm24": 0.7,
     "mm72": 4.6,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -526,7 +530,7 @@
     ],
     "mm24": 2.6,
     "mm72": 3.8,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -543,7 +547,7 @@
     ],
     "mm24": 3.4,
     "mm72": 3.4,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -560,7 +564,24 @@
     ],
     "mm24": 2.2,
     "mm72": 2.6,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 22:40:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086286",
+    "nome": "UNI - Facultad de Ciencias Agropecuarias y Forestales Filial Gral. Artigas",
+    "depto": "Itapúa",
+    "cidade": "General Artigas",
+    "lat": -26.93461,
+    "lon": -56.22985,
+    "dias": [
+     0,
+     0.3,
+     1.6
+    ],
+    "mm24": 1.6,
+    "mm72": 1.9,
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -577,24 +598,7 @@
     ],
     "mm24": 0.8,
     "mm72": 1.8,
-    "ultima": "2026-12-27 21:40:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086286",
-    "nome": "UNI - Facultad de Ciencias Agropecuarias y Forestales Filial Gral. Artigas",
-    "depto": "Itapúa",
-    "cidade": "General Artigas",
-    "lat": -26.93461,
-    "lon": -56.22985,
-    "dias": [
-     0,
-     0.3,
-     1.4
-    ],
-    "mm24": 1.4,
-    "mm72": 1.7,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -611,7 +615,7 @@
     ],
     "mm24": 1.6,
     "mm72": 1.6,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 22:50:00",
     "transmissao": "actualizado"
    },
    {
@@ -645,7 +649,7 @@
     ],
     "mm24": 0.8,
     "mm72": 0.8,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -662,24 +666,7 @@
     ],
     "mm24": 0,
     "mm72": 0.8,
-    "ultima": "2026-12-27 21:40:00",
-    "transmissao": "actualizado"
-   },
-   {
-    "cod": "0000086088",
-    "nome": "Aeropuerto Municipal Vallemi",
-    "depto": "Concepción",
-    "cidade": "San Lázaro",
-    "lat": -22.1605,
-    "lon": -57.9427,
-    "dias": [
-     0.1,
-     0.2,
-     0.2
-    ],
-    "mm24": 0.2,
-    "mm72": 0.5,
-    "ultima": "2026-12-27 22:00:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -696,7 +683,41 @@
     ],
     "mm24": 0.5,
     "mm72": 0.5,
-    "ultima": "2026-12-27 21:40:03",
+    "ultima": "2026-12-27 22:50:03",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086088",
+    "nome": "Aeropuerto Municipal Vallemi",
+    "depto": "Concepción",
+    "cidade": "San Lázaro",
+    "lat": -22.1605,
+    "lon": -57.9427,
+    "dias": [
+     0.1,
+     0.2,
+     0.2
+    ],
+    "mm24": 0.2,
+    "mm72": 0.5,
+    "ultima": "2026-12-27 23:00:00",
+    "transmissao": "actualizado"
+   },
+   {
+    "cod": "0000086134",
+    "nome": "Aeropuerto Tte. PAM Carmelo Peralta",
+    "depto": "Concepción",
+    "cidade": "Concepción",
+    "lat": -23.44082,
+    "lon": -57.4303,
+    "dias": [
+     0,
+     0,
+     0.4
+    ],
+    "mm24": 0.4,
+    "mm72": 0.4,
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -713,7 +734,7 @@
     ],
     "mm24": 0,
     "mm72": 0.2,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -730,7 +751,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    },
    {
@@ -747,7 +768,7 @@
     ],
     "mm24": 0,
     "mm72": 0.1,
-    "ultima": "2026-12-27 21:50:00",
+    "ultima": "2026-12-27 23:00:00",
     "transmissao": "actualizado"
    }
   ],
@@ -2843,8 +2864,8 @@
    "2026-12-11"
   ],
   "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano",
-  "dado_de": "2026-12-27T19:02:16-03:00",
-  "ok": true
+  "dado_de": "2026-12-27T19:32:16-03:00",
+  "ok": false
  },
  "serie": [
   [
@@ -3092,13 +3113,7 @@
    9.17
   ]
  ],
- "serie_dado_de": "2026-12-27T19:02:16-03:00",
- "conferencia": {
-  "municipal": 9.17,
-  "data": "2026-12-27",
-  "diferenca_cm": 0,
-  "ok": true
- },
+ "serie_dado_de": "2026-12-27T20:02:16-03:00",
  "rio": {
   "nivel": 9.17,
   "data": "2026-12-27",
@@ -3114,7 +3129,7 @@
   "rio": "Río Paraguay",
   "via": "tabla diaria de la DMH",
   "ok": true,
-  "dado_de": "2026-12-27T19:02:16-03:00",
+  "dado_de": "2026-12-27T20:02:16-03:00",
   "estacao": "Asunción (puerto)",
   "fonte": "DMH-DINAC (Armada y ANNP)",
   "sobe_desde": "2026-11-17"
@@ -3125,7 +3140,7 @@
   "media": 2.74,
   "dia": "27/12",
   "fonte": "DMH-DINAC, climatología diaria (Ysyry)",
-  "dado_de": "2026-12-27T19:02:16-03:00"
+  "dado_de": "2026-12-27T20:02:16-03:00"
  },
  "portos": [
   {
@@ -3618,7 +3633,7 @@
    "rio": "Río Negro"
   }
  ],
- "portos_dado_de": "2026-12-27T19:02:16-03:00",
+ "portos_dado_de": "2026-12-27T20:02:16-03:00",
  "normais_portos": {
   "Asunción": {
    "p10": 0.8,
@@ -5170,24 +5185,27 @@
  },
  "aviso": {
   "via": "aviso del sitio de la DMH",
-  "numero": "1523/2026",
-  "titulo": "Lluvias con tormentas eléctricas moderadas a fuertes, ráfagas de vientos moderadas a fuertes y la ocasional caída de granizos",
-  "detalhe": "Celdas de tormentas continúan su desarrollo sobre el territorio nacional, con probabilidad de de ocasionar fenómenos de tiempo severo de forma muy puntual sobre el área de cobertura durante las próximas horas de hoy, domingo 27",
-  "zona": "Norte y este de la Región Oriental. Noreste de la Región Occidental",
-  "departamentos": "Concepción, este de San Pedro, centro y este de Caaguazú, centro y norte de Alto Paraná, Amambay, Canindeyú, este de Alto Paraguay",
-  "emitido": "2026-12-27T17:26:00-03:00",
-  "vigente_hasta": "2026-12-28T17:26:00-03:00",
+  "numero": "1524/2026",
+  "titulo": "Lluvias con tormentas eléctricas moderadas a fuertes, ráfagas de vientos moderadas a fuertes y la probabilidad de caída de granizos",
+  "detalhe": "Celdas de tormentas continúan su desarrollo sobre el territorio nacional, con probabilidad de de ocasionar fenómenos de tiempo severo de forma muy puntual sobre el área de cobertura durante la noche de hoy, domingo 27",
+  "zona": "Norte y este de la región Oriental. Noreste de la región Occidental",
+  "departamentos": "Concepción, San Pedro, Centro y este de Caaguazú, Alto Paraná, Amambay, Canindeyú, Este y noreste de Pte. Hayes, Noreste, este y sureste de Alto Paraguay",
+  "emitido": "2026-12-27T20:00:00-03:00",
+  "vigente_hasta": "2026-12-28T20:00:00-03:00",
   "validade_regra": "24 h desde la emisión; la DMH no indica fin",
-  "mapa": "https://www.meteorologia.gov.py/wp-content/uploads/2026/12/Ch_13_20261227_201020.png",
+  "mapa": "https://www.meteorologia.gov.py/wp-content/uploads/2026/12/Ch_13_20261227_224020.png",
   "fonte": "DMH-DINAC"
  },
  "ultimo_evento": {
   "tipo": "aviso",
   "data": "2026-12-27",
-  "emitido": "2026-12-27T17:26:00-03:00",
-  "texto": "Aviso de la DMH N° 1523/2026: Lluvias con tormentas eléctricas moderadas a fuertes, ráfagas de vientos moderadas a fuertes y la ocasional caída de granizos"
+  "emitido": "2026-12-27T20:00:00-03:00",
+  "texto": "Aviso de la DMH N° 1524/2026: Lluvias con tormentas eléctricas moderadas a fuertes, ráfagas de vientos moderadas a fuertes y la probabilidad de caída de granizos"
  },
- "falhas": [],
- "falhas_seguidas_max": 0,
+ "falhas": [
+  "altura_municipal",
+  "refugios_ocupacao"
+ ],
+ "falhas_seguidas_max": 1,
  "aviso_fonte": null
 }
