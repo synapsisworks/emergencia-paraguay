@@ -5,8 +5,8 @@
    nomes do mapa de fundo (o que não cabe some e volta ao aproximar). O detalhe por zoom vem do próprio fundo (barrios,
    ruas e nomes de rua) mais os hospitais do OSM a partir do zoom 13.
    Fora de Asunción só há o que existe: portos da DMH, a área do alerta CAP enquanto vigente e as famílias por
-   departamento da SEN, marcadas «según la prensa». Asunción: as 7 zonas do informe municipal (C2, nome e famílias) com a
-   mancha de calor (heatmap nativo, esmaece ao aproximar) e os refúgios agrupados.
+   departamento da SEN, marcadas «según la prensa». Asunción: as 7 zonas do informe municipal só como nome e número
+   (sem área pintada desde 25/12/2026) e os refúgios agrupados.
    MapLibre 6.22.0 ESM (a 4.7.1 tem CVE crítica), pmtiles 3.2.1 e @protomaps/basemaps 5.1.0, servidos do protótipo.
    Segurança: o dado entra só como propriedade de feição (o MapLibre desenha texto, não HTML); o detalhe vai para a folha
    pelo window.EMDetalhe, que monta com textContent. Plano B: sem WebGL ou sem o arquivo do mapa, aparece o aviso e as
@@ -36,7 +36,6 @@ const MARGEM = () => { const cel = !matchMedia("(min-width: 1000px)").matches, f
   if (falta > 0) { const d = Math.min(falta, Math.max(0, t - 16)); t -= d; falta -= d; if (falta > 0) b = Math.max(16, b - falta); }
   return { top: t, bottom: b, left: 16, right: cel ? 16 : 56, apertado: falta + (top - t) > 0, real: { top, bottom: Math.max(16, cobre + 16 + pe) } }; };
 const COR = { dado: "#c0392b", noite: "#1f2c66", zona: "#d35400", prensa: "#7a2e12" };
-const CORES_ZONA = ["#f9e3b4", "#f3b25f", "#e2702a", "#c8102e", "#7d0a1d"]; // C2, as mesmas do mapa anterior
 
 async function iniciar() {
   if (!caixa || !window.pmtiles || !window.basemaps) return falhou();
@@ -97,7 +96,7 @@ async function iniciar() {
   /* ---- camadas (Davy, 15/12/2026): a pessoa liga o que quer ver; legenda, seletor de chuva e enquadramento seguem.
      Estado na URL (?capas=lluvia,rios): compartilha e sobrevive ao F5. MODO "uno" = uma camada por vez; "varios" = combinar. */
   const GRUPOS = { lluvia: ["chu-t"], rios: ["porto", "porto-asu"], refugios: ["ref-c", "ref-p", "hosp"],
-    familias: ["fam-t", "fam-ta", "zon-f", "zon-l", "zon-t", "calor"], alerta: ["cap-f", "cap-l", "cap-t"], satelite: ["sat-f", "sat-l", "sat-t"] };
+    familias: ["fam-t", "fam-ta", "zon-f", "zon-t"], alerta: ["cap-f", "cap-l", "cap-t"], satelite: ["sat-f", "sat-l", "sat-t"] };
   let verAsu = () => {}; // total de Asunción na legenda (camada Familias, zoom da cidade); montado no load
   const NOMES = Object.keys(GRUPOS), qs = new URLSearchParams(location.search), mainEl = document.querySelector("main.em");
   const MODO = qs.get("modo") || (mainEl && mainEl.dataset.modoCapas) || "varios"; // A1 (Davy, 15/12/2026): chips que se combinam
@@ -379,7 +378,7 @@ async function iniciar() {
     mapa.addImage("ref-ver", circulo(COR.noite, 4.5, 2, true), { pixelRatio: 2 });
     mapa.addImage("ref-g", circulo(COR.noite, 10, 2), { pixelRatio: 2 });
     mapa.addImage("hosp", circulo("#c5221f", 4.5, 1.5), { pixelRatio: 2 });
-    ["deptos", "deptos_pt", "zonas", "calor", "portos"].forEach(k => mapa.addSource(k, { type: "geojson", data: M[k] }));
+    ["deptos", "deptos_pt", "zonas", "portos"].forEach(k => mapa.addSource(k, { type: "geojson", data: M[k] }));
     if (vigente) mapa.addSource("cap", { type: "geojson", data: M.cap });
     mapa.addSource("refugios", { type: "geojson", data: M.refugios, cluster: true, clusterRadius: 32, clusterMaxZoom: 15 });
     const antes = mapa.getLayer("roads_labels_minor") ? "roads_labels_minor" : undefined; // dado por baixo dos nomes de rua
@@ -434,25 +433,16 @@ async function iniciar() {
       mapa.addLayer({ id: "cap-f", type: "fill", source: "cap", paint: { "fill-color": "#f9ab00", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.16, 10, 0.06] } }, antes);
       mapa.addLayer({ id: "cap-l", type: "line", source: "cap", paint: { "line-color": "#d97a00", "line-width": 2.5, "line-dasharray": [2, 1] } }, antes);
     }
-    // Asunción: as 7 zonas (C2) com a mancha de calor por cima, que esmaece ao aproximar
-    const max = Math.max(...M.zonas.features.map(f => f.properties.familias));
-    const passo = CORES_ZONA.flatMap((c, i) => i ? [Math.round(max * (i / CORES_ZONA.length) ** 2), c] : [c]);
-    // Davy, 15/12: sem zoom, Asunción parecia "tranquila" por ficar mais clara que os departamentos. As zonas aparecem
-    // desde o país inteiro, mais fortes quanto mais longe, para Asunción ser sempre a mancha mais escura do mapa.
-    mapa.addLayer({ id: "zon-f", type: "fill", source: "zonas",
-      paint: { "fill-color": ["step", ["get", "familias"], ...passo], "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.95, 9.5, 0.7, 12, 0.5, 15, 0.2] } }, antes);
-    mapa.addLayer({ id: "zon-l", type: "line", source: "zonas", minzoom: 9.5, paint: { "line-color": "#fff", "line-width": 1.2 } }, antes);
-    mapa.addLayer({ id: "calor", type: "heatmap", source: "calor", minzoom: 10, maxzoom: 16,
-      paint: { "heatmap-weight": ["interpolate", ["linear"], ["get", "w"], 0, 0, 12, 1], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 14, 1.2],
-        "heatmap-radius": ["interpolate", ["exponential", 2], ["zoom"], 10, 8, 15, 80],
-        "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(249,227,180,0)", 0.3, "rgba(243,178,95,.5)", 0.6, "rgba(226,112,42,.7)", 1, "rgba(200,16,46,.8)"],
-        "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.15] } }, antes);
+    // Asunción: as 7 zonas dos centros municipais só com o número, sem área nem contorno. Davy, 25/12/2026: «dá a entender que
+    // tudo isso está alagado e não é isso». A cor cheia (C2) e a mancha de calor saíram: o informe conta famílias por
+    // centro municipal e não diz onde há água. O preenchimento transparente fica só para o toque abrir a ficha.
+    mapa.addLayer({ id: "zon-f", type: "fill", source: "zonas", paint: { "fill-color": "#1f2c66", "fill-opacity": 0 } }, antes);
     // rótulos (todos symbol, na mesma colisão)
     if (vigente) mapa.addLayer({ id: "cap-t", type: "symbol", source: "cap", minzoom: 5, maxzoom: 11,
       layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": "Alerta de tormentas", "text-font": ["Noto Sans Medium"],
         "text-size": 11, "text-keep-upright": true, "text-allow-overlap": false, "text-padding": 4 },
       paint: { "text-color": "#9a5200", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
-    mapa.addLayer({ id: "zon-t", type: "symbol", source: "zonas", minzoom: 11, maxzoom: 15,
+    mapa.addLayer({ id: "zon-t", type: "symbol", source: "zonas", minzoom: 10, maxzoom: 15,
       layout: { ...ROT, "text-field": ["get", "rot"], "text-size": 11, "text-font": ["Noto Sans Italic"] }, paint: { ...HALO, "text-color": "#1f2c66" } });
     mapa.addLayer({ id: "ref-c", type: "symbol", source: "refugios", filter: ["has", "point_count"], minzoom: 10,
       layout: { ...ROT, "icon-image": "ref-g", "text-field": ["get", "point_count_abbreviated"], "text-size": 11 }, paint: { "text-color": "#fff" } });

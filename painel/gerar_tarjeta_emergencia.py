@@ -54,7 +54,11 @@ def html_cartao(D):
     var = r["variacao_cm"]
     cota = (f'<p class="cota">{"Sobre la cota de evacuación" if a["cota"] >= 8 else "Sobre la cota crítica"} de {br(a["cota"])} m</p>' if a and a["cota"] >= 5.5
             else (f'<p class="cota">Sobre la alerta amarilla de {br(a["cota"])} m</p>' if a else '<p class="cota ok">Debajo de las cotas de alerta</p>'))
-    rec = r.get("recorde") or {"nivel": 9.01, "data": "1983-05-29"}
+    from gerar_v6_emergencia import recorde_rio
+    rec = recorde_rio(D)
+    rec_txt = (f'Igualó el récord de {br(rec["nivel"])} m, del {d_br(rec["data"])}' if rec["igualado"] == r["data"]
+               else "Es un nuevo récord. El de 1983 era de 9,01 m" if rec["novo"] and rec["data"] == r["data"]
+               else f'Récord: {br(rec["nivel"])} m, el {d_br(rec["data"])}')
     velho = "" if r.get("ok") else f'<p class="velho">Dato del {dh(r["dado_de"])}: la DMH no actualizó después</p>'
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="{FONTES_CSS}"><style>
 *{{box-sizing:border-box;margin:0}} html,body{{width:1080px;height:1350px;background:#fff}}
@@ -77,7 +81,7 @@ h1{{font:700 64px/1.12 "Source Serif 4",Georgia,serif;color:#2c3459;margin-top:1
 <div class="m"><p class="ch">Río Paraguay en Asunción</p><h1>Altura del río, lectura del {d_br(r["data"])}</h1>
 <p class="n">{br(r["nivel"])}<small> m</small></p>
 <p class="var">{"Subió" if var >= 0 else "Bajó"} {abs(var)} cm en 24 horas</p>{cota}
-<p class="rec">Récord: {br(rec["nivel"])} m, el {d_br(rec["data"])}.</p>{velho}</div>
+<p class="rec">{rec_txt}.</p>{velho}</div>
 <div class="pe"><b>Fuente: DMH-DINAC</b>, lectura diaria del puerto de Asunción.<br>Consultada el {dh(D["coletado_em"])}. Más en elnacional.com.py/emergencia</div>
 </body></html>'''
 

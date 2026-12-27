@@ -23,7 +23,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 EMERGENCIA_ATIVA = True   # interruptor: False tira a faixa da capa e de Nacionales na próxima geração
-VERSAO = "2512a"
+VERSAO = "2512c"
 e = html.escape
 IC_AL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>'
 IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
@@ -46,6 +46,23 @@ def data_br(iso):
 
 
 MES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."]
+
+
+RECORDE_1983 = {"nivel": 9.01, "data": "1983-05-29"}  # DMH-DINAC, puerto de Asunción
+
+
+def recorde_rio(D):
+    """O recorde sai do dado (25/12/2026: o rio igualou os 9,01 m de 1983). A DMH troca o recorde da tabela quando um
+    porto o supera; a série de 60 dias cobre o intervalo até ela trocar. «igualado» = dia em que o rio chegou à mesma
+    altura do recorde sem passar dela."""
+    r = D["rio"]
+    obs = [{"nivel": v, "data": d} for d, v in D.get("serie") or []] + [{"nivel": r["nivel"], "data": r["data"]}]
+    rec = dict(RECORDE_1983)
+    for x in ([r["recorde"]] if r.get("recorde") else []) + obs:
+        if x["nivel"] > rec["nivel"]:
+            rec = {"nivel": x["nivel"], "data": x["data"]}
+    igual = next((x["data"] for x in obs if x["nivel"] == rec["nivel"] and x["data"] > rec["data"]), None)
+    return dict(rec, igualado=igual, novo=rec["nivel"] > RECORDE_1983["nivel"])
 
 
 def data_curta(iso):
@@ -415,11 +432,19 @@ def y_regua(v):
     return REGUA["rua"] - (v - REGUA["rua_m"]) * REGUA["px_m"]
 
 
+def cotas_regua(D):
+    """A cota de 1983 continua na régua; o nome dela diz se ainda é o recorde."""
+    rec = recorde_rio(D)
+    nome = ("Récord anterior, 29/05/1983" if rec["novo"] else f'Récord, 29/05/1983, igualado el {data_br(rec["igualado"])}' if rec["igualado"]
+            else "Récord, 29/05/1983")
+    return [(v, c, rot, nome if c == "rec" else n, txt) for v, c, rot, n, txt in COTAS_REGUA]
+
+
 def bloco_regua(D):
     """Régua animada (pedido do Davy em 15/12/2026, R1 nativa): a água sobe com mola até o nível do dia quando a seção
     aparece, a superfície ondula, e a alça da direita arrasta a água (ou as fichas de cada cota a levam) para ver o que
     acontece em cada altura. Só a alça trava a rolagem; o resto da ilustração deixa a página rolar."""
-    r = D["rio"]
+    r, COTAS_REGUA = D["rio"], cotas_regua(D)
     pct = lambda v: f"{max(0.0, min(100.0, y_regua(v) / REGUA['alt'] * 100)):.2f}%"
     linhas = "".join(f'<div class="cota {c}" style="top:{pct(v)}"><span>{e(rot)}</span></div>' for v, c, rot, _, _ in COTAS_REGUA)
     lista = "".join(f'<li class="{c}" data-v="{v}"><span class="t">{e(rot)} · {e(nome)}</span><span class="q">{e(txt)}</span></li>' for v, c, rot, nome, txt in COTAS_REGUA)
@@ -507,7 +532,10 @@ def estado_porto(x):
         return "normal", f"Dentro de lo normal del día ({br(n['p10'])} a {br(n['p90'])} m)", "climatología DMH (Ysyry)"
     r = x.get("recorde")
     if r and x["nivel"] >= r["nivel"]:
-        return "roja", f"Récord histórico de la estación ({data_br(r['data'])})", "DMH-DINAC"
+        # a DMH troca a data do recorde no dia; até lá, o recorde da tabela é o antigo, já igualado ou superado
+        txt = ("Récord histórico de la estación" if r["data"] == x.get("data") else "Igualó el récord de la estación" if x["nivel"] == r["nivel"]
+               else f"Superó el récord de la estación, de {br(r['nivel'])} m")
+        return "roja", f"{txt} ({data_br(r['data'])})", "DMH-DINAC"
     if r:
         return "", f"A {br(r['nivel'] - x['nivel'])} m del récord ({br(r['nivel'])} m, {r['data'][:4]})", "DMH-DINAC"
     return "", "", ""
@@ -590,8 +618,11 @@ def bloco_minuto(D):
     if a:
         itens.append((a["emitido"][:10], a["emitido"][11:16], f'Meteorología emite un aviso de tormentas{" (N° " + a["numero"] + ")" if a.get("numero") else ""}',
                       f'{a["titulo"]}. {("Departamentos: " + a["departamentos"] + ".") if a.get("departamentos") else ""}', f'DMH-DINAC, {data_hora(a["emitido"])}'))
-    r = D["rio"]
-    itens.append((r["data"], "", f'El río Paraguay llega a {br(r["nivel"])} m en Asunción', f'{"Subió" if r["variacao_cm"] >= 0 else "Bajó"} {abs(r["variacao_cm"])} cm en un día. El récord es de 9,01 m (29/05/1983).',
+    r, rec = D["rio"], recorde_rio(D)
+    rec_txt = (f'Es un nuevo récord: el de 1983 era de {br(RECORDE_1983["nivel"])} m.' if rec["novo"] and rec["data"] == r["data"]
+               else f'Igualó el récord de {br(rec["nivel"])} m, del {data_br(rec["data"])}.' if rec["igualado"] == r["data"]
+               else f'El récord es de {br(rec["nivel"])} m ({data_br(rec["data"])}).')
+    itens.append((r["data"], "", f'El río Paraguay llega a {br(r["nivel"])} m en Asunción', f'{"Subió" if r["variacao_cm"] >= 0 else "Bajó"} {abs(r["variacao_cm"])} cm en un día. {rec_txt}',
                   f'DMH-DINAC, lectura del {data_br(r["data"])}'))
     itens += TL_FIXO
     itens.sort(key=lambda x: (x[0], x[1] or "00:00"), reverse=True)
@@ -964,11 +995,13 @@ NORMAL_ANO = json.loads((AQUI / "assets" / "emergencia-normal-ano.json").read_te
 def bloco_ano(D):
     """N1 (Davy, 17/12/2026): 2026 dia a dia contra o promedio de cada mês de 1904 a 2024 (Anuario Hidrológico 2024 da
     DMH, tabla 3.7), com o récord de 1983. Navegável (v6-emergencia.js, desenharAno)."""
-    rec = NORMAL_ANO["recorde"]
+    rec = recorde_rio(D)
+    maior = (f'El {data_br(rec["igualado"])} el río igualó la mayor crecida registrada: {br(rec["nivel"])} m, del {data_br(rec["data"])}.' if rec["igualado"]
+             else f'La mayor crecida registrada llegó a {br(rec["nivel"])} m el {data_br(rec["data"])}.')
     return (f'<p class="em-graf-tit">Este año el río subió justo cuando suele bajar</p>'
             f'<p class="em-graf-sub">Nivel diario en Asunción en {ANO["ano"] if ANO else 2026} y el promedio de cada mes de 1904 a 2024. Arrastrá el dedo para ver cada día.</p>'
             f'<p class="em-graf-lei" id="em-g4-l"></p><div class="em-g" id="em-g4"></div>'
-            f'<p class="em-graf-sub">La mayor crecida registrada llegó a {br(rec["nivel"])} m el {data_br(rec["data"])}.</p>'
+            f'<p class="em-graf-sub">{maior}</p>'
             f'<p class="em-fonte" data-curta="Fuente: DMH-DINAC"><b>Fuente:</b> nivel diario de la DMH-DINAC (puerto de Asunción). Promedio de cada mes de 1904 a 2024: Anuario Hidrológico 2024 de la DMH, tabla 3.7. {br(rec["nivel"])} m: récord del {data_br(rec["data"])} (DMH).</p>')
 
 
@@ -1055,7 +1088,7 @@ def mapa_py(D, R, P=None):
         lats, lons = [p[0] for p in anel], [p[1] for p in anel]
         zonas.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[p[1], p[0]] for p in anel]]},
                       "properties": {"id": z["id"], "nome": z["nome"], "familias": z["familias"], "barrios": z.get("barrios", []),
-                                     "rot": f'{z["nome"]}\n{mil(z["familias"])} familias'}})
+                                     "rot": f'{z["nome"]}\n{mil(z["familias"])} familias afectadas'}})
         # grade de ~220 m dentro da zona (era 110 m até 16/12/2026: 520 KB só de calor; a mancha do heatmap fica igual);
         # cada ponto leva as famílias da zona divididas pelos pontos (densidade)
         pts, passo = [], 0.002
@@ -1132,7 +1165,7 @@ def corpo(D, CH, agora=None):
     # C1 (Davy, 17/12/2026, ref. Google Maps): no celular os botões moram numa lista que sobe de baixo, aberta pelo botão
     # «Capas» do pé do mapa; no computador seguem como chips sobre o mapa. São os mesmos botões nos dois.
     DESC = {"lluvia": "Estaciones de la DMH y pronóstico, que no es una alerta", "rios": "Altura de hoy en cada puerto", "refugios": "Refugios de la Municipalidad",
-            "familias": "Por departamento (SEN) y zonas de Asunción", "alerta": "Aviso de tormenta de la DMH", "satelite": "Agua vista por el Sentinel-1"}
+            "familias": "Cuántas son, no dónde llegó el agua", "alerta": "Aviso de tormenta de la DMH", "satelite": "Agua vista por el Sentinel-1"}
     cam = ('<div class="em-capas" id="em-capas" role="group" aria-label="Capas del mapa">'
            '<div class="em-capas-cab"><h2 id="em-capas-tit">Capas del mapa</h2><button type="button" class="em-capas-listo">Listo</button></div>'
            + "".join(f'<button type="button" data-cam="{k}" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC_CAMADA[k]}</svg>'
@@ -1145,10 +1178,8 @@ def corpo(D, CH, agora=None):
     sen = (P or {}).get("sen") or {}
     # M1 (Davy, 17/12/2026): nenhum departamento pintado; a cor é a do número. As áreas são só as zonas de Asunción.
     leg_fam = ('<span data-cam="familias" class="em-leg-txt"><b class="k-txt k-txt-cheia">Naranja</b>familias por la crecida (SEN)</span>'
-               '<span data-cam="familias" class="em-leg-ger em-leg-txt"><b class="k-txt k-txt-ger">Gris</b>inundación, tormenta y sequía</span>'
-               '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas<span class="em-so-pc"> en Asunción</span></span>') if sen.get("cheia") else \
-              ('<span data-cam="familias" class="em-leg-txt"><b class="k-txt k-txt-cheia">Naranja</b>familias según la prensa</span>'
-               '<span data-cam="familias"><i class="k-zon"></i>zonas atendidas<span class="em-so-pc"> en Asunción</span></span>')
+               '<span data-cam="familias" class="em-leg-ger em-leg-txt"><b class="k-txt k-txt-ger">Gris</b>inundación, tormenta y sequía</span>') if sen.get("cheia") else \
+              ('<span data-cam="familias" class="em-leg-txt"><b class="k-txt k-txt-cheia">Naranja</b>familias según la prensa</span>')
     # a legenda nasce só com as camadas padrão (rios + famílias): antes de o mapa carregar, no 3G, o leitor via de relance
     # todos os itens em três linhas (18/12/2026, regra «nunca» tela poluída); o JS acerta para o ?capas= da pessoa
     return enxugar(f'''<main id="conteudo" class="em em3" data-coleta="{e(D["coletado_em"])}" data-modo-capas="varios" data-capas="rios,familias">
@@ -1168,7 +1199,7 @@ def corpo(D, CH, agora=None):
 {aba_asuncion()}
 {aba_mas(D, CH, R, fonte_ref)}
 </div></div>
-<script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};window.EM_COTA={js(COTA_META)};window.EM_ANO={js({"pts": (ANO or {}).get("pts", []), "ano": (ANO or {}).get("ano"), "normal_mes": NORMAL_ANO["normal_mes"], "recorde": NORMAL_ANO["recorde"]})};</script>
+<script>window.EM_PREV={js(P)}</script><script>window.EM_DADOS={js(sem_js)};window.EM_CHEIAS={js(CH)};window.EM_BARRIOS={js(BARRIOS)};window.EM_COTA={js(COTA_META)};window.EM_ANO={js({"pts": (ANO or {}).get("pts", []), "ano": (ANO or {}).get("ano"), "normal_mes": NORMAL_ANO["normal_mes"], "recorde": recorde_rio(D)})};</script>
 </main>''')
 
 

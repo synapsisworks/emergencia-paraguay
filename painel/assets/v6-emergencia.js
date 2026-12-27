@@ -156,7 +156,7 @@
     var pts = s.map(function (p) { return [dias(ini, p[0]), p[1], p[0]]; }), meio = s[Math.round(n / 2)] || s[0];
     var per = $("#em-g1-per"); if (per) per.textContent = "Nivel diario en Asunción, últimos " + n + " días. Arrastrá el dedo para ver cada día.";
     G.linha(alvo, {
-      h: 190, xmin: 0, xmax: n, ymin: 0, ymax: 10, yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 14, tol: 1,
+      h: 190, xmin: 0, xmax: n, ymin: 0, ymax: topoY(pts), yticks: [0, 2, 4, 6, 8, 10].concat(topoY(pts) > 11 ? [12] : []), yun: "m", margemDir: 14, tol: 1,
       aria: "Altura del río Paraguay en Asunción, del " + dataBR(ini) + " al " + dataBR(s[s.length - 1][0]),
       // M1 (Davy, 17/12/2026): o normal é um só na página, a média do dia da DMH (era a faixa P10–P90)
       refs: [{ v: 8, rot: "8,00 · evacuación (SEN, según la prensa)" }, { v: 5.5, rot: "5,50 · cota crítica" }]
@@ -188,7 +188,7 @@
     var notas = ["1983", "1992", "2015"].filter(function (a) { return C[a].pico_dia > 60; })
       .map(function (a, i) { return { x: 60, v: 10.5 - i * 0.6, rot: a + " llegó a " + br(C[a].pico) + " m el día " + C[a].pico_dia + " →" }; });
     R2.corrida = G.linha(alvo, {
-      h: 230, xmin: -30, xmax: 60, ymin: 0, ymax: 10.8, yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 40, tol: 1,
+      h: 230, xmin: -30, xmax: 60, ymin: 0, ymax: Math.max(10.8, (D && D.rio ? D.rio.nivel : 0) + 1), yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 40, tol: 1,
       aria: "Crecidas de 1983, 1992, 2015 y 2026 en Asunción alineadas por el día en que el río pasó 5,50 m",
       refs: [{ v: 5.5, rot: "5,50 · cota crítica", dir: true }],
       xticks: [[-30, "−30"], [0, "0"], [30, "30"], [60, "60"]], xtit: "días desde que el río pasó 5,50 m",
@@ -229,6 +229,8 @@
   /* N1 (Davy, 17/12/2026): o ano do rio contra o promedio de cada mês de 1904 a 2024 (anuário da DMH). A curva do
      promedio liga o meio de cada mês; ao ler, a legenda mostra a data, o nível daquele dia e o promedio do mês. */
   var MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  // o eixo vai a 10 m e cresce sozinho se o rio passar de 9,8 (a curva sairia do gráfico)
+  function topoY(pts) { var m = Math.max.apply(null, pts.map(function (p) { return p[1]; })); return m > 9.8 ? Math.ceil(m + 0.5) : 10; }
   function desenharAno() {
     var alvo = $("#em-g4"), A = window.EM_ANO; if (!G || !visivel(alvo) || !A || !A.pts || !A.pts.length) return;
     var ano = A.ano || +A.pts[0][0].slice(0, 4), ini = ano + "-01-01", fimA = dias(ini, ano + "-12-31");
@@ -243,9 +245,9 @@
       return "<b>" + esc(dataBR(p[2])) + "</b> · " + esc(br(p[1])) + " m · promedio de " + MESL[m] + ": " + esc(br(nm)) + " m";
     };
     G.linha(alvo, {
-      h: 210, xmin: 0, xmax: fimA, ymin: 0, ymax: 10, yticks: [0, 2, 4, 6, 8, 10], yun: "m", margemDir: 122, tol: 2,
+      h: 210, xmin: 0, xmax: fimA, ymin: 0, ymax: topoY(pts), yticks: [0, 2, 4, 6, 8, 10].concat(topoY(pts) > 11 ? [12] : []), yun: "m", margemDir: 122, tol: 2,
       aria: "Nivel del río Paraguay en Asunción en " + ano + " y el promedio de cada mes de 1904 a 2024",
-      refs: [{ v: A.recorde.nivel, rot: br(A.recorde.nivel) + " · récord, mayo de 1983" }, { v: 5.5, rot: "5,50 · cota crítica" }],
+      refs: [{ v: A.recorde.nivel, rot: br(A.recorde.nivel) + " · récord, " + MESL[+A.recorde.data.slice(5, 7) - 1] + " de " + A.recorde.data.slice(0, 4) }, { v: 5.5, rot: "5,50 · cota crítica" }],
       xticks: [[0, "ene."], [meio(3), "abr."], [meio(6), "jul."], [meio(9), "oct."], [fimA, "dic."]],
       series: [{ pts: npts, rot: "promedio del mes", tracejado: true }, { pts: pts, forte: true, rot: String(ano) }],
       ler: function (l, x) { if (lt) lt.innerHTML = legenda(x); return {}; }
@@ -348,13 +350,16 @@
      - zona onde a Municipalidad atende famílias e a faixa acima do rio de hoje: o satélite não vê a parte baixa, sem
        número; essa frase sai 7 dias depois da data do dado municipal;
      - faixa acima de 9,5 m: «no vemos» só se, com o desconto do relevo, menos de 1% fica abaixo de 9 m; senão,
-       «solo partes muy bajas … como la de 1983». */
+       «solo partes muy bajas … como la de 1983»;
+     - o cálculo só foi feito até 9 m: com o rio em 9,01 m ou mais (25/12/2026), 1983 deixa de servir de teto, e a frase
+       diz até onde o cálculo vale, para não dar segurança falsa. */
   var AVISO_COTA = "Es una estimación con el relieve medido por satélite, que ve techos y árboles: el agua puede llegar antes de lo que dice. No cuenta diques ni desagües. La evacuación la decide la Municipalidad: si te dicen que salgas, salí.";
   var AVISO_CURTO = "La evacuación la decide la Municipalidad: si te dicen que salgas, salí.";
   function cotaBarrio(b) {
     var c = b.cota, M = window.EM_COTA; if (!c || !M || !D || !D.rio) return null;
     var niv = D.rio.nivel, nome = b.nome, f1 = function (v) { return br(v).replace(/0$/, ""); };
     var zmVale = c.zm && M.zonas_de && dias(M.zonas_de, new Date().toISOString().slice(0, 10)) <= 7;
+    var pico = (D.serie || []).reduce(function (m, p) { return Math.max(m, p[1]); }, niv); // a crecida em curso, mesmo depois de baixar
     var t, t2, av = AVISO_COTA;
     if (c.zm && c.a > niv) {
       if (zmVale) {
@@ -365,8 +370,11 @@
         t2 = "El relieve del satélite no alcanza a ver sus partes bajas. Seguí los avisos de la Municipalidad.";
       }
       av = AVISO_CURTO;
+    } else if (c.a > 9.5 && pico >= 9.01) {
+      t = c.p9 < 1 ? "No vemos partes de " + nome + " que se inunden con el río en 9 m" : "Solo partes muy bajas de " + nome + " pueden inundarse con el río en 9 m";
+      t2 = "Hoy el río está a " + br(niv) + " m." + (pico > 9.05 ? " Por encima de 9 m no tenemos cálculo: puede haber agua en más partes." : "");
     } else if (c.a > 9.5) {
-      if (c.p9 < 1) { t = "No vemos partes de " + nome + " que se inunden con crecidas como las conocidas"; t2 = "La mayor, de 9,01 m, fue en 1983."; }
+      if (c.p9 < 1) { t = "No vemos partes de " + nome + " que se inunden con crecidas como las conocidas"; t2 = "La de 1983 llegó a 9,01 m. Hoy el río está a " + br(niv) + " m."; }
       else { t = "Solo partes muy bajas de " + nome + " podrían inundarse con una crecida como la de 1983"; t2 = "Aquella llegó a 9,01 m. Hoy el río está a " + br(niv) + " m."; }
     } else {
       t = "Las partes bajas de " + nome + " pueden inundarse con el río entre " + f1(c.a) + " y " + f1(c.b) + " m";
@@ -655,7 +663,7 @@
         acoes: [], fonte: "Dirección de Meteorología e Hidrología (DMH-DINAC), alerta oficial" };
     } else if (p.tipo === "zonam" && p.z) {
       c = { tipo: "Zona afectada · Centro Municipal N° " + p.z.id, ic: "zona", nome: p.z.nome, num: mil(p.z.familias), numRot: "familias afectadas",
-        fatos: [["info", "Informe municipal sin fecha: no se suma a las 6.935 desplazadas del 14/12"]].concat(p.z.barrios && p.z.barrios.length ? [["pin", p.z.barrios.join(", ")]] : []),
+        fatos: [["info", "Cuenta familias de toda la zona del centro municipal: no dice dónde llegó el agua"], ["info", "Informe municipal sin fecha: no se suma a las 6.935 desplazadas del 14/12"]].concat(p.z.barrios && p.z.barrios.length ? [["pin", p.z.barrios.join(", ")]] : []),
         acoes: [tel("911", "Traslado · 911")], fonte: "Municipalidad de Asunción, informe «Fenómeno El Niño»; zona aproximada" };
     } else return;
     var fechar = h("button", { type: "button", "class": "em-det-x", "aria-label": "Cerrar" }, [svgIc(["M6 6l12 12M18 6 6 18"])]);
