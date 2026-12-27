@@ -1,0 +1,40 @@
+/* Painel de emergência simples (D1, Davy, 27/12/2026): mapa da água em cima, busca e cidades embaixo; no computador, lado a lado */
+*{box-sizing:border-box;margin:0}html,body{height:100%}[hidden]{display:none!important}
+body{font:400 16px/1.4 "Open Sans",Arial,sans-serif;color:#1a1c20;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:left}a{color:#1f2c66}
+:focus-visible{outline:2px solid #1f2c66;outline-offset:-2px}.ale:focus-visible,.cab a:focus-visible{outline-color:#fff}
+.cab{flex:none;height:44px;background:#1f2c66;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;font-size:14px}
+.cab .cl{height:22px;width:auto;display:block}.cab .sy{display:flex;align-items:center;gap:8px;height:44px;color:#fff;text-decoration:none;white-space:nowrap}.cab .sy img{height:16px;width:auto;display:block}
+.ale{flex:none;background:#c8102e;color:#fff;padding:8px 16px;font-size:14px;width:100%}.ale b{font-size:17px;display:block;line-height:1.3}
+.tor{flex:none;background:#fdeee2;color:#8a3c00;padding:4px 16px;font-size:14px}
+.corpo{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.mapa{position:relative;flex:none;height:41%;min-height:180px;background:#f2f2f0}#m{position:absolute;inset:0}.mapa .falha{height:100%;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#4a4e58}
+.leg{flex:none;display:flex;gap:12px;align-items:center;padding:0 16px;min-height:44px;font-size:14px;color:#4a4e58;white-space:nowrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:#1c5fd6}.leg .e,.leg .z{border-radius:50%}.leg .e{background:#c8102e}.leg .z{background:#1a1c20}
+.leg button{margin-left:auto;height:44px;font-weight:600;color:#1f2c66;text-decoration:underline;text-underline-offset:3px}
+.avi{flex:none;padding:8px 16px 0;font-size:14px;line-height:1.35;color:#4a4e58}
+.lado{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.rola{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-top:1px solid #e1e3e8}.rola::-webkit-scrollbar{display:none}
+h1{font-size:20px;line-height:1.3;font-weight:700;padding:12px 16px 0}.sub{padding:0 16px;color:#4a4e58;font-size:14px}
+.bus{margin:8px 16px 0;display:flex;align-items:center;gap:8px;height:44px;border:1px solid #7a8090;border-radius:8px;padding:0 12px}.bus input{border:0;outline:0;flex:1;min-width:0;background:none}.bus:focus-within{border:2px solid #1f2c66;padding:0 11px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.it{display:block;width:100%;padding:12px 16px;border-bottom:1px solid #e8eaee}.it:hover,.it[aria-current=true]{background:#eef2fa}
+.it .n{display:flex;justify-content:space-between;gap:12px}.it .n b{font-size:17px}.it .n span{font-size:14px;color:#4a4e58;padding-top:2px;white-space:nowrap}
+.it .t{font-weight:600;display:block}.it .x{display:block}.it .f{font-size:14px;color:#4a4e58;display:block}
+.urg .n b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#c8102e;margin-right:8px;vertical-align:1px}
+.fo{display:inline-block;padding:0 16px;line-height:44px;font-size:14px;font-weight:600}
+.pe{flex:none;display:flex;border-top:1px solid #e1e3e8;min-height:56px;background:#fff}.pe>*{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.3;color:#4a4e58;text-decoration:none;gap:2px}.pe [aria-current=page]{color:#1f2c66;font-weight:700}.pe .sos{color:#c8102e;font-weight:700}
+.vazio{padding:12px 16px}
+.ref{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 16px;border-bottom:1px solid #e8eaee;min-height:60px}.ref b{display:block;font-weight:600}.ref span{font-size:14px;color:#4a4e58}.ref a{white-space:nowrap;font-weight:600;font-size:14px;line-height:44px}
+.maplibregl-ctrl-attrib{font-size:12px}.maplibregl-ctrl-attrib-button{width:44px!important;height:44px!important;background-position:center!important;background-repeat:no-repeat!important;background-size:20px!important}
+html.em-embed .cab,.cred{display:none}html.em-embed .cred{display:block}
+ul{list-style:none;padding:0}h1:focus{outline:0}.avs{flex:none}.it .n{flex-wrap:wrap}
+.so-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* celular: a cidade mais urgente aparece inteira na abertura; o total do país desce para depois da lista (auditoria de 27/12) */
+@media(max-width:899px){.esq{display:contents}.mapa{height:25dvh;min-height:140px}.agua{display:flex;flex-direction:column}.agua>*{flex:none}.agua h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.agua .pa{order:9;padding-bottom:16px}.avi{padding:4px 16px 0}
+.buscando .mapa,.buscando .leg{display:none}}
+/* tela baixa (celular deitado, zoom de 200%, texto grande): a página inteira rola e o 911 fica sempre à mão */
+@media(max-width:899px) and (max-height:599px){html,body{height:auto}body{display:block;overflow:auto;padding-bottom:56px;scroll-padding-bottom:56px}.corpo{display:block}.mapa{height:150px}.rola{overflow:visible}.pe{position:fixed;left:0;right:0;bottom:0;z-index:3}}
+@media(min-width:900px) and (max-height:479px){html{height:auto}body{height:480px;overflow:visible}}
+@media(max-width:350px){.leg{gap:8px;font-size:12px}.cab .sy{font-size:12px;gap:6px}.cab .cl{height:18px}.pe>*{font-size:12px}}
+@media(min-width:900px){.corpo{flex-direction:row}.esq{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.mapa{flex:1;height:auto}.lado{flex:0 0 420px;border-right:1px solid #e1e3e8;order:-1;padding-bottom:56px}.pe{position:absolute;left:0;bottom:0;width:419px;z-index:2}}

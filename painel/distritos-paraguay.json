@@ -1,0 +1,1603 @@
+{
+ "fonte": "Wikipédia (Anexo:Municipios de Paraguay) + geocoding Open-Meteo; 26 coordenadas corrigidas em 27/12/2026 pelo OpenStreetMap (© colaboradores, ODbL)",
+ "distritos": [
+  {
+   "nome": "Bahía Negra",
+   "departamento": "Alto Paraguay",
+   "lat": -20.231,
+   "lon": -58.171
+  },
+  {
+   "nome": "Capitán Carmelo Peralta",
+   "departamento": "Alto Paraguay",
+   "lat": -21.6798,
+   "lon": -57.9073
+  },
+  {
+   "nome": "Fuerte Olimpo",
+   "departamento": "Alto Paraguay",
+   "lat": -21.0415,
+   "lon": -57.8738
+  },
+  {
+   "nome": "Puerto Casado",
+   "departamento": "Alto Paraguay",
+   "lat": -22.2867,
+   "lon": -57.9446
+  },
+  {
+   "nome": "Ciudad del Este",
+   "departamento": "Alto Paraná",
+   "lat": -25.5036,
+   "lon": -54.6507
+  },
+  {
+   "nome": "Doctor Juan León Mallorquín",
+   "departamento": "Alto Paraná",
+   "lat": -25.4305,
+   "lon": -55.2541
+  },
+  {
+   "nome": "Doctor Raúl Peña",
+   "departamento": "Alto Paraná",
+   "lat": -26.1585,
+   "lon": -55.2722
+  },
+  {
+   "nome": "Domingo Martínez de Irala",
+   "departamento": "Alto Paraná",
+   "lat": -25.9109,
+   "lon": -54.6282
+  },
+  {
+   "nome": "Hernandarias",
+   "departamento": "Alto Paraná",
+   "lat": -25.4017,
+   "lon": -54.6412
+  },
+  {
+   "nome": "Iruña",
+   "departamento": "Alto Paraná",
+   "lat": -26.1117,
+   "lon": -55.0581
+  },
+  {
+   "nome": "Itakyry",
+   "departamento": "Alto Paraná",
+   "lat": -24.984,
+   "lon": -55.1493
+  },
+  {
+   "nome": "Juan Emiliano O'Leary",
+   "departamento": "Alto Paraná",
+   "lat": -25.42,
+   "lon": -55.3731
+  },
+  {
+   "nome": "Los Cedrales",
+   "departamento": "Alto Paraná",
+   "lat": -25.6567,
+   "lon": -54.7227
+  },
+  {
+   "nome": "Mbaracayú",
+   "departamento": "Alto Paraná",
+   "lat": -25.0328,
+   "lon": -54.8189
+  },
+  {
+   "nome": "Minga Guazú",
+   "departamento": "Alto Paraná",
+   "lat": -25.482,
+   "lon": -54.7621
+  },
+  {
+   "nome": "Minga Porá",
+   "departamento": "Alto Paraná",
+   "lat": -24.8754,
+   "lon": -54.934
+  },
+  {
+   "nome": "Naranjal",
+   "departamento": "Alto Paraná",
+   "lat": -25.9743,
+   "lon": -55.1866
+  },
+  {
+   "nome": "Ñacunday",
+   "departamento": "Alto Paraná",
+   "lat": -26.0167,
+   "lon": -54.7667
+  },
+  {
+   "nome": "Presidente Franco",
+   "departamento": "Alto Paraná",
+   "lat": -25.5638,
+   "lon": -54.611
+  },
+  {
+   "nome": "San Alberto",
+   "departamento": "Alto Paraná",
+   "lat": -24.9667,
+   "lon": -54.9
+  },
+  {
+   "nome": "San Cristóbal",
+   "departamento": "Alto Paraná",
+   "lat": -25.778,
+   "lon": -55.3941
+  },
+  {
+   "nome": "Santa Fe del Paraná",
+   "departamento": "Alto Paraná",
+   "lat": -25.2229,
+   "lon": -54.7029
+  },
+  {
+   "nome": "Santa Rita",
+   "departamento": "Alto Paraná",
+   "lat": -25.8005,
+   "lon": -55.0934
+  },
+  {
+   "nome": "Santa Rosa del Monday",
+   "departamento": "Alto Paraná",
+   "lat": -25.8127,
+   "lon": -54.9047
+  },
+  {
+   "nome": "Tavapy",
+   "departamento": "Alto Paraná",
+   "lat": -25.664,
+   "lon": -54.9941
+  },
+  {
+   "nome": "Yguazú",
+   "departamento": "Alto Paraná",
+   "lat": -25.461,
+   "lon": -55.0049
+  },
+  {
+   "nome": "Bella Vista Norte",
+   "departamento": "Amambay",
+   "lat": -22.1223,
+   "lon": -56.5152
+  },
+  {
+   "nome": "Capitán Bado",
+   "departamento": "Amambay",
+   "lat": -23.2673,
+   "lon": -55.5388
+  },
+  {
+   "nome": "Cerro Corá",
+   "departamento": "Amambay",
+   "lat": -22.6243,
+   "lon": -55.8499
+  },
+  {
+   "nome": "Karapaí",
+   "departamento": "Amambay",
+   "lat": -23.5993,
+   "lon": -55.9862
+  },
+  {
+   "nome": "Pedro Juan Caballero",
+   "departamento": "Amambay",
+   "lat": -22.5493,
+   "lon": -55.7387
+  },
+  {
+   "nome": "Zanja Pytá",
+   "departamento": "Amambay",
+   "lat": -22.6311,
+   "lon": -55.6299
+  },
+  {
+   "nome": "Asunción",
+   "departamento": "Asunción",
+   "lat": -25.2865,
+   "lon": -57.647
+  },
+  {
+   "nome": "Boquerón",
+   "departamento": "Boquerón",
+   "lat": -22.3603,
+   "lon": -60.0377
+  },
+  {
+   "nome": "Filadelfia",
+   "departamento": "Boquerón",
+   "lat": -22.3394,
+   "lon": -60.0316
+  },
+  {
+   "nome": "Loma Plata",
+   "departamento": "Boquerón",
+   "lat": -22.3829,
+   "lon": -59.8355
+  },
+  {
+   "nome": "Mariscal José Félix Estigarribia",
+   "departamento": "Boquerón",
+   "lat": -22.0339,
+   "lon": -60.5936
+  },
+  {
+   "nome": "Caaguazú",
+   "departamento": "Caaguazú",
+   "lat": -25.471,
+   "lon": -56.016
+  },
+  {
+   "nome": "Carayaó",
+   "departamento": "Caaguazú",
+   "lat": -25.1975,
+   "lon": -56.3988
+  },
+  {
+   "nome": "Coronel Oviedo",
+   "departamento": "Caaguazú",
+   "lat": -25.4461,
+   "lon": -56.4393
+  },
+  {
+   "nome": "Doctor Cecilio Báez",
+   "departamento": "Caaguazú",
+   "lat": -25.0694,
+   "lon": -56.2427
+  },
+  {
+   "nome": "Doctor Juan Eulogio Estigarribia",
+   "departamento": "Caaguazú",
+   "lat": -25.3718,
+   "lon": -55.7046
+  },
+  {
+   "nome": "Doctor Juan Manuel Frutos",
+   "departamento": "Caaguazú",
+   "lat": -25.3838,
+   "lon": -55.8321
+  },
+  {
+   "nome": "José Domingo Ocampos",
+   "departamento": "Caaguazú",
+   "lat": -25.4121,
+   "lon": -55.4303
+  },
+  {
+   "nome": "La Pastora",
+   "departamento": "Caaguazú",
+   "lat": -25.2466,
+   "lon": -56.5386
+  },
+  {
+   "nome": "Mariscal Francisco Solano López",
+   "departamento": "Caaguazú",
+   "lat": -25.2389,
+   "lon": -55.0752
+  },
+  {
+   "nome": "Nueva Londres",
+   "departamento": "Caaguazú",
+   "lat": -25.404,
+   "lon": -56.5494
+  },
+  {
+   "nome": "Nueva Toledo",
+   "departamento": "Caaguazú",
+   "lat": -24.9716,
+   "lon": -55.6203
+  },
+  {
+   "nome": "Raúl Arsenio Oviedo",
+   "departamento": "Caaguazú",
+   "lat": -25.1947,
+   "lon": -55.6044
+  },
+  {
+   "nome": "Regimiento de Infantería Tres Corrales",
+   "departamento": "Caaguazú",
+   "lat": -25.3373,
+   "lon": -56.1927
+  },
+  {
+   "nome": "Repatriación",
+   "departamento": "Caaguazú",
+   "lat": -25.5352,
+   "lon": -55.9924
+  },
+  {
+   "nome": "San Joaquín",
+   "departamento": "Caaguazú",
+   "lat": -25.0285,
+   "lon": -56.0428
+  },
+  {
+   "nome": "San José de los Arroyos",
+   "departamento": "Caaguazú",
+   "lat": -25.5331,
+   "lon": -56.7323
+  },
+  {
+   "nome": "Santa Rosa del Mbutuy",
+   "departamento": "Caaguazú",
+   "lat": -24.9792,
+   "lon": -56.2546
+  },
+  {
+   "nome": "Simón Bolívar",
+   "departamento": "Caaguazú",
+   "lat": -25.0533,
+   "lon": -56.327
+  },
+  {
+   "nome": "Tembiaporá",
+   "departamento": "Caaguazú",
+   "lat": -25.3261,
+   "lon": -55.3798
+  },
+  {
+   "nome": "Tres de Febrero",
+   "departamento": "Caaguazú",
+   "lat": -25.2457,
+   "lon": -55.7764
+  },
+  {
+   "nome": "Vaquería",
+   "departamento": "Caaguazú",
+   "lat": -25.0017,
+   "lon": -55.8225
+  },
+  {
+   "nome": "Yhú",
+   "departamento": "Caaguazú",
+   "lat": -25.0578,
+   "lon": -55.9227
+  },
+  {
+   "nome": "Abaí",
+   "departamento": "Caazapá",
+   "lat": -26.0385,
+   "lon": -55.9468
+  },
+  {
+   "nome": "Buena Vista",
+   "departamento": "Caazapá",
+   "lat": -26.1839,
+   "lon": -56.0828
+  },
+  {
+   "nome": "Caazapá",
+   "departamento": "Caazapá",
+   "lat": -26.1966,
+   "lon": -56.3679
+  },
+  {
+   "nome": "Doctor Moisés Santiago Bertoni",
+   "departamento": "Caazapá",
+   "lat": -26.3568,
+   "lon": -56.4851
+  },
+  {
+   "nome": "Fulgencio Yegros",
+   "departamento": "Caazapá",
+   "lat": -26.4556,
+   "lon": -56.4037
+  },
+  {
+   "nome": "General Higinio Morínigo",
+   "departamento": "Caazapá",
+   "lat": -25.95,
+   "lon": -55.9167
+  },
+  {
+   "nome": "Maciel",
+   "departamento": "Caazapá",
+   "lat": -26.1827,
+   "lon": -56.4728
+  },
+  {
+   "nome": "San Juan Nepomuceno",
+   "departamento": "Caazapá",
+   "lat": -26.1123,
+   "lon": -55.9386
+  },
+  {
+   "nome": "Tavaí",
+   "departamento": "Caazapá",
+   "lat": -26.179,
+   "lon": -55.4975
+  },
+  {
+   "nome": "Tres de Mayo",
+   "departamento": "Caazapá",
+   "lat": -26.481,
+   "lon": -56.0956
+  },
+  {
+   "nome": "Yuty",
+   "departamento": "Caazapá",
+   "lat": -26.6141,
+   "lon": -56.2473
+  },
+  {
+   "nome": "Corpus Christi",
+   "departamento": "Canindeyú",
+   "lat": -24.0804,
+   "lon": -54.9393
+  },
+  {
+   "nome": "Curuguaty",
+   "departamento": "Canindeyú",
+   "lat": -24.4718,
+   "lon": -55.6923
+  },
+  {
+   "nome": "General Francisco Caballero Álvarez",
+   "departamento": "Canindeyú",
+   "lat": -24.1533,
+   "lon": -54.6672
+  },
+  {
+   "nome": "Itanará",
+   "departamento": "Canindeyú",
+   "lat": -23.7514,
+   "lon": -55.4637
+  },
+  {
+   "nome": "Katueté",
+   "departamento": "Canindeyú",
+   "lat": -24.2483,
+   "lon": -54.7596
+  },
+  {
+   "nome": "La Paloma del Espíritu Santo",
+   "departamento": "Canindeyú",
+   "lat": -24.1296,
+   "lon": -54.6138
+  },
+  {
+   "nome": "Laurel",
+   "departamento": "Canindeyú",
+   "lat": -24.5635,
+   "lon": -54.9587
+  },
+  {
+   "nome": "Maracaná",
+   "departamento": "Canindeyú",
+   "lat": -24.189,
+   "lon": -56.084
+  },
+  {
+   "nome": "Nueva Esperanza",
+   "departamento": "Canindeyú",
+   "lat": -24.5076,
+   "lon": -54.8551
+  },
+  {
+   "nome": "Puerto Adela",
+   "departamento": "Canindeyú",
+   "lat": -24.4852,
+   "lon": -54.3855
+  },
+  {
+   "nome": "Saltos del Guairá",
+   "departamento": "Canindeyú",
+   "lat": -24.0633,
+   "lon": -54.3076,
+   "duplicado_de": "Salto del Guairá"
+  },
+  {
+   "nome": "Villa Ygatimí",
+   "departamento": "Canindeyú",
+   "lat": -24.1237,
+   "lon": -55.6442
+  },
+  {
+   "nome": "Yasy Cañy",
+   "departamento": "Canindeyú",
+   "lat": -24.5291,
+   "lon": -55.8886
+  },
+  {
+   "nome": "Yby Pytá",
+   "departamento": "Canindeyú",
+   "lat": -24.3489,
+   "lon": -55.3863
+  },
+  {
+   "nome": "Ybyrarobaná",
+   "departamento": "Canindeyú",
+   "lat": -24.3122,
+   "lon": -55.0525
+  },
+  {
+   "nome": "Ypejhú",
+   "departamento": "Canindeyú",
+   "lat": -23.8869,
+   "lon": -55.4419
+  },
+  {
+   "nome": "Areguá",
+   "departamento": "Central",
+   "lat": -25.3124,
+   "lon": -57.385
+  },
+  {
+   "nome": "Capiatá",
+   "departamento": "Central",
+   "lat": -25.3552,
+   "lon": -57.4455
+  },
+  {
+   "nome": "Fernando de la Mora",
+   "departamento": "Central",
+   "lat": -25.3386,
+   "lon": -57.5217
+  },
+  {
+   "nome": "Guarambaré",
+   "departamento": "Central",
+   "lat": -25.491,
+   "lon": -57.4557
+  },
+  {
+   "nome": "Itá",
+   "departamento": "Central",
+   "lat": -25.5075,
+   "lon": -57.3632
+  },
+  {
+   "nome": "Itauguá",
+   "departamento": "Central",
+   "lat": -25.3926,
+   "lon": -57.3542
+  },
+  {
+   "nome": "Julián Augusto Saldívar",
+   "departamento": "Central",
+   "conferir": true,
+   "lat": -25.3125,
+   "lon": -57.3847,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Lambaré",
+   "departamento": "Central",
+   "lat": -25.3468,
+   "lon": -57.6065
+  },
+  {
+   "nome": "Limpio",
+   "departamento": "Central",
+   "lat": -25.1661,
+   "lon": -57.4856
+  },
+  {
+   "nome": "Luque",
+   "departamento": "Central",
+   "lat": -25.267,
+   "lon": -57.4911
+  },
+  {
+   "nome": "Mariano Roque Alonso",
+   "departamento": "Central",
+   "lat": -25.2079,
+   "lon": -57.532
+  },
+  {
+   "nome": "Nueva Italia",
+   "departamento": "Central",
+   "lat": -25.6108,
+   "lon": -57.4656
+  },
+  {
+   "nome": "Ñemby",
+   "departamento": "Central",
+   "lat": -25.3949,
+   "lon": -57.5357
+  },
+  {
+   "nome": "San Antonio",
+   "departamento": "Central",
+   "lat": -25.4115,
+   "lon": -57.5758
+  },
+  {
+   "nome": "San Lorenzo",
+   "departamento": "Central",
+   "lat": -25.3397,
+   "lon": -57.5088
+  },
+  {
+   "nome": "Villa Elisa",
+   "departamento": "Central",
+   "lat": -25.3676,
+   "lon": -57.5927
+  },
+  {
+   "nome": "Villeta",
+   "departamento": "Central",
+   "lat": -25.5069,
+   "lon": -57.5663
+  },
+  {
+   "nome": "Ypacaraí",
+   "departamento": "Central",
+   "lat": -25.4078,
+   "lon": -57.2889
+  },
+  {
+   "nome": "Ypané",
+   "departamento": "Central",
+   "lat": -25.4561,
+   "lon": -57.5069
+  },
+  {
+   "nome": "Arroyito",
+   "departamento": "Concepción",
+   "lat": -23.175,
+   "lon": -56.7781
+  },
+  {
+   "nome": "Azotey",
+   "departamento": "Concepción",
+   "conferir": true,
+   "lat": -23.4064,
+   "lon": -57.4344,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Belén",
+   "departamento": "Concepción",
+   "lat": -23.4699,
+   "lon": -57.2636
+  },
+  {
+   "nome": "Concepción",
+   "departamento": "Concepción",
+   "lat": -23.3999,
+   "lon": -57.4324
+  },
+  {
+   "nome": "Horqueta",
+   "departamento": "Concepción",
+   "lat": -23.3432,
+   "lon": -57.0521
+  },
+  {
+   "nome": "Itacuá",
+   "departamento": "Concepción",
+   "lat": -22.4855,
+   "lon": -57.8397
+  },
+  {
+   "nome": "Loreto",
+   "departamento": "Concepción",
+   "lat": -23.2746,
+   "lon": -57.3238
+  },
+  {
+   "nome": "Paso Barreto",
+   "departamento": "Concepción",
+   "lat": -23.0518,
+   "lon": -57.1246
+  },
+  {
+   "nome": "Paso Horqueta",
+   "departamento": "Concepción",
+   "lat": -23.0881,
+   "lon": -57.3947
+  },
+  {
+   "nome": "San Alfredo",
+   "departamento": "Concepción",
+   "lat": -22.8847,
+   "lon": -57.4046
+  },
+  {
+   "nome": "San Carlos del Apa",
+   "departamento": "Concepción",
+   "lat": -22.246,
+   "lon": -57.2885
+  },
+  {
+   "nome": "San Lázaro",
+   "departamento": "Concepción",
+   "lat": -22.1074,
+   "lon": -57.9622
+  },
+  {
+   "nome": "Sargento José Félix López",
+   "departamento": "Concepción",
+   "lat": -22.3838,
+   "lon": -56.9286
+  },
+  {
+   "nome": "Yby Yaú",
+   "departamento": "Concepción",
+   "lat": -22.9661,
+   "lon": -56.5407
+  },
+  {
+   "nome": "Altos",
+   "departamento": "Cordillera",
+   "lat": -25.2626,
+   "lon": -57.2544
+  },
+  {
+   "nome": "Arroyos y Esteros",
+   "departamento": "Cordillera",
+   "lat": -25.0551,
+   "lon": -57.0973
+  },
+  {
+   "nome": "Atyrá",
+   "departamento": "Cordillera",
+   "lat": -25.2794,
+   "lon": -57.1729
+  },
+  {
+   "nome": "Caacupé",
+   "departamento": "Cordillera",
+   "lat": -25.3858,
+   "lon": -57.1422
+  },
+  {
+   "nome": "Caraguatay",
+   "departamento": "Cordillera",
+   "lat": -25.2384,
+   "lon": -56.8269
+  },
+  {
+   "nome": "Emboscada",
+   "departamento": "Cordillera",
+   "lat": -25.1241,
+   "lon": -57.3481
+  },
+  {
+   "nome": "Eusebio Ayala",
+   "departamento": "Cordillera",
+   "lat": -25.3828,
+   "lon": -56.9609
+  },
+  {
+   "nome": "Isla Pucú",
+   "departamento": "Cordillera",
+   "lat": -25.3085,
+   "lon": -56.8991
+  },
+  {
+   "nome": "Itacurubí de la Cordillera",
+   "departamento": "Cordillera",
+   "lat": -25.4616,
+   "lon": -56.8533
+  },
+  {
+   "nome": "Juan de Mena",
+   "departamento": "Cordillera",
+   "lat": -24.955,
+   "lon": -56.7638
+  },
+  {
+   "nome": "Loma Grande",
+   "departamento": "Cordillera",
+   "lat": -25.1777,
+   "lon": -57.2336
+  },
+  {
+   "nome": "Mbocayaty del Yhaguy",
+   "departamento": "Cordillera",
+   "lat": -25.3426,
+   "lon": -56.7278
+  },
+  {
+   "nome": "Nueva Colombia",
+   "departamento": "Cordillera",
+   "lat": -25.1881,
+   "lon": -57.3053
+  },
+  {
+   "nome": "Piribebuy",
+   "departamento": "Cordillera",
+   "lat": -25.465,
+   "lon": -57.0418
+  },
+  {
+   "nome": "Primero de Marzo",
+   "departamento": "Cordillera",
+   "lat": -25.153,
+   "lon": -56.9279
+  },
+  {
+   "nome": "San Bernardino",
+   "departamento": "Cordillera",
+   "lat": -25.3107,
+   "lon": -57.2963
+  },
+  {
+   "nome": "San José Obrero",
+   "departamento": "Cordillera",
+   "lat": -25.25,
+   "lon": -56.8667
+  },
+  {
+   "nome": "Santa Elena",
+   "departamento": "Cordillera",
+   "lat": -25.4145,
+   "lon": -56.7972
+  },
+  {
+   "nome": "Tobatí",
+   "departamento": "Cordillera",
+   "lat": -25.2611,
+   "lon": -57.0833
+  },
+  {
+   "nome": "Valenzuela",
+   "departamento": "Cordillera",
+   "lat": -25.5938,
+   "lon": -56.8713
+  },
+  {
+   "nome": "Borja",
+   "departamento": "Guairá",
+   "lat": -25.9527,
+   "lon": -56.498
+  },
+  {
+   "nome": "Capitán Mauricio José Troche",
+   "departamento": "Guairá",
+   "conferir": true,
+   "lat": -25.75,
+   "lon": -56.4333,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Coronel Martínez",
+   "departamento": "Guairá",
+   "lat": -25.759,
+   "lon": -56.616
+  },
+  {
+   "nome": "Doctor Botrell",
+   "departamento": "Guairá",
+   "conferir": true,
+   "lat": -25.75,
+   "lon": -56.4333,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Félix Pérez Cardozo",
+   "departamento": "Guairá",
+   "lat": -25.742,
+   "lon": -56.5228
+  },
+  {
+   "nome": "General Eugenio Alejandrino Garay",
+   "departamento": "Guairá",
+   "lat": -25.9673,
+   "lon": -56.1858
+  },
+  {
+   "nome": "Independencia",
+   "departamento": "Guairá",
+   "lat": -25.691,
+   "lon": -56.2678
+  },
+  {
+   "nome": "Itapé",
+   "departamento": "Guairá",
+   "lat": -25.8517,
+   "lon": -56.6138
+  },
+  {
+   "nome": "Iturbe",
+   "departamento": "Guairá",
+   "lat": -26.0551,
+   "lon": -56.4846
+  },
+  {
+   "nome": "José A. Fassardi",
+   "departamento": "Guairá",
+   "conferir": true,
+   "lat": -25.75,
+   "lon": -56.4333,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Mbocayaty del Guairá",
+   "departamento": "Guairá",
+   "lat": -25.7194,
+   "lon": -56.4218
+  },
+  {
+   "nome": "Natalicio Talavera",
+   "departamento": "Guairá",
+   "lat": -25.6538,
+   "lon": -56.3093
+  },
+  {
+   "nome": "Ñumí",
+   "departamento": "Guairá",
+   "lat": -25.9505,
+   "lon": -56.3296
+  },
+  {
+   "nome": "Paso Yobái",
+   "departamento": "Guairá",
+   "lat": -25.717,
+   "lon": -56.0016
+  },
+  {
+   "nome": "San Salvador",
+   "departamento": "Guairá",
+   "lat": -25.9431,
+   "lon": -56.471
+  },
+  {
+   "nome": "Tebicuary",
+   "departamento": "Guairá",
+   "lat": -25.7778,
+   "lon": -56.6478
+  },
+  {
+   "nome": "Villarrica",
+   "departamento": "Guairá",
+   "lat": -25.7495,
+   "lon": -56.4352
+  },
+  {
+   "nome": "Yataity del Guairá",
+   "departamento": "Guairá",
+   "lat": -25.6879,
+   "lon": -56.4671
+  },
+  {
+   "nome": "Alto Verá",
+   "departamento": "Itapúa",
+   "lat": -26.7529,
+   "lon": -55.7683
+  },
+  {
+   "nome": "Bella Vista",
+   "departamento": "Itapúa",
+   "lat": -27.0422,
+   "lon": -55.5771
+  },
+  {
+   "nome": "Cambyretá",
+   "departamento": "Itapúa",
+   "lat": -27.3586,
+   "lon": -55.762
+  },
+  {
+   "nome": "Capitán Meza",
+   "departamento": "Itapúa",
+   "lat": -27.0167,
+   "lon": -55.5667
+  },
+  {
+   "nome": "Capitán Miranda",
+   "departamento": "Itapúa",
+   "lat": -27.2195,
+   "lon": -55.7984
+  },
+  {
+   "nome": "Carlos Antonio López",
+   "departamento": "Itapúa",
+   "lat": -26.3985,
+   "lon": -54.7569
+  },
+  {
+   "nome": "Carmen del Paraná",
+   "departamento": "Itapúa",
+   "lat": -27.2223,
+   "lon": -56.1524
+  },
+  {
+   "nome": "Coronel José Félix Bogado",
+   "departamento": "Itapúa",
+   "lat": -27.1629,
+   "lon": -56.2402
+  },
+  {
+   "nome": "Edelira",
+   "departamento": "Itapúa",
+   "lat": -26.7673,
+   "lon": -55.2787
+  },
+  {
+   "nome": "Encarnación",
+   "departamento": "Itapúa",
+   "lat": -27.3318,
+   "lon": -55.8666
+  },
+  {
+   "nome": "Fram",
+   "departamento": "Itapúa",
+   "lat": -26.9833,
+   "lon": -55.8833
+  },
+  {
+   "nome": "General Artigas",
+   "departamento": "Itapúa",
+   "lat": -26.9346,
+   "lon": -56.2221
+  },
+  {
+   "nome": "General Delgado",
+   "departamento": "Itapúa",
+   "lat": -27.0907,
+   "lon": -56.5255
+  },
+  {
+   "nome": "Hohenau",
+   "departamento": "Itapúa",
+   "lat": -27.0731,
+   "lon": -55.6425
+  },
+  {
+   "nome": "Itapúa Poty",
+   "departamento": "Itapúa",
+   "lat": -26.6303,
+   "lon": -55.5203
+  },
+  {
+   "nome": "Jesús de Tavarangüé",
+   "departamento": "Itapúa",
+   "conferir": true,
+   "lat": -27.05,
+   "lon": -55.75
+  },
+  {
+   "nome": "José Leandro Oviedo",
+   "departamento": "Itapúa",
+   "lat": -26.7448,
+   "lon": -56.279
+  },
+  {
+   "nome": "La Paz",
+   "departamento": "Itapúa",
+   "lat": -26.9944,
+   "lon": -55.8889
+  },
+  {
+   "nome": "Mayor Julio Dionisio Otaño",
+   "departamento": "Itapúa",
+   "lat": -26.3534,
+   "lon": -54.7206
+  },
+  {
+   "nome": "Natalio",
+   "departamento": "Itapúa",
+   "lat": -26.757,
+   "lon": -55.1378
+  },
+  {
+   "nome": "Nueva Alborada",
+   "departamento": "Itapúa",
+   "lat": -27.2683,
+   "lon": -55.6904
+  },
+  {
+   "nome": "Obligado",
+   "departamento": "Itapúa",
+   "lat": -27.0555,
+   "lon": -55.6273
+  },
+  {
+   "nome": "Pirapó",
+   "departamento": "Itapúa",
+   "lat": -26.8584,
+   "lon": -55.5441
+  },
+  {
+   "nome": "San Cosme y Damián",
+   "departamento": "Itapúa",
+   "lat": -27.3192,
+   "lon": -56.3322
+  },
+  {
+   "nome": "San Juan del Paraná",
+   "departamento": "Itapúa",
+   "lat": -27.3026,
+   "lon": -55.9639
+  },
+  {
+   "nome": "San Pedro del Paraná",
+   "departamento": "Itapúa",
+   "lat": -26.8339,
+   "lon": -56.2069
+  },
+  {
+   "nome": "San Rafael del Paraná",
+   "departamento": "Itapúa",
+   "lat": -26.5977,
+   "lon": -54.9964
+  },
+  {
+   "nome": "Tomás Romero Pereira",
+   "departamento": "Itapúa",
+   "lat": -26.5312,
+   "lon": -55.2605
+  },
+  {
+   "nome": "Trinidad",
+   "departamento": "Itapúa",
+   "lat": -27.1451,
+   "lon": -55.7098
+  },
+  {
+   "nome": "Yatytay",
+   "departamento": "Itapúa",
+   "lat": -26.6763,
+   "lon": -55.085
+  },
+  {
+   "nome": "Ayolas",
+   "departamento": "Misiones",
+   "lat": -27.3842,
+   "lon": -56.8395
+  },
+  {
+   "nome": "San Ignacio Guazú",
+   "departamento": "Misiones",
+   "conferir": true,
+   "lat": -26.8833,
+   "lon": -57.0333
+  },
+  {
+   "nome": "San Juan Bautista",
+   "departamento": "Misiones",
+   "lat": -26.6703,
+   "lon": -57.1407
+  },
+  {
+   "nome": "San Miguel",
+   "departamento": "Misiones",
+   "lat": -26.5346,
+   "lon": -57.0388
+  },
+  {
+   "nome": "San Patricio",
+   "departamento": "Misiones",
+   "lat": -26.9763,
+   "lon": -56.8269
+  },
+  {
+   "nome": "Santa María de Fe",
+   "departamento": "Misiones",
+   "lat": -26.7837,
+   "lon": -56.9433
+  },
+  {
+   "nome": "Santa Rosa de Lima",
+   "departamento": "Misiones",
+   "lat": -26.8864,
+   "lon": -56.8493
+  },
+  {
+   "nome": "Santiago",
+   "departamento": "Misiones",
+   "lat": -27.1402,
+   "lon": -56.7634
+  },
+  {
+   "nome": "Villa Florida",
+   "departamento": "Misiones",
+   "lat": -26.4107,
+   "lon": -57.121
+  },
+  {
+   "nome": "Yabebyry",
+   "departamento": "Misiones",
+   "lat": -27.3805,
+   "lon": -57.166
+  },
+  {
+   "nome": "Alberdi",
+   "departamento": "Ñeembucú",
+   "lat": -26.1859,
+   "lon": -58.1435
+  },
+  {
+   "nome": "Cerrito",
+   "departamento": "Ñeembucú",
+   "lat": -27.3422,
+   "lon": -57.6412
+  },
+  {
+   "nome": "Desmochados",
+   "departamento": "Ñeembucú",
+   "lat": -27.1205,
+   "lon": -58.0898
+  },
+  {
+   "nome": "General José Eduvigis Díaz",
+   "departamento": "Ñeembucú",
+   "lat": -27.2015,
+   "lon": -58.3691
+  },
+  {
+   "nome": "Guazú Cuá",
+   "departamento": "Ñeembucú",
+   "lat": -26.8822,
+   "lon": -57.9679
+  },
+  {
+   "nome": "Humaitá",
+   "departamento": "Ñeembucú",
+   "lat": -27.0689,
+   "lon": -58.5072
+  },
+  {
+   "nome": "Isla Umbú",
+   "departamento": "Ñeembucú",
+   "lat": -26.9826,
+   "lon": -58.2712
+  },
+  {
+   "nome": "Laureles",
+   "departamento": "Ñeembucú",
+   "lat": -27.2498,
+   "lon": -57.4586
+  },
+  {
+   "nome": "Mayor José Martínez",
+   "departamento": "Ñeembucú",
+   "lat": -27.1096,
+   "lon": -58.2201
+  },
+  {
+   "nome": "Paso de Patria",
+   "departamento": "Ñeembucú",
+   "lat": -27.2433,
+   "lon": -58.5442
+  },
+  {
+   "nome": "Pilar",
+   "departamento": "Ñeembucú",
+   "lat": -26.8587,
+   "lon": -58.3064
+  },
+  {
+   "nome": "San Juan Bautista de Ñeembucú",
+   "departamento": "Ñeembucú",
+   "lat": -26.6706,
+   "lon": -57.9041
+  },
+  {
+   "nome": "Tacuaras",
+   "departamento": "Ñeembucú",
+   "lat": -26.8185,
+   "lon": -57.9833
+  },
+  {
+   "nome": "Villa Franca",
+   "departamento": "Ñeembucú",
+   "lat": -26.3144,
+   "lon": -58.1487
+  },
+  {
+   "nome": "Villa Oliva",
+   "departamento": "Ñeembucú",
+   "lat": -26.0161,
+   "lon": -57.8559
+  },
+  {
+   "nome": "Villalbín",
+   "departamento": "Ñeembucú",
+   "lat": -27.1388,
+   "lon": -57.9297
+  },
+  {
+   "nome": "Acahay",
+   "departamento": "Paraguarí",
+   "lat": -25.9141,
+   "lon": -57.1133
+  },
+  {
+   "nome": "Caapucú",
+   "departamento": "Paraguarí",
+   "lat": -26.2352,
+   "lon": -57.1821
+  },
+  {
+   "nome": "Carapeguá",
+   "departamento": "Paraguarí",
+   "lat": -25.7634,
+   "lon": -57.2468
+  },
+  {
+   "nome": "Escobar",
+   "departamento": "Paraguarí",
+   "lat": -25.6439,
+   "lon": -57.036
+  },
+  {
+   "nome": "General Bernardino Caballero",
+   "departamento": "Paraguarí",
+   "lat": -25.6925,
+   "lon": -56.8628
+  },
+  {
+   "nome": "La Colmena",
+   "departamento": "Paraguarí",
+   "lat": -25.8863,
+   "lon": -56.8408
+  },
+  {
+   "nome": "María Antonia",
+   "departamento": "Paraguarí",
+   "lat": -26.4339,
+   "lon": -56.8994
+  },
+  {
+   "nome": "Mbuyapey",
+   "departamento": "Paraguarí",
+   "lat": -26.2192,
+   "lon": -56.7578
+  },
+  {
+   "nome": "Paraguarí",
+   "departamento": "Paraguarí",
+   "lat": -25.6208,
+   "lon": -57.1472
+  },
+  {
+   "nome": "Pirayú",
+   "departamento": "Paraguarí",
+   "lat": -25.4841,
+   "lon": -57.2361
+  },
+  {
+   "nome": "Quiindy",
+   "departamento": "Paraguarí",
+   "lat": -25.9761,
+   "lon": -57.2335
+  },
+  {
+   "nome": "Quyquyhó",
+   "departamento": "Paraguarí",
+   "lat": -26.2309,
+   "lon": -56.9873
+  },
+  {
+   "nome": "San Roque González de Santa Cruz",
+   "departamento": "Paraguarí",
+   "lat": -25.8808,
+   "lon": -57.29
+  },
+  {
+   "nome": "Sapucai",
+   "departamento": "Paraguarí",
+   "lat": -25.6665,
+   "lon": -56.9522
+  },
+  {
+   "nome": "Tebicuarymí",
+   "departamento": "Paraguarí",
+   "conferir": true,
+   "lat": -25.62,
+   "lon": -57.15,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Yaguarón",
+   "departamento": "Paraguarí",
+   "lat": -25.5622,
+   "lon": -57.2866
+  },
+  {
+   "nome": "Ybycuí",
+   "departamento": "Paraguarí",
+   "lat": -26.0207,
+   "lon": -57.0172
+  },
+  {
+   "nome": "Ybytymí",
+   "departamento": "Paraguarí",
+   "lat": -25.7588,
+   "lon": -56.8026
+  },
+  {
+   "nome": "Benjamín Aceval",
+   "departamento": "Presidente Hayes",
+   "lat": -24.9974,
+   "lon": -57.5524
+  },
+  {
+   "nome": "Campo Aceval",
+   "departamento": "Presidente Hayes",
+   "lat": -23.1833,
+   "lon": -59.85
+  },
+  {
+   "nome": "General José María Bruguez",
+   "departamento": "Presidente Hayes",
+   "lat": -24.7533,
+   "lon": -58.8212
+  },
+  {
+   "nome": "José Falcón",
+   "departamento": "Presidente Hayes",
+   "lat": -25.2181,
+   "lon": -57.7131
+  },
+  {
+   "nome": "Nanawa",
+   "departamento": "Presidente Hayes",
+   "lat": -25.2793,
+   "lon": -57.7031
+  },
+  {
+   "nome": "Nueva Asunción",
+   "departamento": "Presidente Hayes",
+   "conferir": true,
+   "lat": -25.0933,
+   "lon": -57.5236,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "Puerto Pinasco",
+   "departamento": "Presidente Hayes",
+   "lat": -22.6458,
+   "lon": -57.8411
+  },
+  {
+   "nome": "Teniente Esteban Martínez",
+   "departamento": "Presidente Hayes",
+   "lat": -24.0833,
+   "lon": -59.8017
+  },
+  {
+   "nome": "Teniente Primero Manuel Irala Fernández",
+   "departamento": "Presidente Hayes",
+   "lat": -22.8175,
+   "lon": -59.582
+  },
+  {
+   "nome": "Villa Hayes",
+   "departamento": "Presidente Hayes",
+   "lat": -25.093,
+   "lon": -57.5273
+  },
+  {
+   "nome": "Antequera",
+   "departamento": "San Pedro",
+   "lat": -24.0853,
+   "lon": -57.2022
+  },
+  {
+   "nome": "Capiibary",
+   "departamento": "San Pedro",
+   "lat": -24.7319,
+   "lon": -56.0205
+  },
+  {
+   "nome": "Choré",
+   "departamento": "San Pedro",
+   "lat": -24.1861,
+   "lon": -56.5825
+  },
+  {
+   "nome": "General Elizardo Aquino",
+   "departamento": "San Pedro",
+   "lat": -24.4455,
+   "lon": -56.8994
+  },
+  {
+   "nome": "General Isidoro Resquín",
+   "departamento": "San Pedro",
+   "lat": -24.0665,
+   "lon": -56.4485
+  },
+  {
+   "nome": "Guayaibí",
+   "departamento": "San Pedro",
+   "lat": -24.5333,
+   "lon": -56.4039
+  },
+  {
+   "nome": "Itacurubí del Rosario",
+   "departamento": "San Pedro",
+   "lat": -24.5354,
+   "lon": -56.8235
+  },
+  {
+   "nome": "Liberación",
+   "departamento": "San Pedro",
+   "lat": -24.1954,
+   "lon": -56.4367
+  },
+  {
+   "nome": "Lima",
+   "departamento": "San Pedro",
+   "lat": -23.885,
+   "lon": -56.4789
+  },
+  {
+   "nome": "Nueva Germania",
+   "departamento": "San Pedro",
+   "conferir": true,
+   "lat": -24.0853,
+   "lon": -57.0874,
+   "ponto": "capital do departamento"
+  },
+  {
+   "nome": "San José del Rosario",
+   "departamento": "San Pedro",
+   "lat": -24.2651,
+   "lon": -56.903
+  },
+  {
+   "nome": "San Estanislao",
+   "departamento": "San Pedro",
+   "lat": -24.6656,
+   "lon": -56.4467
+  },
+  {
+   "nome": "San Pablo",
+   "departamento": "San Pedro",
+   "lat": -24.1043,
+   "lon": -56.8649
+  },
+  {
+   "nome": "San Pedro de Ycuamandiyú",
+   "departamento": "San Pedro",
+   "duplicado_de": "San Pedro del Ycuamandiyú",
+   "lat": -24.0914,
+   "lon": -57.0771
+  },
+  {
+   "nome": "San Vicente Pancholo",
+   "departamento": "San Pedro",
+   "lat": -24.0054,
+   "lon": -56.1329
+  },
+  {
+   "nome": "Santa Rosa del Aguaray",
+   "departamento": "San Pedro",
+   "lat": -23.8273,
+   "lon": -56.5217
+  },
+  {
+   "nome": "Tacuatí",
+   "departamento": "San Pedro",
+   "lat": -23.4577,
+   "lon": -56.7367
+  },
+  {
+   "nome": "Unión",
+   "departamento": "San Pedro",
+   "lat": -24.8076,
+   "lon": -56.5191
+  },
+  {
+   "nome": "Veinticinco de Diciembre",
+   "departamento": "San Pedro",
+   "lat": -24.7,
+   "lon": -56.55
+  },
+  {
+   "nome": "Villa del Rosario",
+   "departamento": "San Pedro",
+   "lat": -24.4206,
+   "lon": -57.1151
+  },
+  {
+   "nome": "Yataity del Norte",
+   "departamento": "San Pedro",
+   "lat": -24.8475,
+   "lon": -56.3554
+  },
+  {
+   "nome": "Yrybucuá",
+   "departamento": "San Pedro",
+   "lat": -24.4797,
+   "lon": -56.0856
+  }
+ ]
+}

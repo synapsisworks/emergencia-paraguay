@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 painel/logs/
 painel/coletor.log
+painel/assets/emergencia-refugios-coords.json
 painel/solta/dist/
 painel/solta/_trabalho/
 painel/solta/_raiz_teste/

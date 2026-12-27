@@ -8,11 +8,9 @@ página). Também roda à mão neste PC (--sem-publicar para só gerar). Cada pa
      não guarda nada entre rodadas: o estado mora na página publicada. Sem site (primeira vez), usa o do repositório.
   2. coleta: atualizar_emergencia.py, sem alteração, com --saida numa pasta de trabalho (fora do protótipo).
      Sem leitura do rio, nem anterior: para aqui, nada é publicado, e o site continua com a última página boa.
-  2b. previsões (fontes F1/F2, 17/12/2026): atualizar_chuva_prevista.py, atualizar_rio_previsto.py e atualizar_sen.py,
-     sem alteração. Cada um guarda o último dado bom quando a fonte cai e chama juntar_previsoes.py, que monta
-     assets/emergencia-previsoes.json. O estado deles também mora no site (estado/<arquivo>). Falha aqui não para a
-     rodada: a página mostra a previsão anterior com a data, ou esconde depois de valido_ate.
-  3. página: gerar_painel_solto.py (confere cada troca de marca; se falhar, nada é publicado).
+  2b. só na rotina diária (--mancha): a água vista pelo satélite. O estado dela também mora no site (estado/<arquivo>).
+     A chuva, o rio previsto, o ano do rio e o temporal saíram com o painel simples (S1, Davy, 27/12/2026).
+  3. página: gerar_painel_solto.py (se falhar, nada é publicado).
   4. publicação: wrangler deploy (Worker só com arquivos estáticos, a Pages nova), conta da Synapsis, emergencia-paraguay.
   5. prova: lê de novo o emergencia.json no ar e confere que a hora da coleta é a desta rodada.
 
@@ -95,9 +93,7 @@ def estado(url, dados):
 
 
 # a mancha de enchente (F3, satélite) muda uma vez por dia, na rotina diária (--mancha); a de 30 min só a republica
-PREVISOES = ["emergencia-chuva-prevista.json", "emergencia-rio-previsto.json", "emergencia-sen.json", "emergencia-mancha.json",
-             "emergencia-ano.json",  # F4 (17/12/2026): o ano do rio acumula dia a dia; mora no site como as previsões
-             "emergencia-temporal.json"]  # T1 (18/12/2026): temporal de 3 em 3 h, o do site passa de uma rodada à outra
+PREVISOES = ["emergencia-mancha.json"]
 
 
 def _coletado(p):
@@ -121,59 +117,8 @@ def mancha():
         print("mancha: passou de 18 min, fica a última", file=sys.stderr)
 
 
-def previsoes(dados):
-    """Os três coletores das previsões, sem chaves no ambiente. O do rio previsto confere a régua com a série desta
-    rodada (dados), não com a cópia do repositório."""
-    rio = ("import sys, pathlib; sys.path.insert(0, sys.argv[1]); import atualizar_rio_previsto as m; "
-           "m.EMERG = pathlib.Path(sys.argv[2]); sys.argv = sys.argv[:1]; sys.exit(m.main())")
-    for cmd in ([sys.executable, str(V6 / "atualizar_chuva_prevista.py")],
-                [sys.executable, "-c", rio, str(V6), str(dados)],
-                [sys.executable, str(V6 / "atualizar_sen.py")]):
-        try:
-            r = subprocess.run(cmd, cwd=V6, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
-                               errors="replace", timeout=4 * 60, env=SEM_CHAVES)
-            print((r.stdout.strip() or f"saída {r.returncode}")[-600:])
-            if r.returncode not in (0, 1):  # 1 = fonte fora, fica o último dado bom; outro código é erro do script
-                print(r.stderr.strip()[-1500:], file=sys.stderr)
-        except subprocess.TimeoutExpired:
-            print(f"previsão: {cmd[-1] if len(cmd) == 2 else 'rio previsto'} passou de 4 min, fica o último dado bom", file=sys.stderr)
-
-
 # o coletor lê páginas de fora: roda sem a chave da Cloudflare e sem o canal do ntfy (auditoria de segurança, 16/12/2026)
 SEM_CHAVES = {k: v for k, v in os.environ.items() if not k.startswith(("CLOUDFLARE_", "NTFY_", "GITHUB_TOKEN"))} | {"PYTHONIOENCODING": "utf-8"}
-
-
-def ano_do_rio(dados):
-    """F4: junta a série desta coleta ao arquivo do ano (só baixa da DMH se faltar dia). Falha não para a rodada: fica o ano de antes."""
-    cod = "import atualizar_ano_do_rio as m, pathlib, sys; m.EMERG = pathlib.Path(sys.argv[1]); m.main()"
-    try:
-        r = subprocess.run([sys.executable, "-c", cod, str(dados)], cwd=V6, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=4 * 60, env=SEM_CHAVES)
-        print(("ano do rio: " + (r.stdout.strip() or r.stderr.strip()))[-600:])
-    except subprocess.TimeoutExpired:
-        print("ano do rio: passou de 4 min, fica o ano de antes", file=sys.stderr)
-    arq = V6 / "assets" / "emergencia-ano.json"
-    if arq.exists():  # o gerador leu o arquivo ao ser importado; entrega a versão desta rodada
-        GS.GE.ANO = json.loads(arq.read_text(encoding="utf-8"))
-
-
-def temporal(horas=3):
-    """T1 (Davy, 18/12/2026): luz, água, sinal e árvores do temporal (site dos voluntários e Municipalidad). Leva ~140 s,
-    por isso roda só quando o dado tem 3 h ou mais; falha não para a rodada: fica o temporal de antes."""
-    arq = V6 / "assets" / "emergencia-temporal.json"
-    try:
-        idade = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(_coletado(arq))).total_seconds() / 3600
-    except (TypeError, ValueError):
-        idade = 99
-    if idade < horas:
-        print(f"temporal: dado de {idade:.1f} h, fica para a próxima rodada")
-        return
-    try:
-        r = subprocess.run([sys.executable, str(V6 / "atualizar_temporal.py")], cwd=V6, stdin=subprocess.DEVNULL, capture_output=True,
-                           text=True, encoding="utf-8", errors="replace", timeout=4 * 60, env=SEM_CHAVES)
-        print(f"temporal (dado de {idade:.1f} h): código {r.returncode} | " + (r.stdout.strip() or r.stderr.strip())[-400:])
-    except subprocess.TimeoutExpired:
-        print("temporal: passou de 4 min, fica o de antes", file=sys.stderr)
 
 
 def coletar(dados, extra=()):
@@ -250,9 +195,6 @@ def main():
                detalhe="Fontes: " + ", ".join(D.get("falhas") or []))
     if a.mancha:
         mancha()
-    previsoes(dados)
-    ano_do_rio(dados)
-    temporal()
     shutil.rmtree(DIST, ignore_errors=True)
     GS.gerar(dados=dados, saida=DIST, local=a.local)
     (DIST / "estado").mkdir(exist_ok=True)

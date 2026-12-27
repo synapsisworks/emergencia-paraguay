@@ -11,7 +11,7 @@ Fontes, nesta ordem (13 requisições por rodada, com pausa de 1,5 s, User-Agent
   5. CAP da DMH (S3, fora do servidor da DMH) ... segunda fonte do aviso, com validade ("expires")
   6. Municipalidad de Asunción, /api/nivel ...... segunda fonte da altura (outro servidor, outro órgão; 15/12/2026)
   7. Municipalidad de Asunción, /api/refugios ... famílias nos refúgios por dia (soma da planilha do COE; os contatos
-     pessoais da planilha nunca são lidos para o arquivo)
+     de pessoas na planilha não são lidos desde 27/12/2026: a tela simples não os mostra)
 
 Redundância (regra do Davy, 21/11/2026):
   - cada fonte que falha mantém o último dado bom do arquivo anterior, marcado com "dado_de" (data e hora da coleta
@@ -343,27 +343,6 @@ def ler_ocupacao_refugios(base):
             "fonte": "Municipalidad de Asunción, planilla de refugios del COE (SAT-Asunción), actualizada a mano"}
 
 
-# Contato publicado pela Municipalidad na lista de refúgios (P7, Davy, 17/12/2026: "mostrar o que a própria
-# Municipalidad publica"). Só as colunas CONTACTO MUN ASU e CONTACTO SEN, que o portal mostra a qualquer visitante, e
-# delas só os pares nome + telefone; nome sem telefone e qualquer outra coluna da planilha não entram.
-RE_CONTATO = re.compile(r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .]*?)\s*:?\s*\(?(0\d{2,3})\)?[\s.-]*(\d{3})[\s.-]*(\d{3,4})(?!\d)")
-
-
-def ler_contatos(txt, rot):
-    out = []
-    for m in RE_CONTATO.finditer(txt or ""):
-        nome = re.sub(r"\s+", " ", m.group(1)).strip(" .-")
-        nome = re.sub(r"^(Mun|SEN)\.?\s+", "", nome)
-        tel = m.group(2) + m.group(3) + m.group(4)
-        if len(tel) != 10 or not nome or any(c["tel"] == tel for c in out):
-            continue
-        out.append({"rot": rot, "nome": nome, "tel": tel})
-    return out
-
-
-COORDS_CACHE = AQUI / "assets" / "emergencia-refugios-coords.json"
-
-
 def ler_coords_portal(base):
     """Coordenadas que o portal municipal publica no código da página (COORDS_FALLBACK, 75 refúgios em 17/12/2026),
     por nome do refúgio. Guardadas em cache: se a página cair, vale a última lida."""
@@ -425,14 +404,15 @@ def por_coords(por, base):
         x.update(lat=lat, lon=lon, coord=fonte)
 
 
+COORDS_CACHE = AQUI / "assets" / "emergencia-refugios-coords.json"
+
+
 def refugios_um_a_um(linhas, cab_i, cols, iso, fora=()):
     """Cada refúgio com o último conteo do dia (a coluna do dia mais recente que tem número) e a data dele. A coluna
     «Cantidad de Familias» é a capacidade prevista (a planilha diz «Capacidad prevista (no ocupación)»): não vira
     ocupação. O portal municipal usa a capacidade quando o refúgio não tem conteo; a soma dele sai à parte, para a nota.
     Conteo de dia descartado (fora) não entra no nosso número, mas entra na soma do portal, que não descarta dia."""
     cab = [c.strip().lower() for c in linhas[cab_i]]
-    i_mun = next((i for i, c in enumerate(cab) if c.startswith("contacto mun")), None)
-    i_sen = next((i for i, c in enumerate(cab) if c == "contacto sen"), None)
     i_cap = next(i for i, c in enumerate(cab) if c.startswith("cantidad de familias"))
     i_zona = next((i for i, c in enumerate(cab) if c == "zona"), None)
     i_geo = next((i for i, c in enumerate(cab) if c.startswith("estado georref")), None)
@@ -455,9 +435,7 @@ def refugios_um_a_um(linhas, cab_i, cols, iso, fora=()):
             soma += fam
             datas.append(data)
         soma_muni += fam_muni if fam_muni is not None else (cap or 0)
-        cont = (ler_contatos(l[i_mun], "Mun.") if i_mun is not None and i_mun < len(l) else []) + \
-               (ler_contatos(l[i_sen], "SEN") if i_sen is not None and i_sen < len(l) else [])
-        por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data, "contatos": cont[:4],
+        por.append({"id": l[0].strip(), "nome": l[2].strip(), "familias": fam, "data": data,
                     "capacidade": cap, "zona": pega(l, i_zona), "georref": pega(l, i_geo).upper()})
     atual = {"familias": soma, "pessoas": soma * 5, "refugios": len(por), "sem_conteo": sem,
              "desde": min(datas) if datas else None, "ate": max(datas) if datas else None, "muni_familias": soma_muni}
@@ -736,16 +714,12 @@ def main():
         print("ERRO: nenhuma leitura do rio, nem anterior; arquivo não gravado", file=sys.stderr)
         sys.exit(2)
     gravar(d, saida)
-    # F2: tarjeta del día para WhatsApp (1080 x 1350). Se falhar, fica a última boa: o JSON já está gravado.
+    # até 27/12/2026 esta parte refazia o painel antigo e a tarjeta, e por isso a tela nova sumia do localhost a cada 30 min
     if saida == SAIDA:
         try:
-            import gerar_tarjeta_emergencia
-            gerar_tarjeta_emergencia.gerar(d)
-        except Exception as ex:  # noqa: BLE001
-            print(f"tarjeta não refeita ({type(ex).__name__}: {ex}); fica a anterior", file=sys.stderr)
-        try:  # a página estática do painel é refeita com o dado novo (segundos; o resto do site não muda)
-            import gerar_v6_emergencia
-            gerar_v6_emergencia.gerar_sozinho()
+            import gerar_painel_simple
+            D, _ = gerar_painel_simple.gerar_local()
+            gerar_painel_simple.GE.faixas_no_portal(D)
         except Exception as ex:  # noqa: BLE001
             print(f"página não refeita ({type(ex).__name__}: {ex}); o JavaScript da página lê o JSON novo", file=sys.stderr)
     r = d["rio"]
