@@ -21,10 +21,11 @@ from shapely import STRtree
 from shapely.geometry import Point, mapping, shape
 
 import gerar_v6_emergencia as GE
+import rio_historico
 
 AQUI = Path(__file__).resolve().parent
 A = AQUI / "assets"
-VERSAO = "2712h"
+VERSAO = "2812b"
 CIUDADES = Path(os.environ.get("EM_CIUDADES") or A / "emergencia-ciudades.json")  # EM_CIUDADES: só para a prévia do rascunho
 TITULO = "Dónde hay agua en Paraguay: inundaciones, ciudad por ciudad"
 DESCRICAO = "Mapa del agua que vio el satélite, ciudades con evacuación, altura del río y refugios de Asunción, con la fuente y la fecha de cada dato."
@@ -141,10 +142,12 @@ def gravar(D, pasta=A, agora=None):
     P = montar(D, agora)
     for nome, o in (("emergencia-simple.json", P), ("emergencia-simple-agua.json", agua_leve(ler(A / "emergencia-mancha.json")))):
         (Path(pasta) / nome).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    rio_historico.gravar(D, pasta)
     return P
 
 
-IC = {"mapa": '<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/>',
+IC = {"rio": '<path d="M4 15l5-5 3.5 3.5L20 6M15 6h5v5M4 20h16"/>',
+      "mapa": '<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/>',
       "casa": '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/>',
       "tel": '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>'}
 
@@ -162,7 +165,7 @@ def corpo(P, raiz, logo_cliente, logo, pmtiles=""):
 <main class="corpo" id="conteudo" data-raiz="{raiz}" data-pmtiles="{e(pmtiles)}"><div class="esq"><div class="mapa"><div id="m" role="region" aria-label="Mapa de las zonas con agua"></div></div>
 <p class="leg" id="leg"><span><i></i>agua</span><span><i class="e"></i>evacuación</span><span id="lz" hidden><i class="z"></i>otras</span><button id="pais" type="button">Ver el país</button></p></div>
 <p class="so-lector" id="sta" role="status"></p><div class="lado" id="lado"><noscript><h1>Dónde hay agua</h1><ul>{lista}</ul></noscript></div>
-<nav class="pe" aria-label="Secciones"><button type="button" data-v="agua" aria-current="page">{ic("mapa")}Dónde hay agua</button><button type="button" data-v="ref">{ic("casa")}Refugios</button><a class="sos" href="tel:911">{ic("tel")}Llamar al 911</a></nav></main>'''
+<nav class="pe" aria-label="Secciones"><button type="button" data-v="agua" aria-current="page">{ic("mapa")}Dónde hay agua</button><button type="button" data-v="rio">{ic("rio")}El río</button><button type="button" data-v="ref">{ic("casa")}Refugios</button><a class="sos" href="tel:911">{ic("tel")}Llamar al 911</a></nav></main>'''
 
 
 def pagina(P, raiz="", logo_cliente="assets/solta/logo-elnacional-claro.png", logo="assets/solta/logo-claro.svg", cabeca="", pmtiles="", script_extra=""):

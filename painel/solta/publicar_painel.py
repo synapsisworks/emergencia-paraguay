@@ -85,6 +85,7 @@ def estado(url, dados):
     if not baixar(url + "assets/emergencia.json", dados):
         shutil.copy2(V6 / "assets" / "emergencia.json", dados)  # primeira vez: o do repositório
         print("estado: emergencia.json do repositório (site sem arquivo)")
+    baixar(url + "assets/emergencia-simple-rio.json", V6 / "assets" / "emergencia-simple-rio.json")  # dias da cheia que já saíram dos 60 da coleta
     baixar(url + "estado/chuva-leituras.json", CHUVA)  # sem ele, a chuva vale "desde ayer 00:00" e a página diz isso
     for nome in PREVISOES:  # o do site só entra se for mais novo que o local (no PC, não pisa no que a sessão do painel gerou)
         no_ar, local = TRABALHO / ("no-ar-" + nome), V6 / "assets" / nome

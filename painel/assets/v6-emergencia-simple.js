@@ -1,7 +1,8 @@
 /* Painel de emergência simples (D1, Davy, 27/12/2026). A lista funciona sem o mapa; o dado se renova sozinho a cada
    10 min sem tirar a pessoa do lugar (mantém busca, rolagem e cidade aberta). Notícia vencida some da tela na hora. */
+let R, RIO;
 const $ = s => document.querySelector(s), corpo = $("#conteudo"), raiz = corpo.dataset.raiz, L = $("#lado");
-const br = v => v.toFixed(2).replace(".", ","), mil = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+const br = v => v.toFixed(2).replace(".", ",").replace("-", "−"), mil = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const MES = "ene. feb. mar. abr. may. jun. jul. ago. sep. oct. nov. dic.".split(" ");
@@ -40,6 +41,21 @@ function buscar(txt) {
   if (asu && BARRIOS.some(b => b.includes(v))) r = [asu, ...r.filter(c => c != asu)];
   r.sort((a, b) => !!b.g - !!a.g || norm(b.nome).startsWith(v) - norm(a.nome).startsWith(v) || b.km2 - a.km2);
   return r.length ? `<ul>${r.slice(0, 20).map(item).join("")}</ul>` : `<p class="vazio">No encontramos ese lugar. ${SALI}</p>`;
+}
+// o río (G1 + L1, Davy, 28/12/2026) carrega só quando a pessoa abre a aba: se falhar, a lista, o alerta e o mapa seguem
+let per = new URLSearchParams(location.search).get("rio") == "crecidas" ? "b" : "a", ponto = null;
+const guarda = i => { ponto = i; };
+async function lerRio() { RIO ||= await import(new URL("v6-emergencia-rio.js" + new URL(import.meta.url).search, import.meta.url)); const n = await ler("emergencia-simple-rio.json"); if (!n.crecida?.serie?.length) throw new Error("rio"); R = n; }
+function miolo(cx) {
+  const z = RIO.resumo(R);
+  cx.innerHTML = `<p class="rn"><b>${br(z.u)} m</b><span>${z.titulo}</span></p><p class="sub">${z.linea}. Meteorología, ${RIO.dia(z.ud)}</p><div class="rs" role="group" aria-label="Qué ver"><button type="button" data-p="a">Esta crecida</button><button type="button" data-p="b">Peores crecidas</button></div><div class="rx"></div>`;
+  const x = cx.querySelector(".rx"), B = cx.querySelectorAll("[data-p]"), d = () => { B.forEach(o => o.setAttribute("aria-pressed", o.dataset.p == per)); (per == "b" ? RIO.cheias : RIO.subida)(x, R, ponto, guarda); };
+  B.forEach(b => b.onclick = () => { per = b.dataset.p; ponto = null; url("rio", per == "b" ? "crecidas" : null); d(); }); d();
+}
+function telaRio() {
+  L.innerHTML = `<div class="rola"><h1 tabindex="-1">El río Paraguay en Asunción</h1><div class="rr"><p class="sub">Cargando…</p></div></div>`; const cx = L.querySelector(".rr");
+  if (R) return miolo(cx);
+  lerRio().then(() => { if (cx.isConnected) miolo(cx); }, () => { cx.innerHTML = `<p class="rf0">No pudimos cargar la altura del río. Probá de nuevo en unos minutos.</p>`; $("#sta").textContent = "No pudimos cargar la altura del río"; });
 }
 const volta = () => { if (document.body.classList.contains("buscando")) { document.body.classList.remove("buscando"); map?.resize(); } };
 function telaAgua() {
@@ -82,9 +98,9 @@ function camadas() {
   for (const l of ["cp", "cp0", "ct", "ct0", "bz"]) map.setLayoutProperty(l, "visibility", r ? "none" : "visible");
 }
 function ver(v, foco) {
-  volta(); vista = v; url("ver", v == "ref" ? "refugios" : null);
+  volta(); vista = v; url("ver", v == "ref" ? "refugios" : v == "rio" ? "rio" : null);
   document.querySelectorAll(".pe [data-v]").forEach(b => b.dataset.v == v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  v == "ref" ? telaRefugios() : telaAgua(); $("#leg").hidden = v == "ref"; if (foco) L.querySelector("h1").focus({ preventScroll: true }); map?.resize(); camadas();
+  v == "ref" ? telaRefugios() : v == "rio" ? telaRio() : telaAgua(); $("#leg").hidden = v != "agua"; document.body.classList.toggle("norio", v == "rio"); if (foco) L.querySelector("h1").focus({ preventScroll: true }); map?.resize(); camadas();
   v == "ref" ? map?.fitBounds([[-57.69, -25.38], [-57.52, -25.2]], { padding: 16, duration: calmo() ? 0 : 600 }) : pais();
 }
 const pontos = (l, f) => ({ type: "FeatureCollection", features: l.map((c, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: c.c || [c.lon, c.lat] }, properties: f(c, i) })) });
@@ -101,12 +117,14 @@ function preparar(novo) { // tira o que venceu e junta tudo
   TODOS = D.cidades.concat(D.outros);
 }
 async function renovar() {
+  const antes = R?.dado_de + "|" + R?.crecida.serie.at(-1)[1]; if (R) try { await lerRio(); } catch {} const rioNovo = !!R && antes != R.dado_de + "|" + R.crecida.serie.at(-1)[1];
+  if (rioNovo) { const v = vista == "rio" && L.querySelector(".rr"); if (v) { const y = L.querySelector(".rola").scrollTop, f = document.activeElement, q = f?.dataset?.p ? `[data-p=${f.dataset.p}]` : f?.classList?.contains("rg") ? ".rg" : null; miolo(v); L.querySelector(".rola").scrollTop = y; if (q) v.querySelector(q)?.focus({ preventScroll: true }); } }
   let n; try { n = await ler("emergencia-simple.json"); } catch { topo(); return; }
   const vencida = D.cidades.some(c => !viva(c.vence)), mudou = n.coletado_em != D.coletado_em || n.revisado_em != D.revisado_em;
   if (!mudou && !vencida) { topo(); return; }
   const nova = n.satelite != D.satelite; preparar(n); topo();
   const cx = L.querySelector(".rola"), y = cx?.scrollTop || 0, foco = document.activeElement?.dataset?.k, inp = L.querySelector("input");
-  if (vista == "ref") { telaRefugios(); L.querySelector(".rola").scrollTop = y; } else { $("#lis").innerHTML = buscar(inp.value); cx.scrollTop = y; }
+  if (vista == "rio") { } else if (vista == "ref") { telaRefugios(); L.querySelector(".rola").scrollTop = y; } else { $("#lis").innerHTML = buscar(inp.value); cx.scrollTop = y; }
   aviso(TODOS.find(c => chave(c) == sel));
   if (foco) L.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
   if (map?.getSource("c")) { for (const [k, v] of Object.entries(fontes())) map.getSource(k).setData(v); if (nova) agua(n.satelite).then(g => map.getSource("ag").setData(g), () => {}); }
@@ -158,7 +176,7 @@ async function mapa() { // as bibliotecas do mapa só entram na fila depois que 
 try {
   preparar(await ler("emergencia-simple.json")); topo(); telaAgua(); aviso();
   if (Q.get("ciudad") && TODOS.some(c => chave(c) == Q.get("ciudad"))) sel = Q.get("ciudad");
-  if (Q.get("ver") == "refugios") ver("ref");
+  if (Q.get("ver") == "refugios") ver("ref"); if (Q.get("ver") == "rio") ver("rio");
   $("#pais").onclick = pais;
   $("#ale").onclick = () => { if (vista != "agua") ver("agua"); const a = TODOS.find(c => c.nome == "Asunción"); if (a) ir(chave(a), true); };
   document.querySelectorAll(".pe [data-v]").forEach(b => { b.onclick = () => ver(b.dataset.v, true); });

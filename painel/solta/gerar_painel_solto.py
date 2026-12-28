@@ -26,7 +26,7 @@ URL = "https://emergencia.synapsisworks.com/"
 # quem pode embutir a página (frame-ancestors). Outro veículo entra aqui, uma linha.
 EMBUTIR = ["https://elnacional.com.py", "https://www.elnacional.com.py", "https://synapsisworks.com", "https://www.synapsisworks.com"]
 FONTES_CSS = "fontes/fontes-052df71fbf.css"
-ARQUIVOS = ["v6-emergencia-simple.css", "v6-emergencia-simple.js", "emergencia.json", "mapa-lib/pmtiles-3.2.1.js", "mapa-lib/protomaps-basemaps-5.1.0.js"]
+ARQUIVOS = ["v6-emergencia-simple.css", "v6-emergencia-simple.js", "v6-emergencia-rio.js", "emergencia.json", "mapa-lib/pmtiles-3.2.1.js", "mapa-lib/protomaps-basemaps-5.1.0.js"]
 PASTAS = ["fontes", "mapa-lib/maplibre-6.22.0", "mapa-lib/glifos"]
 PMTILES_LOCAL = "assets/mapa-lib/paraguai-20261012-z14.pmtiles"
 LOGO = SOLTA / "marca" if (SOLTA / "marca").exists() else V6.parents[2] / "site" / "img" / "marca"  # repositório da página: cópia em solta/marca
@@ -58,6 +58,9 @@ def headers():
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/emergencia-simple-agua.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/emergencia-simple-rio.json
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/fontes/*

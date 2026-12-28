@@ -38,3 +38,14 @@ ul{list-style:none;padding:0}h1:focus{outline:0}.avs{flex:none}.it .n{flex-wrap:
 @media(min-width:900px) and (max-height:479px){html{height:auto}body{height:480px;overflow:visible}}
 @media(max-width:350px){.leg{gap:8px;font-size:12px}.cab .sy{font-size:12px;gap:6px}.cab .cl{height:18px}.pe>*{font-size:12px}}
 @media(min-width:900px){.corpo{flex-direction:row}.esq{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.mapa{flex:1;height:auto}.lado{flex:0 0 420px;border-right:1px solid #e1e3e8;order:-1;padding-bottom:56px}.pe{position:absolute;left:0;bottom:0;width:419px;z-index:2}}
+/* El río (G1 + L1, 28/12/2026) */
+.rr{padding:0 16px 16px}.rr .sub{padding:0}.rn{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding-top:8px}.rn b{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}.rn span{font-size:17px;font-weight:600}
+.rr h2{font-size:17px;padding-top:16px}.rs{display:flex;gap:8px;padding-top:12px}.rs button{height:44px;padding:0 16px;border:1px solid #7a8090;border-radius:8px;font-weight:600;font-size:14px;flex:1;text-align:center}.rs [aria-pressed=true]{background:#1f2c66;border-color:#1f2c66;color:#fff}
+.rl{font-size:16px;padding:12px 0 4px;font-variant-numeric:tabular-nums;min-height:40px}.rg{touch-action:pan-y;cursor:crosshair}.rg svg{display:block}.rg text{font:400 12px "Open Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-top:4px;font-size:14px}.rs [aria-pressed=true]:focus-visible{outline:2px solid #fff;outline-offset:-5px}.rc svg{display:inline-block;margin-right:5px;vertical-align:1px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}.rs button{padding:0 8px}
+@media(max-width:380px){.rc{font-size:13px}}
+@media(max-width:350px){.rc{font-size:12px;gap:0 8px}}
+@media(max-width:899px){.norio .mapa,.norio .leg{display:none}}
+.rp{font-size:14px;color:#4a4e58;padding-top:8px}.rf0{padding-top:12px}
+@media(max-width:899px) and (max-height:599px){.rn b{font-size:32px}.rs{padding-top:8px}.rl{padding-top:8px;min-height:0}}
+@media(min-width:600px) and (max-width:899px) and (max-height:599px){.norio .rr{display:grid;grid-template-columns:260px 1fr;column-gap:24px;grid-template-rows:auto auto auto 1fr}.norio .rx{grid-column:2;grid-row:1/5}}
