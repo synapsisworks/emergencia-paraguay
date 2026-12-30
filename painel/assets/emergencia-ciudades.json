@@ -1,42 +1,56 @@
 {
  "_regra": "Só entra o que uma pessoa aprovou (L1, Davy, 27/12/2026). 'vence': depois dessa hora a notícia sai da tela e a cidade fica só com rio e satélite. Asunción é montada pela coleta.",
- "aprovado_em": "2026-12-27T20:15:04-03:00",
+ "aprovado_em": "2026-12-30T13:06:59-03:00",
  "aprovado_por": "Davy",
  "pais": {
-  "familias": 45610,
-  "fonte": "Cecam",
-  "data": "2026-12-26",
-  "vence": "2026-12-31T00:00:00-03:00",
-  "url": "https://www.lanacion.com.py/pais/2026/12/27/la-sen-intensifica-asistencia-ante-inundaciones-que-afectan-a-casi-46000-familias/"
+  "familias": 50534,
+  "fonte": "Gobierno, según Última Hora",
+  "data": "2026-12-29",
+  "vence": "2027-01-01T17:00:00-03:00",
+  "url": "https://www.ultimahora.com/el-rio-paraguay-en-asuncion-trepa-a-9-29-metros-mientras-que-en-concepcion-baja-sostenidamente"
  },
  "cidades": [
   {
    "nome": "Alberdi",
    "depto": "Ñeembucú",
    "g": "evac",
-   "tit": "Piden salir cuanto antes",
-   "txt": "Más de 1.200 familias ya salieron. La ruta PY19, único acceso por tierra, puede quedar bajo agua.",
-   "fonte": "Diario HOY",
-   "url": "https://www.hoy.com.py/nacionales/2026/12/27/mas-de-1200-familias-ya-evacuaron-alberdi-ante-eventual-inundacion",
-   "data": "2026-12-27",
-   "vence": "2026-12-30T17:00:00-03:00",
+   "tit": "Piden que todos salgan",
+   "txt": "El río sigue subiendo. La ruta PY19, único acceso por tierra, puede cortarse.",
+   "fonte": "ABC Color",
+   "url": "https://www.abc.com.py/nacionales/2026/12/29/inundaciones-alberdi-sigue-en-peligro-de-quedar-aislada-y-evacuacion-continua/",
+   "data": "2026-12-29",
+   "vence": "2027-01-01T09:37:25-03:00",
    "lat": -26.1854,
    "lon": -58.1425,
-   "cita": "Más de 1.200 familias ya lograron evacuar de manera preventiva Alberdi"
+   "cita": "cuyas aguas amenazan con dejar totalmente aislada a la ciudad"
   },
   {
    "nome": "Concepción",
    "depto": "Concepción",
    "g": "evac",
-   "tit": "Casi 7.000 familias dejaron sus casas",
-   "txt": "El 45 % de la población está bajo agua. El río bajó 8 centímetros en 24 horas.",
-   "fonte": "ABC Color",
-   "url": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
-   "data": "2026-12-27",
-   "vence": "2026-12-30T17:00:00-03:00",
+   "tit": "Miles de familias siguen fuera de sus casas",
+   "txt": "El agua se retira de algunas calles, pero la emergencia sigue.",
+   "fonte": "Última Hora",
+   "url": "https://www.ultimahora.com/el-rio-paraguay-en-asuncion-trepa-a-9-29-metros-mientras-que-en-concepcion-baja-sostenidamente",
+   "data": "2026-12-29",
+   "vence": "2027-01-01T10:46:03-03:00",
    "lat": -23.4068,
    "lon": -57.4428,
-   "cita": "casi 7.000 las familias que tuvieron que abandonar sus viviendas"
+   "cita": "Miles de familias siguen fuera de sus hogares"
+  },
+  {
+   "nome": "Villeta",
+   "depto": "Central",
+   "g": "evac",
+   "tit": "El río llegó a la zona céntrica",
+   "txt": "700 familias afectadas. Hay 10 albergues y entre 20 y 30 mudanzas por día.",
+   "fonte": "La Nación",
+   "url": "https://www.lanacion.com.py/politica/2026/12/29/intendente-de-villeta-destaca-el-respaldo-del-sector-industrial-ante-las-inundaciones/",
+   "data": "2026-12-29",
+   "vence": "2027-01-01T10:30:30-03:00",
+   "lat": -25.5069,
+   "lon": -57.5663,
+   "cita": "que ya afectó a 700 familias"
   },
   {
    "nome": "Antequera",
@@ -109,6 +123,20 @@
    "porto": "Rosario"
   },
   {
+   "nome": "Villa Oliva",
+   "depto": "Ñeembucú",
+   "g": "agua",
+   "tit": "El agua entró al centro",
+   "txt": "Cedieron los muros de bolsas y hay familias aisladas. El agua acumulada está contaminada: no sirve para beber ni lavar.",
+   "fonte": "ABC Color",
+   "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+   "data": "2026-12-29",
+   "vence": "2027-01-01T11:51:05-03:00",
+   "lat": -26.0161,
+   "lon": -57.8559,
+   "cita": "las defensas de bolsas cedieron en el centro"
+  },
+  {
    "nome": "Paso de Patria",
    "depto": "Ñeembucú",
    "g": "agua",
@@ -164,46 +192,6 @@
    "lon": -57.1654
   },
   {
-   "nome": "Villalbín",
-   "depto": "Ñeembucú",
-   "g": "agua",
-   "tit": "749 familias afectadas",
-   "txt": "Registro preliminar, en compañías y parte de la zona urbana.",
-   "fonte": "ABC Color, con datos del COE",
-   "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
-   "data": "2026-12-24",
-   "vence": "2026-12-29T00:00:00-03:00",
-   "lat": -27.1387,
-   "lon": -57.9303
-  },
-  {
-   "nome": "General Díaz",
-   "depto": "Ñeembucú",
-   "g": "agua",
-   "tit": "28 familias afectadas",
-   "txt": "",
-   "fonte": "ABC Color, con datos del COE",
-   "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
-   "data": "2026-12-24",
-   "vence": "2026-12-29T00:00:00-03:00",
-   "lat": -27.2015,
-   "lon": -58.3691
-  },
-  {
-   "nome": "Villeta",
-   "depto": "Central",
-   "g": "ref",
-   "tit": "Arman carpas para familias evacuadas",
-   "txt": "",
-   "fonte": "El Nacional",
-   "url": "https://elnacional.com.py/nacionales/villeta-instala-carpas-familias-tuvieron-abandonar-sus-hogares-crecida-n117398",
-   "data": "2026-12-27",
-   "vence": "2026-12-30T17:00:00-03:00",
-   "lat": -25.5069,
-   "lon": -57.5663,
-   "cita": "cinco familias fueron trasladadas a la iglesia La Barca"
-  },
-  {
    "nome": "San Pedro de Ycuamandiyú",
    "depto": "San Pedro",
    "g": "ref",
@@ -216,32 +204,6 @@
    "lat": -24.0914,
    "lon": -57.0771,
    "cita": "se encuentran alojadas aproximadamente 2.450 personas en los distintos albergues"
-  },
-  {
-   "nome": "Mayor Martínez",
-   "depto": "Ñeembucú",
-   "g": "ref",
-   "tit": "77 personas alojadas en escuelas",
-   "txt": "",
-   "fonte": "ABC Color, con datos del COE",
-   "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
-   "data": "2026-12-24",
-   "vence": "2026-12-29T00:00:00-03:00",
-   "lat": -27.1096,
-   "lon": -58.2201
-  },
-  {
-   "nome": "Cerrito",
-   "depto": "Ñeembucú",
-   "g": "ref",
-   "tit": "68 personas alojadas en escuelas",
-   "txt": "",
-   "fonte": "ABC Color, con datos del COE",
-   "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
-   "data": "2026-12-24",
-   "vence": "2026-12-29T00:00:00-03:00",
-   "lat": -27.3422,
-   "lon": -57.6412
   }
  ]
 }
