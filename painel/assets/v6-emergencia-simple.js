@@ -60,7 +60,8 @@ function telaRio() {
 const volta = () => { if (document.body.classList.contains("buscando")) { document.body.classList.remove("buscando"); map?.resize(); } };
 function telaAgua() {
   const p = D.pais ? `<p class="sub pa">${mil(+D.pais.familias)} familias afectadas en el país. ${esc(D.pais.fonte)}</p>` : "";
-  L.innerHTML = `<div class="rola agua"><h1 tabindex="-1">Dónde hay agua</h1>${p}<label class="bus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Buscá tu ciudad o barrio" aria-label="Buscá tu ciudad o barrio" autocomplete="off"></label><p class="avi" id="avi"></p><div id="lis">${lista()}</div></div>`;
+  const m = D.empresas && viva(D.empresas.vence) ? `<p class="sub pa">Según una estimación, ${mil(+D.empresas.n)} empresas con ${mil(+D.empresas.trab)} trabajadores están en zonas que el río puede inundar. <a target="_blank" rel="noopener" href="${esc(D.empresas.url)}">${esc(D.empresas.fonte)}</a></p>` : "";
+  L.innerHTML = `<div class="rola agua"><h1 tabindex="-1">Dónde hay agua</h1>${p}${m}<label class="bus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Buscá tu ciudad o barrio" aria-label="Buscá tu ciudad o barrio" autocomplete="off"></label><p class="avi" id="avi"></p><div id="lis">${lista()}</div></div>`;
   const inp = L.querySelector("input");
   inp.oninput = () => { $("#lis").innerHTML = buscar(inp.value); const n = $("#lis").querySelectorAll("li").length; $("#avi").hidden = norm(inp.value).length > 1; $("#sta").textContent = norm(inp.value).length < 2 ? "" : n ? `${n} ${n > 1 ? "lugares encontrados" : "lugar encontrado"}` : "No encontramos ese lugar"; };
   inp.onfocus = () => document.body.classList.add("buscando"); // no celular o mapa dá lugar ao teclado enquanto a pessoa escreve
@@ -75,7 +76,7 @@ function topo() {
   $("#ale").hidden = !(a && viva(a.ate));
   if (a) $("#ale").innerHTML = `<b>Alerta roja: salí ahora</b>Bañados y Chacarita. La SEN pide evacuar`;
   $("#tor").hidden = !(t && viva(t.ate));
-  if (t) $("#tor").textContent = `${t.severa ? "Tormentas severas" : "Tormentas"} hasta ${PY(t.ate).slice(0, 10) == PY(new Date().toISOString()).slice(0, 10) ? "hoy" : "el " + dia(t.ate)}, ${hora(t.ate)}. Meteorología`;
+  if (t) $("#tor").textContent = `${t.severa ? "Tormentas severas" : "Tormentas"}${t.que ? ` con ${t.que},` : ""} hasta ${PY(t.ate).slice(0, 10) == PY(new Date().toISOString()).slice(0, 10) ? "hoy" : "el " + dia(t.ate)}, ${hora(t.ate)}. Meteorología`;
 }
 function aviso(c) {
   if (!$("#avi")) return;

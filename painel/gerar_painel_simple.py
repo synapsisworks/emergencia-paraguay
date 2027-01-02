@@ -14,6 +14,7 @@ import html
 import json
 import math
 import os
+import re
 import unicodedata
 from pathlib import Path
 
@@ -25,7 +26,7 @@ import rio_historico
 
 AQUI = Path(__file__).resolve().parent
 A = AQUI / "assets"
-VERSAO = "2812b"
+VERSAO = "0201a"
 CIUDADES = Path(os.environ.get("EM_CIUDADES") or A / "emergencia-ciudades.json")  # EM_CIUDADES: só para a prévia do rascunho
 TITULO = "Dónde hay agua en Paraguay: inundaciones, ciudad por ciudad"
 DESCRICAO = "Mapa del agua que vio el satélite, ciudades con evacuación, altura del río y refugios de Asunción, con la fuente y la fecha de cada dato."
@@ -131,11 +132,22 @@ def montar(D, agora=None):
     pais = C.get("pais")
     if pais and dt.datetime.fromisoformat(pais["vence"]) <= agora:
         pais = None
+    emp = C.get("empresas")
+    if emp and dt.datetime.fromisoformat(emp["vence"]) <= agora:
+        emp = None
     return {"coletado_em": D["coletado_em"], "revisado_em": C["aprovado_em"], "satelite": sat, "deps": [d for d in deps if d["k"] >= 100],
             "pais": pais and {"familias": pais["familias"], "fonte": f'{pais["fonte"]}, {dia(pais["data"])}'},
+            "empresas": emp and {"n": emp["n"], "trab": emp["trabajadores"], "fonte": f'{emp["fonte"]}, {dia(emp["data"])}', "url": emp["url"], "vence": emp["vence"]},
             "alerta": {"ate": al["vigente_hasta"], "nivel": al["nivel"], "cota": al["cota"]} if roja else None,
-            "tormenta": tor and {"ate": tor["vigente_hasta"], "severa": norm(tor.get("severidade") or "") in ("severa", "extrema")},
+            "tormenta": tor and {"ate": tor["vigente_hasta"], "severa": norm(tor.get("severidade") or "") in ("severa", "extrema"), "que": que_trae(tor) if os.environ.get("EM_RAJADAS") else ""},
             "refugios": refs, "refugios_total": (oc or {}).get("refugios"), "cidades": cidades, "outros": outros}
+
+
+def que_trae(a):
+    """Ráfagas e granizo do aviso da DMH, só quando o texto oficial traz: nada é deduzido."""
+    t = norm(f'{a.get("evento") or ""} {a.get("detalhe") or ""}')
+    v = re.search(r"rafagas[^.;]*?(\d{2,3})\s*km/h", t)
+    return " y ".join(([f"ráfagas de unos {v[1]} km/h"] if v else []) + (["granizo"] if "granizo" in t else []))
 
 
 def gravar(D, pasta=A, agora=None):
